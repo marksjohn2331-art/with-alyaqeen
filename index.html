@@ -379,6 +379,59 @@ body.reading .player{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 148px)}
 .pnum b{position:relative;font-size:14px;font-weight:600;color:var(--ink)}
 .page .pfoot span.pnum{border:0;outline:0;min-width:0;padding:0;height:28px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- Home layout (all styles) ---- */
+.tool{border-radius:50%}
+.pray{padding:10px 10px 12px}
+.pray .ptop{padding:14px 14px 16px;border-radius:18px;background:var(--star);overflow:hidden;isolation:isolate}
+.pray .ptop::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none}
+.times{gap:6px;margin-top:10px;padding:0 2px}
+.times div{background:var(--soft);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding:7px 0}
+.times .now{border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--gold) 35%,transparent)}
+.hcard{position:relative;padding:14px 16px 14px}
+.hcard .hic{position:absolute;inset-inline-end:14px;top:14px;width:26px;height:26px;color:var(--gold);opacity:.9}
+.hcard .hic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hcard .hcnt{position:absolute;inset-inline-end:12px;bottom:14px;min-width:34px;height:34px;padding:0 6px;border-radius:17px;display:grid;place-items:center;background:var(--goldsoft);color:var(--gold);font-weight:600;font-size:13px}
+.sug{box-shadow:0 8px 22px color-mix(in srgb,var(--gold) 22%,transparent)}
+
+/* ---- Style: Calm Dusk ---- */
+html[data-style=dusk] body{background:radial-gradient(120% 60% at 85% 0%,#2A3A55 0%,transparent 60%),radial-gradient(90% 50% at 0% 100%,#3A3020 0%,transparent 60%),var(--bg);background-attachment:fixed}
+html[data-style=dusk] nav.wrap{background:transparent}
+html[data-style=dusk] .pray,html[data-style=dusk] .hcard,html[data-style=dusk] .chips button,html[data-style=dusk] .player{background:linear-gradient(160deg,#ffffff12,#ffffff05);border-color:#ffffff1c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 28px #00000055,inset 0 1px 0 #ffffff14}
+html[data-style=dusk] .pray .ptop{background:linear-gradient(150deg,#ffffff14,#ffffff06);border:1px solid #ffffff14}
+html[data-style=dusk] .pray .ptop::before{opacity:.13;-webkit-mask:linear-gradient(90deg,#000,transparent 75%);mask:linear-gradient(90deg,#000,transparent 75%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23D6B26A' stroke-width='1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z' transform='rotate(45 28 28)'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px}
+html[data-style=dusk] .times div{background:#ffffff08;border-color:#ffffff12}
+html[data-style=dusk] .times .now{background:linear-gradient(160deg,#D6B26A40,#D6B26A1a);border:1px solid #D6B26A;box-shadow:0 0 16px #D6B26A40}
+html[data-style=dusk] .times .now span,html[data-style=dusk] .times .now b{color:#F1D79A}
+html[data-style=dusk] .sug{background:linear-gradient(120deg,#D6B26A3d,#D6B26A14 60%,#D6B26A2a);color:var(--ink);border:1px solid #D6B26Aaa;box-shadow:0 0 26px #D6B26A30,inset 0 1px 0 #ffffff22}
+html[data-style=dusk] .sug b{color:#F3DFAE}
+html[data-style=dusk] .bnav{background:linear-gradient(160deg,#1E2A40e6,#141D2Ee6);border-color:#D6B26A40}
+html[data-style=dusk] .bnav button[aria-current=page]{background:linear-gradient(160deg,#D6B26A38,#D6B26A18);color:#F1D79A;border:1px solid #D6B26A88;box-shadow:0 0 14px #D6B26A33}
+
+/* ---- Style: Earthy (sage) & Clay ---- */
+html[data-style=earth] .pray .ptop{background:linear-gradient(135deg,#E9EBDC,#F3F1E6)}
+html[data-style=earth] .pray .ptop::before{opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150' viewBox='0 0 150 150'%3E%3Cg fill='none' stroke='%237D8F63' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M10 145C40 110 70 80 120 40'/%3E%3C/g%3E%3Cg fill='%237D8F63' fill-opacity='.55'%3E%3Cpath d='M38 112c-14-2-24-12-26-24 13 1 24 10 26 24z'/%3E%3Cpath d='M38 112c4-14 15-22 28-22-3 13-14 21-28 22z'/%3E%3Cpath d='M62 86c-13-3-22-14-22-26 12 2 22 12 22 26z'/%3E%3Cpath d='M62 86c5-13 17-20 29-19-4 12-16 19-29 19z'/%3E%3Cpath d='M88 62c-11-4-18-15-17-26 11 3 18 13 17 26z'/%3E%3Cpath d='M88 62c6-12 17-17 28-15-5 11-16 16-28 15z'/%3E%3Cpath d='M120 40c-4-10 0-22 9-28 3 11-1 22-9 28z'/%3E%3C/g%3E%3C/svg%3E") left bottom/150px no-repeat}
+html[data-style=earth] .times div,html[data-style=clay] .times div{background:color-mix(in srgb,var(--line) 45%,var(--card));border:0}
+html[data-style=earth] .times .now{background:#E7BE76}
+html[data-style=earth] .times .now span,html[data-style=earth] .times .now b{color:#4A3420}
+html[data-style=earth] .sug{background:linear-gradient(120deg,#E3AC92,#EEC3AE);color:#3E2A20}
+html[data-style=earth] .hcard,html[data-style=clay] .hcard,html[data-style=earth] .pray,html[data-style=clay] .pray{box-shadow:0 6px 18px #8A6A5014;border-color:#EADFD2}
+html[data-style=clay] .pray .ptop{background:linear-gradient(135deg,#C98463,#D99A7B);color:#FFF7F0}
+html[data-style=clay] .pray .ptop::before{opacity:.16;-webkit-mask:linear-gradient(90deg,#000,transparent 75%);mask:linear-gradient(90deg,#000,transparent 75%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z' transform='rotate(45 28 28)'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px}
+html[data-style=clay] .pray .ptop small,html[data-style=clay] .pray .ptop .cd{color:#FFF1E6}
+html[data-style=clay] .pray .city{background:#ffffff26;border-color:#ffffff40;color:#FFF7F0}
+html[data-style=clay] .pray .city svg{fill:#FFF7F0}
+html[data-style=clay] .times .now{background:#C98463;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C98463}
+html[data-style=clay] .times .now span,html[data-style=clay] .times .now b{color:#fff}
+html[data-style=clay] .sug{background:linear-gradient(120deg,#C47A5A,#D3906F);color:#FFF7F0}
+html[data-style=clay] .bnav{background:color-mix(in srgb,#F1D9C8 88%,transparent)}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stgrid button{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:600;text-align:center}
+.stgrid button[aria-pressed=true]{border:2px solid var(--gold);padding:7px;color:var(--gold)}
+.stprev{height:74px;border-radius:11px;padding:8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.stprev i{display:block;border-radius:6px;flex:1}
+.stprev i:nth-child(2){flex:.7}
+.stnote{color:var(--mute);font-size:12px;margin:8px 0 0}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -399,8 +452,18 @@ window.THEMES = {
   night:   ['ليل ذهبي', 1, '#18130D', '#231C14', '#3A3022', '#EEE5D2', '#B9B1A2', '#D6B26A', '#9CC2A6'],
   black:   ['أسود', 1, '#000000', '#141414', '#2A2A2A', '#F2F2F2', '#A8A8A8', '#D4AF63', '#8FCB9B'],
 };
+// "styles" restyle the whole look (palette + surfaces); a style other than classic takes over the colour theme
+const STYLES = {
+  classic: ['الكلاسيكي', null],
+  dusk:    ['الغسق الهادئ', ['', 1, '#0F1724', '#182234', '#2B3850', '#EEE7D6', '#A8B0BE', '#D6B26A', '#9CC2A6']],
+  earth:   ['الطبيعي الترابي', ['', 0, '#F6F0E7', '#FCF8F2', '#E6DACB', '#3B2A20', '#8A7565', '#B4724F', '#6F8E5E']],
+  clay:    ['الترابي الدافئ', ['', 0, '#F8EEE5', '#FDF6EF', '#EBD8C8', '#3E2A20', '#8E7262', '#B8664A', '#6F8E5E']],
+};
 window.applyTheme = k => {
-  const r = document.documentElement.style, t = THEMES[k];
+  let st = 'classic'; try { st = JSON.parse(localStorage.getItem('style')) || 'classic'; } catch {}
+  if (!STYLES[st]) st = 'classic';
+  document.documentElement.dataset.style = st;
+  const r = document.documentElement.style, t = STYLES[st][1] || THEMES[k];
   const names = ['--bg','--card','--line','--ink','--mute','--gold','--done','--goldsoft','--soft','--star','--stardone','color-scheme'];
   if (!t) { names.forEach(n => r.removeProperty(n)); }
   else {
@@ -422,7 +485,7 @@ try { applyTheme(JSON.parse(localStorage.getItem('theme'))); } catch {}
       <h1>مع اليقين</h1>
       <p class="date" id="date"></p>
     </div>
-    <button class="tool" id="themeBtn" aria-label="لون الصفحة"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button>
+    <button class="tool" id="themeBtn" aria-label="المظهر"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button>
     <button class="tool" id="smaller" aria-label="تصغير الخط">أ−</button>
     <button class="tool" id="bigger" aria-label="تكبير الخط">أ+</button>
   </div>
@@ -475,7 +538,7 @@ try { applyTheme(JSON.parse(localStorage.getItem('theme'))); } catch {}
 
 <dialog id="themeDlg">
   <form method="dialog">
-    <h3>لون الصفحة</h3>
+    <h3>المظهر</h3>
     <div id="thBody"></div>
     <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn line" value="close">تم</button></div>
   </form>
@@ -756,8 +819,8 @@ function renderHome(){
   list.innerHTML = `<section class="home">
     <button class="sug" data-go="${auto}"><div><small>الآن</small><b>${sugTitle}</b><span>${pr.done >= pr.n ? 'أتممتها اليوم، تقبّل الله ✓' : pr.done ? `${ar(pr.done)} من ${ar(pr.n)} · أكمل` : `${ar(pr.n)} ذكرًا · ابدأ الآن`}</span></div><span aria-hidden="true">‹</span></button>
     <div class="hgrid">
-      <button class="hcard" data-go="mushaf"><small>المصحف</small><b>${pg ? 'متابعة القراءة' : 'القرآن الكريم'}</b><span>${quran}</span></button>
-      <button class="hcard" data-go="tasbih"><small>المسبحة</small><b>${PHRASES[tas.p]}</b><span>${tasTotal ? 'المجموع ' + ar(tasTotal) : 'ابدأ التسبيح'}</span></button>
+      <button class="hcard" data-go="mushaf"><i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></i><small>المصحف</small><b>${pg ? 'متابعة القراءة' : 'القرآن الكريم'}</b><span>${quran}</span></button>
+      <button class="hcard" data-go="tasbih">${tasTotal ? `<i class="hcnt">${ar(tasTotal)}</i>` : `<i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 17v4.5"/></svg></i>`}<small>المسبحة</small><b>${PHRASES[tas.p]}</b><span>${tasTotal ? 'المجموع ' + ar(tasTotal) : 'ابدأ التسبيح'}</span></button>
     </div>
     <p class="htitle">الأذكار</p>
     <div class="chips">${TABS.filter(x => !x.sec).map(x => { const q = progress(x.k); return `<button data-go="${x.k}" class="${q.n && q.done >= q.n ? 'ok' : ''}">${x.l}${q.n && q.done >= q.n ? ' ✓' : ''}</button>`; }).join('')}</div>
@@ -1237,15 +1300,22 @@ $('smaller').onclick = () => setFs(fs - .1);
 // ---------- Theme picker ----------
 let theme = load('theme', null);
 function paintThemes(){
-  const btn = (k, name, a, b, c) => `<button type="button" data-th="${k}" aria-pressed="${theme === k}"><span class="sw" style="background:${a}"><i style="background:${b}"></i><b style="background:${c}"></b></span>${name}</button>`;
+  const btn = (k, name, a, b, c) => `<button type="button" data-th="${k}" aria-pressed="${theme === k && (load('style', 'classic') || 'classic') === 'classic'}"><span class="sw" style="background:${a}"><i style="background:${b}"></i><b style="background:${c}"></b></span>${name}</button>`;
   const group = dark => Object.entries(THEMES).filter(([, t]) => t[1] === dark).map(([k, t]) => btn(k, t[0], t[2], t[3], t[7])).join('');
-  $('thBody').innerHTML = `<div class="thgrid">${btn('', 'حسب الجوال', '#F9F6EF', '#2E3A36', '#CDAF73').replace('aria-pressed="false"', `aria-pressed="${!theme}"`)}</div>
+  const stl = load('style', 'classic') || 'classic';
+  const prev = (k, [, t]) => { const c = t || ['', 0, '#F9F6EF', '#FFFDF8', '#DDD5C9', '#1F1C1A', '', '#9A7B4F'];
+    return `<span class="stprev" style="background:${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : c[7]}"></i></span>`; };
+  const stHtml = `<h4>النمط</h4><div class="stgrid">${Object.entries(STYLES).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>
+    <h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
+  $('thBody').innerHTML = stHtml + `<div class="thgrid">${btn('', 'حسب الجوال', '#F9F6EF', '#2E3A36', '#CDAF73').replace('aria-pressed="false"', `aria-pressed="${!theme && (load('style', 'classic') || 'classic') === 'classic'}"`)}</div>
     <h4>فاتح</h4><div class="thgrid">${group(0)}</div><h4>داكن</h4><div class="thgrid">${group(1)}</div>`;
 }
 $('themeBtn').addEventListener('click', () => { paintThemes(); $('themeDlg').showModal(); });
 $('thBody').addEventListener('click', e => {
+  const st = e.target.closest('[data-st]');
+  if (st) { save('style', st.dataset.st); applyTheme(theme); paintThemes(); return; }
   const b = e.target.closest('[data-th]'); if (!b) return;
-  theme = b.dataset.th || null; save('theme', theme); applyTheme(theme); paintThemes();
+  save('style', 'classic'); theme = b.dataset.th || null; save('theme', theme); applyTheme(theme); paintThemes();
 });
 
 paintDate(); paintPray();
