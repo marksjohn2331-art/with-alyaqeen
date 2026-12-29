@@ -560,6 +560,29 @@ html[data-style=heritage] .lsum{background:#1E3A4A;color:#FFF6EA}
 .lbest strong{display:block;font-weight:600;font-size:16px}
 .lbest b{color:var(--gold);font-weight:600;font-size:22px}
 .lend{text-align:center;color:var(--mute);font-size:13px;margin:0}
+/* ---- Share & install ---- */
+.hacts{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 16px}
+.hacts button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 0;text-align:start}
+.hacts button+button{border-top:1px solid var(--line)}
+.hacts div{flex:1}
+.hacts b{display:block;font-weight:600;font-size:16px;line-height:1.5}
+.hacts small{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+.hacts em{font-style:normal;color:var(--mute);font-size:20px}
+.hacts svg,.steps svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inhead{display:flex;align-items:center;gap:12px}
+.inhead h3{flex:1;margin:0;font-size:19px}
+.inhead button{width:44px;height:44px;flex:none;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+#instDlg>form>p{margin:2px 0 14px;color:var(--mute);font-size:14px}
+#instDlg .seg{background:var(--bg)}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps i{font-style:normal;font-weight:600;font-size:20px;color:var(--gold);min-width:16px;text-align:center}
+.steps div{flex:1;font-weight:600;font-size:16px;line-height:1.5}
+.steps small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.steps img{width:36px;height:36px;border-radius:9px;flex:none}
+#instDlg .innote{margin:8px 0 0;font-size:13px}
+#instDlg .btn{width:100%;margin-top:14px;min-height:48px;border-radius:24px}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -665,6 +688,16 @@ try { applyTheme(JSON.parse(localStorage.getItem('theme'))); } catch {}
     <div class="sh-hl"><span>تمييز</span><button type="button" data-hlc="y" style="background:#E9C46A" aria-label="تمييز أصفر"></button><button type="button" data-hlc="g" style="background:#7FC8A0" aria-label="تمييز أخضر"></button><button type="button" data-hlc="b" style="background:#7DB8E8" aria-label="تمييز أزرق"></button><button type="button" data-hlc="r" style="background:#EE9BBE" aria-label="تمييز وردي"></button><button type="button" class="hloff" id="hlOff" data-hlc="" aria-label="إزالة التمييز">✕</button></div>
     <button type="button" class="sh-btn" data-sh="copy"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>نسخ الآية</button>
     <button class="sh-btn cancel" value="close">إلغاء</button>
+  </form>
+</dialog>
+
+<dialog id="instDlg" class="sheet" aria-labelledby="instTitle">
+  <form method="dialog">
+    <div class="inhead"><h3 id="instTitle">ثبّت الموقع على شاشتك</h3><button value="close" aria-label="إغلاق">✕</button></div>
+    <p>يفتح بلمسة مثل التطبيق، ويعمل بدون إنترنت.</p>
+    <div class="seg" role="tablist"><button type="button" role="tab" data-os="ios">آيفون</button><button type="button" role="tab" data-os="android">أندرويد</button></div>
+    <div id="instBody" role="tabpanel"></div>
+    <button class="btn main" value="close" id="instOk">فهمت</button>
   </form>
 </dialog>
 
@@ -942,6 +975,40 @@ function tap(i){
     if (next > -1) setTimeout(() => $('c'+next).scrollIntoView({behavior:'smooth', block:'start'}), 350);
   }
 }
+// ---------- Share & install guide ----------
+const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const INST = {
+  share: svg('<path d="M12 15V3.5M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'), phone: svg('<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>'),
+  menu: svg('<path d="M4 7h16M4 12h16M4 17h10"/>'), add: svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),
+  dots: svg('<path d="M12 5h.01M12 12h.01M12 19h.01" stroke-width="3"/>'), icon: '<img src="icons/icon-180.png" alt="">',
+};
+const STEPS = {
+  ios: [['افتح قائمة الصفحة بجانب العنوان', 'رمزها ☰ أو ⋯، وإن كان زر المشاركة ظاهرًا فاضغطه مباشرة', INST.menu], ['اختر «مشاركة»', '', INST.share],
+    ['اختر «إضافة إلى الشاشة الرئيسية»', 'إن لم تظهر، فمرّر لأسفل أو اضغط السهم في آخر صف الأزرار', INST.add], ['اضغط «إضافة»', 'ثم افتحه من شاشتك', INST.icon]],
+  android: [['افتح الموقع في Chrome', 'ثم اضغط النقاط الثلاث ⋮ أعلى المتصفح', INST.dots], ['اختر «إضافة إلى الشاشة الرئيسية»', 'أو «تثبيت التطبيق»', INST.add], ['اضغط «تثبيت»', 'ثم افتحه من شاشتك', INST.icon]],
+};
+const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+let instPrompt = null; // Android Chrome hands us its own install window
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); instPrompt = e; });
+addEventListener('appinstalled', () => { instPrompt = null; $('instDlg').close(); if (tab.k === 'home') renderHome(); });
+function paintInstall(os){
+  $('instDlg').querySelectorAll('[data-os]').forEach(b => b.setAttribute('aria-selected', b.dataset.os === os));
+  $('instBody').innerHTML = (os === 'android' && instPrompt ? '<button type="button" class="btn main" id="instNow" style="margin:0 0 6px">ثبّته الآن</button>' : '')
+    + `<ol class="steps">${STEPS[os].map(([t, n, ic], i) => `<li><i>${ar(i + 1)}</i><div>${t}${n ? `<small>${n}</small>` : ''}</div>${ic}</li>`).join('')}</ol>`
+    + `<p class="innote">${os === 'ios' ? 'فتحت الرابط من تطبيق آخر؟ افتحه في Safari أولًا. وابدأ التسبيح من الأيقونة بعد التثبيت، فسجلها منفصل عن سجل Safari.' : 'فتحت الرابط من تطبيق آخر؟ افتحه في Chrome أولًا.'}</p>`;
+}
+$('instDlg').addEventListener('click', async e => {
+  if (e.target === $('instDlg')) { $('instDlg').close(); return; }
+  const b = e.target.closest('[data-os]'); if (b) { paintInstall(b.dataset.os); return; }
+  if (e.target.closest('#instNow') && instPrompt) { const p = instPrompt; instPrompt = null; p.prompt(); try { await p.userChoice; } catch {} paintInstall('android'); }
+});
+list.addEventListener('click', async e => {
+  const h = e.target.closest('[data-hact]'); if (!h) return;
+  if (h.dataset.hact === 'install') { paintInstall(/android/i.test(navigator.userAgent) ? 'android' : 'ios'); $('instDlg').showModal(); return; }
+  const url = location.origin + location.pathname;
+  if (navigator.share) { try { await navigator.share({title: 'مع اليقين', text: 'أذكار ومصحف وأوقات الصلاة ومسبحة', url}); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); flash('نُسخ الرابط'); } catch { flash('تعذّر نسخ الرابط'); }
+});
 // ---------- Home & prayer sections ----------
 const progress = k => { const v = load('adhkar-' + k, null), n = (ALL[k] || []).length; const done = v && v.night === day() ? v.c.filter((c, i) => c >= ALL[k][i].n).length : 0; return {done, n}; };
 function renderHome(){
@@ -958,6 +1025,10 @@ function renderHome(){
     </div>
     <p class="htitle">الأذكار</p>
     <div class="chips">${TABS.filter(x => !x.sec).map(x => { const q = progress(x.k); return `<button data-go="${x.k}" class="${q.n && q.done >= q.n ? 'ok' : ''}">${x.l}${q.n && q.done >= q.n ? ' ✓' : ''}</button>`; }).join('')}</div>
+    <div class="hacts">
+      <button data-hact="share">${INST.share}<div><b>شارك الموقع</b><small>الدال على الخير كفاعله</small></div><em aria-hidden="true">‹</em></button>
+      ${installed() ? '' : `<button data-hact="install">${INST.phone}<div><b>ثبّت الموقع على شاشتك</b><small>تفتحه بلمسة مثل أي تطبيق</small></div><em aria-hidden="true">‹</em></button>`}
+    </div>
   </section>`;
   if (pg && !Q) getQuran().then(() => { if (tab.k === 'home') renderHome(); }).catch(() => {});
 }
