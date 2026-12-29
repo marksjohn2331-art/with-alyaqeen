@@ -61,7 +61,7 @@ h1{font:700 34px/1.2 Amiri,serif;margin:0}
 .err{color:var(--mute);font-size:12px;margin:10px 0 0}
 
 /* Tabs */
-nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;margin-top:14px;border-bottom:1px solid var(--line)}
+nav.wrap{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px;margin-top:14px;border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;min-height:42px;padding:8px 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:500;scroll-snap-align:start}
@@ -78,7 +78,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:max(10px,en
 .icon{width:44px;height:44px;flex:none}
 @media(max-width:370px){.icon{display:none}}
 
-main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px 14px;margin:14px 0;transition:opacity .3s,border-color .3s;scroll-margin-top:80px}
 .card.full{opacity:.6;border-color:color-mix(in srgb,var(--done) 50%,transparent)}
 .card h3{margin:0 0 6px;text-align:center;font-weight:600;font-size:17px;color:var(--gold)}
@@ -102,7 +102,7 @@ main{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
 @keyframes pop{50%{transform:scale(1.12)}}
 .end{text-align:center;color:var(--mute);margin:30px 0 0}
 .reset{display:block;margin:10px auto 0;padding:12px 22px;border:1px solid var(--line);border-radius:14px;color:var(--gold)}
-.toast{position:fixed;inset-inline:0;bottom:calc(24px + env(safe-area-inset-bottom));margin:auto;width:max-content;background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
+.toast{position:fixed;inset-inline:0;bottom:calc(92px + env(safe-area-inset-bottom));margin:auto;width:max-content;background:var(--gold);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:none}
 
 dialog{border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);padding:20px;width:min(420px,calc(100vw - 32px))}
@@ -155,6 +155,37 @@ dialog .note{font-size:12px;color:var(--mute);margin:14px 0 0}
 .qtext span.mark{background:var(--goldsoft);box-shadow:0 0 0 3px var(--goldsoft);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .mhint{text-align:center;color:var(--mute);font-size:13px;margin:18px 0 0}
 .mload{text-align:center;color:var(--mute);padding:40px 0}
+.bnav{position:fixed;inset-inline:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))}
+.bnav div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;min-height:56px;color:var(--mute);font-size:12px;font-weight:500;border-radius:14px}
+.bnav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bnav button[aria-current=page]{color:var(--gold);font-weight:600}
+.bnav button[aria-current=page] svg{stroke-width:2.2}
+.home{padding:16px 0 0}
+.sug{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--gold);color:var(--bg);border-radius:20px;padding:16px 18px}
+.sug div{flex:1}
+.sug small{display:block;font-size:13px;opacity:.85}
+.sug b{display:block;font:700 24px/1.4 Amiri,serif}
+.sug span{font-size:13px;opacity:.9}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hcard{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.hcard small{display:block;color:var(--mute);font-size:12px}
+.hcard b{display:block;font:700 19px/1.5 Amiri,serif}
+.hcard span{display:block;color:var(--gold);font-size:13px;font-weight:600}
+.htitle{font-weight:600;font-size:15px;color:var(--mute);margin:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:6px 14px;border-radius:21px;border:1px solid var(--line);background:var(--card);font-weight:500;font-size:15px}
+.chips button.ok{border-color:color-mix(in srgb,var(--done) 60%,transparent);color:var(--done)}
+.slist{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px}
+.slist div{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.slist div:last-child{border-bottom:0}
+.slist b{flex:1;font-weight:600;font-size:17px}
+.slist span{color:var(--mute);font-size:13px}
+.slist time{font-weight:600;font-size:18px;min-width:84px;text-align:end}
+.slist .past b,.slist .past time{color:var(--mute);font-weight:500}
+.slist .now b,.slist .now time,.slist .now span{color:var(--gold)}
+.sset{display:block;margin:14px auto 0}
+body[data-sec=salah] #pray .times{display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -189,6 +220,14 @@ dialog .note{font-size:12px;color:var(--mute);margin:14px 0 0}
   <main id="list"></main>
 </div>
 
+<nav class="bnav" aria-label="الأقسام"><div id="bnav">
+  <button data-sec="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+  <button data-sec="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg>المصحف</button>
+  <button data-sec="adhkar"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 2.6 3.4-.4.4 3.4L20.6 11 18 13.2l.4 3.4-3.4.4L12 19.6 9 17l-3.4-.4.4-3.4L3.4 11 6 8.6l-.4-3.4 3.4.4z"/><circle cx="12" cy="11.3" r="2.6"/></svg>الأذكار اليومية</button>
+  <button data-sec="salah"><svg viewBox="0 0 24 24"><path d="M5 21V12a7 7 0 0 1 14 0v9M3 21h18M12 3v2M9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/></svg>الصلاة</button>
+  <button data-sec="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="3" r="1.2"/><circle cx="17.2" cy="6" r="1.2"/><circle cx="17.2" cy="12" r="1.2"/><circle cx="6.8" cy="6" r="1.2"/><circle cx="6.8" cy="12" r="1.2"/><path d="M12 15v3m0 0-2 3m2-3 2 3"/></svg>المسبحة</button>
+</div></nav>
+
 <dialog id="dlg">
   <form method="dialog" id="dlgForm">
     <h3>إعدادات أوقات الصلاة</h3>
@@ -216,8 +255,10 @@ const TABS = [
   {k:'prayer', l:'بعد الصلاة', h:'أذكار بعد الصلاة', icon:'moon', end:'تقبّل الله صلاتك وذكرك.'},
   {k:'ruqyah', l:'الرقية الشرعية', h:'الرقية الشرعية', icon:'star', end:'شفاك الله وعافاك.'},
   {k:'travel', l:'دعاء السفر', h:'أدعية السفر', icon:'plane', end:'في حفظ الله ورعايته.'},
-  {k:'mushaf', l:'المصحف', h:'المصحف', icon:'star', end:''},
-  {k:'tasbih', l:'المسبحة', h:'المسبحة', icon:'star', end:''},
+  {k:'mushaf', l:'المصحف', h:'المصحف', icon:'star', end:'', sec:1},
+  {k:'tasbih', l:'المسبحة', h:'المسبحة', icon:'star', end:'', sec:1},
+  {k:'home', l:'الرئيسية', h:'', icon:'star', end:'', sec:1},
+  {k:'salah', l:'الصلاة', h:'', icon:'star', end:'', sec:1},
 ];
 const ICONS = {
   sun: '<circle r="26" style="fill:var(--gold)"/><g style="stroke:var(--gold)" stroke-width="6" stroke-linecap="round">'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="0" y1="-38" x2="0" y2="-50" transform="rotate(${a})"/>`).join('')+'</g>',
@@ -323,6 +364,7 @@ function nextPrayer(now){
   return {k:'fajr', n:'الفجر', t:tomorrow.fajr, today, tomorrow:true};
 }
 function paintPray(){
+  try { if (tab.k === 'salah') queueMicrotask(renderSalah); } catch {}
   const box = $('pray');
   if (!loc) {
     box.innerHTML = `<div class="setup"><strong style="font:700 24px Amiri,serif">أوقات الصلاة</strong>
@@ -385,7 +427,7 @@ $('pray').addEventListener('click', e => {
 const star = '<svg viewBox="0 0 74 74" aria-hidden="true"><path class="star" d="M37 3l9.9 10.1 14.1.1.1 14.1L71 37l-9.9 9.9-.1 14.1-14.1.1L37 71l-9.9-9.9-14.1-.1-.1-14.1L3 37l9.9-9.9.1-14.1 14.1-.1z"/></svg>';
 const cp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 const list = $('list'), tabs = $('tabs');
-tabs.innerHTML = TABS.map(t => `<button role="tab" data-t="${t.k}">${t.l}</button>`).join('');
+tabs.innerHTML = TABS.filter(t => !t.sec).map(t => `<button role="tab" data-t="${t.k}">${t.l}</button>`).join('');
 let fs = load('adhkar-fs', 1);
 document.documentElement.style.setProperty('--fs', fs);
 
@@ -398,9 +440,17 @@ function open(k, scroll){
   if (!st || st.night !== day() || st.c.length !== D.length) st = {night: day(), c: D.map(() => 0)};
   $('h2').textContent = tab.h;
   $('icon').innerHTML = ICONS[tab.icon];
-  document.querySelector('.hero').hidden = tab.k === 'tasbih' || tab.k === 'mushaf';
+  document.querySelector('.hero').hidden = !!tab.sec;
+  tabs.parentElement.hidden = !!tab.sec;
+  $('pray').hidden = !(tab.k === 'home' || tab.k === 'salah');
+  document.body.dataset.sec = tab.k;
+  if (!tab.sec) lastAdhkar = tab.k;
+  const secNow = tab.sec ? tab.k : 'adhkar';
+  document.querySelectorAll('#bnav button').forEach(b => b.dataset.sec === secNow ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab.k));
   tabs.querySelector(`[data-t="${tab.k}"]`)?.scrollIntoView({inline:'nearest', block:'nearest'});
+  if (tab.k === 'home') { renderHome(); scrollTo(0, 0); return; }
+  if (tab.k === 'salah') { renderSalah(); scrollTo(0, 0); return; }
   if (tab.k === 'mushaf') { renderMushaf(); if (scroll) list.scrollIntoView({block:'start', behavior:'smooth'}); return; }
   if (tab.k === 'tasbih') { renderTasbih(); if (scroll) list.scrollIntoView({block:'start', behavior:'smooth'}); return; }
   list.innerHTML = D.map((d, i) => `
@@ -441,6 +491,44 @@ function tap(i){
     if (next > -1) setTimeout(() => $('c'+next).scrollIntoView({behavior:'smooth', block:'start'}), 350);
   }
 }
+// ---------- Home & prayer sections ----------
+const progress = k => { const v = load('adhkar-' + k, null), n = (ALL[k] || []).length; const done = v && v.night === day() ? v.c.filter((c, i) => c >= ALL[k][i].n).length : 0; return {done, n}; };
+function renderHome(){
+  const t = TABS.find(x => x.k === auto), pr = progress(auto);
+  const sugTitle = {morning:'وقت أذكار الصباح', evening:'وقت أذكار المساء', sleep:'وقت أذكار النوم', prayer:'أذكار بعد الصلاة'}[auto];
+  const tasTotal = Object.values(tas.counts).reduce((a, b) => a + b, 0);
+  const quran = mMark && Q ? `سورة ${Q[mMark.s-1][0]} · آية ${ar(mMark.a)}` : mMark ? `السورة ${ar(mMark.s)} · آية ${ar(mMark.a)}` : 'ابدأ القراءة';
+  list.innerHTML = `<section class="home">
+    <button class="sug" data-go="${auto}"><div><small>الآن</small><b>${sugTitle}</b><span>${pr.done >= pr.n ? 'أتممتها اليوم، تقبّل الله ✓' : pr.done ? `${ar(pr.done)} من ${ar(pr.n)} · أكمل` : `${ar(pr.n)} ذكرًا · ابدأ الآن`}</span></div><span aria-hidden="true">‹</span></button>
+    <div class="hgrid">
+      <button class="hcard" data-go="mushaf"><small>المصحف</small><b>${mMark ? 'متابعة القراءة' : 'القرآن الكريم'}</b><span>${quran}</span></button>
+      <button class="hcard" data-go="tasbih"><small>المسبحة</small><b>${PHRASES[tas.p]}</b><span>${tasTotal ? 'المجموع ' + ar(tasTotal) : 'ابدأ التسبيح'}</span></button>
+    </div>
+    <p class="htitle">الأذكار</p>
+    <div class="chips">${TABS.filter(x => !x.sec).map(x => { const q = progress(x.k); return `<button data-go="${x.k}" class="${q.n && q.done >= q.n ? 'ok' : ''}">${x.l}${q.n && q.done >= q.n ? ' ✓' : ''}</button>`; }).join('')}</div>
+  </section>`;
+  if (mMark && !Q) getQuran().then(() => { if (tab.k === 'home') renderHome(); }).catch(() => {});
+}
+function renderSalah(){
+  if (!loc) { list.innerHTML = ''; return; }
+  const now = new Date(), np = nextPrayer(now);
+  const fmt = new Intl.DateTimeFormat('ar-SA-u-nu-arab', {timeZone:loc.tz, hour:'numeric', minute:'2-digit'});
+  const rows = PRAYERS.map(([k, n]) => {
+    const t = np.today[k], isNext = !np.tomorrow && np.k === k, past = t < now;
+    const left = Math.ceil((t - now)/60000), note = isNext ? 'القادمة' : past ? '' : left < 60 ? `بعد ${ar(left)} د` : `بعد ${ar(Math.floor(left/60))} س`;
+    return `<div class="${isNext ? 'now' : past ? 'past' : ''}"><b>${n}</b><span>${note}</span><time>${fmt.format(t)}</time></div>`;
+  }).join('');
+  const tomorrowFajr = np.tomorrow ? `<div class="now"><b>فجر الغد</b><span>القادمة</span><time>${fmt.format(np.t)}</time></div>` : '';
+  list.innerHTML = `<div class="slist">${rows}${tomorrowFajr}</div>
+    <p class="note" style="text-align:center;color:var(--mute);font-size:13px;margin:12px 0 0">${esc(loc.name)} · ${METHODS[method].n}</p>
+    <button class="btn line sset" data-act2="settings">تغيير المدينة أو طريقة الحساب</button>`;
+}
+list.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if (g && tab.k === 'home') { if (g.dataset.go === 'mushaf' && mMark) mView = {s: mMark.s, a: mMark.a}; open(g.dataset.go); scrollTo(0, 0); try { history.replaceState(null, '', '#' + g.dataset.go); } catch {} return; }
+  if (e.target.closest('[data-act2=settings]')) { fillDialog(); $('dlg').showModal(); }
+});
+
 // ---------- Mushaf ----------
 let Q = null, qLoad = null, mView = null;
 let mMark = load('mushaf-mark', null); // {s, a}: where the reader stopped
@@ -543,7 +631,15 @@ list.addEventListener('click', e => {
 const hr = new Date().getHours();
 const auto = hr >= 4 && hr < 12 ? 'morning' : hr >= 12 && hr < 15 ? 'prayer' : hr >= 15 && hr < 21 ? 'evening' : 'sleep';
 const fromHash = () => TABS.some(t => t.k === location.hash.slice(1)) ? location.hash.slice(1) : null;
-open(fromHash() || auto);
+let lastAdhkar = auto;
+open(fromHash() || 'home');
+$('bnav').addEventListener('click', e => {
+  const b = e.target.closest('[data-sec]'); if (!b) return;
+  const k = b.dataset.sec === 'adhkar' ? lastAdhkar : b.dataset.sec;
+  if (k === 'mushaf' && tab.k === 'mushaf') mView = null; // tapping المصحف again goes back to the index
+  open(k); scrollTo(0, 0);
+  try { history.replaceState(null, '', '#' + k); } catch {}
+});
 addEventListener('hashchange', () => { const k = fromHash(); if (k && k !== tab.k) open(k, true); });
 tabs.addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
@@ -566,7 +662,7 @@ $('bigger').onclick = () => setFs(fs + .1);
 $('smaller').onclick = () => setFs(fs - .1);
 
 paintDate(); paintPray();
-setInterval(() => { paintPray(); paintDate(); }, 30000);
+setInterval(() => { paintPray(); paintDate(); if (tab.k === 'salah') renderSalah(); }, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { paintPray(); paintDate(); } });
 }
 </script>
