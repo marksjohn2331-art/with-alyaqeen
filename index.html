@@ -32,8 +32,8 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-
 header{padding-top:max(18px,env(safe-area-inset-top))}
 .brand{display:flex;align-items:center;gap:8px}
 .brand div{flex:1}
-h1{font:700 34px/1.2 Amiri,serif;margin:0}
-.date{color:var(--mute);font-size:14px;margin:0}
+h1{font:700 34px/1.2 Amiri,serif;margin:0;padding-bottom:14px}
+.date{color:var(--mute);font-size:14px;margin:0;line-height:1.5}
 .tool{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;flex:none}
 
 /* Prayer times */
@@ -354,7 +354,7 @@ function paintDate(){
   try { hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', {day:'numeric', month:'long', year:'numeric'}).format(now); } catch {}
   const wd = new Intl.DateTimeFormat('ar', {weekday:'long'}).format(now);
   const greg = new Intl.DateTimeFormat('ar-EG', {day:'numeric', month:'long'}).format(now);
-  $('date').textContent = [wd, hijri, greg].filter(Boolean).join(' · ');
+  $('date').textContent = [wd, hijri, greg].filter(Boolean).join('، ');
 }
 
 // ---------- Prayer time calculation (checked against the adhan library: same minute ±1) ----------
