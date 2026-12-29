@@ -1,8 +1,8 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v36';
+const VERSION = 'v37';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran-hafs.json', 'lines-hafs.json', 'fonts/UthmanicHafs1Ver18.ttf',
-  'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-32.png',
+  'icons/app-180.png', 'icons/app-192.png', 'icons/app-512.png', 'icons/app-32.png',
   'fonts/Amiri-Regular.woff2', 'fonts/Amiri-Bold.woff2', 'fonts/AmiriQuran-Regular.woff2',
   'fonts/IBMPlexSansArabic-Regular.woff2', 'fonts/IBMPlexSansArabic-Medium.woff2', 'fonts/IBMPlexSansArabic-SemiBold.woff2',
 ];
