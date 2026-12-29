@@ -247,7 +247,9 @@ body.reading{overscroll-behavior:none}
 body.playing:not(.reading) main{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 body.playing .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 .page .qtext span{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;border-radius:6px;transition:background .2s}
-.page .qtext em{font-style:normal;position:relative} /* text paints above any verse highlight, so a highlighted line never hides the line above */
+.page .qtext em{font-style:normal;position:relative}
+.page .qtext em.vn{color:var(--gold)}
+.page .qtext span.mk em.vn{color:inherit} /* text paints above any verse highlight, so a highlighted line never hides the line above */
 .page .qtext span.hl{background:color-mix(in srgb,var(--hc) 42%,transparent);border-radius:.35em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 @media(prefers-color-scheme:dark){.page .qtext span.hl{background:color-mix(in srgb,var(--hc) 32%,transparent)}}
 .page .qtext span.pulse{animation:vpulse 1.8s ease-out}
@@ -377,6 +379,7 @@ window.THEMES = {
   maroon:  ['عنابي', 1, '#3A1E24', '#48262D', '#633A43', '#F3E6E3', '#C7AEB0', '#E0B878', '#A8CBA6'],
   violet:  ['بنفسجي', 1, '#221C33', '#2C2541', '#433A5C', '#ECE8F5', '#B5AECA', '#C4A8EE', '#9CC9AA'],
   coffee:  ['قهوة', 1, '#2E241D', '#3A2E25', '#54453A', '#F0E6DA', '#C2B3A3', '#D9A866', '#A9C79B'],
+  night:   ['ليل ذهبي', 1, '#18130D', '#231C14', '#3A3022', '#EEE5D2', '#B9B1A2', '#D6B26A', '#9CC2A6'],
   black:   ['أسود', 1, '#000000', '#141414', '#2A2A2A', '#F2F2F2', '#A8A8A8', '#D4AF63', '#8FCB9B'],
 };
 window.applyTheme = k => {
@@ -887,7 +890,7 @@ function renderPage(p, anim, keepCtl){
     if (!open) { html += '<p class="qtext">'; open = true; }
     const mk = !!markOfVerse(id);
     // a bookmarked verse ends with a round bookmark badge instead of its number; a highlighted one is tinted
-    html += `<span id="v${id}" data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${Q[s-1][2][a-1]}</em> ${mk ? `<i class="bmk" role="button" aria-label="إزالة الفاصل عن الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : `<em>\u06dd${ar(a)}</em>`}</span> `;
+    html += `<span id="v${id}" data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${Q[s-1][2][a-1]}</em> ${mk ? `<i class="bmk" role="button" aria-label="إزالة الفاصل عن الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : `<em class="vn">\u06dd${ar(a)}</em>`}</span> `;
   }
   if (open) html += '</p>';
   const marked = pageMarked(p);
