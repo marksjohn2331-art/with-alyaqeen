@@ -194,6 +194,26 @@ body[data-sec=salah] #pray .times{display:none}
 .sw i{position:absolute;inset:auto 0 0 auto;width:50%;height:100%}
 .sw b{position:absolute;width:16px;height:16px;border-radius:50%;inset:0;margin:auto}
 #themeDlg h4{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}
+.seg button{min-height:40px;border-radius:10px;font-weight:600;color:var(--mute)}
+.seg button[aria-selected=true]{background:var(--gold);color:var(--bg)}
+.srow .pg{color:var(--mute);font-size:12px;flex:none}
+.page{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 1px 0 var(--line),0 6px 18px #0000000d}
+.page.in-l{animation:inl .25s ease-out}.page.in-r{animation:inr .25s ease-out}
+@keyframes inl{from{transform:translateX(-24px);opacity:.3}}@keyframes inr{from{transform:translateX(24px);opacity:.3}}
+.frame{border:1.5px solid var(--gold);outline:1px solid color-mix(in srgb,var(--gold) 45%,transparent);outline-offset:3px;border-radius:6px;padding:10px 12px 8px;margin:4px}
+.phead{display:flex;justify-content:space-between;font:700 15px/1.6 Amiri,serif;color:var(--gold);border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding-bottom:4px;margin-bottom:6px}
+.sban{margin:12px 0 2px;text-align:center;border:1.5px solid var(--gold);border-radius:6px;background:var(--goldsoft);padding:4px;position:relative}
+.sban::before,.sban::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.sban::before{inset-inline-start:8px}.sban::after{inset-inline-end:8px}
+.sban span{font:700 22px/1.6 Amiri,serif;color:var(--gold)}
+.page .qtext{font-size:calc(24px*var(--fs));line-height:2.3}
+.page .basm{margin:6px 0 0;font-size:calc(24px*var(--fs))}
+.pfoot{text-align:center;margin-top:6px}
+.pfoot span{display:inline-grid;place-items:center;min-width:42px;height:32px;padding:0 8px;font-weight:600;font-size:14px;color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);border-radius:16px}
+.pnav{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:12px}
+.pnav button{min-height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);color:var(--gold);font-weight:600;padding:0 16px}
+.pnav button:disabled{opacity:.35}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -575,16 +595,25 @@ function renderSalah(){
 }
 list.addEventListener('click', e => {
   const g = e.target.closest('[data-go]');
-  if (g && tab.k === 'home') { if (g.dataset.go === 'mushaf' && mMark) mView = {s: mMark.s, a: mMark.a}; open(g.dataset.go); scrollTo(0, 0); try { history.replaceState(null, '', '#' + g.dataset.go); } catch {} return; }
+  if (g && tab.k === 'home') { if (g.dataset.go === 'mushaf' && mMark) mView = {s: mMark.s, a: mMark.a}; else if (g.dataset.go === 'mushaf' && mLast) mView = Q ? {p: mLast} : null; open(g.dataset.go); scrollTo(0, 0); try { history.replaceState(null, '', '#' + g.dataset.go); } catch {} return; }
   if (e.target.closest('[data-act2=settings]')) { fillDialog(); $('dlg').showModal(); }
 });
 
-// ---------- Mushaf ----------
-let Q = null, qLoad = null, mView = null;
-let mMark = load('mushaf-mark', null); // {s, a}: where the reader stopped
-const getQuran = () => qLoad ||= fetch('quran.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => Q = d).catch(e => { qLoad = null; throw e; });
+// ---------- Mushaf (pages of the Madinah Mushaf, 604 pages) ----------
+// First global ayah number on each page (and each juz), from the quran-meta package (MIT). Last entry = 6237 (end).
+const PAGES = [1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222,6237];
+const JUZ = [1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,2215,2484,2674,2876,3215,3386,3564,3733,4090,4265,4511,4706,5105,5242,5673,6237];
+let Q = null, qLoad = null, mView = null, cum = null, mIdx = 'surah';
+let mMark = load('mushaf-mark', null); // {s, a}: the verse the reader marked
+let mLast = load('mushaf-page', 0);    // last page opened
+const getQuran = () => qLoad ||= fetch('quran.json').then(r => { if (!r.ok) throw 0; return r.json(); })
+  .then(d => { Q = d; cum = [0]; d.forEach((x, i) => cum.push(cum[i] + x[2].length)); return d; }).catch(e => { qLoad = null; throw e; });
 const strip = t => t.replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f2\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 const ayat = n => n <= 10 && n >= 3 ? ar(n) + ' آيات' : ar(n) + ' آية';
+const idOf = (s, a) => cum[s-1] + a;
+const saOf = id => { let s = 1; while (cum[s] < id) s++; return [s, id - cum[s-1]]; };
+const findIn = (list, id) => { let lo = 0, hi = list.length - 2; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (list[m] <= id) lo = m; else hi = m - 1; } return lo + 1; };
+const pageOf = id => findIn(PAGES, id), juzOf = id => findIn(JUZ, id);
 function renderMushaf(){
   if (!Q) {
     list.innerHTML = '<p class="mload">جارٍ تحميل المصحف…</p>';
@@ -592,46 +621,81 @@ function renderMushaf(){
       .catch(() => { if (tab.k === 'mushaf') list.innerHTML = '<p class="mload">تعذّر تحميل المصحف. تأكد من الاتصال بالإنترنت أول مرة، وبعدها يعمل بدونه.</p>'; });
     return;
   }
-  if (mView) return renderSurah(mView.s, mView.a);
-  const cont = mMark ? `<button class="mcont" data-ms="${mMark.s}" data-ma="${mMark.a}"><div><small>متابعة القراءة</small><b>سورة ${Q[mMark.s-1][0]} · الآية ${ar(mMark.a)}</b></div><span aria-hidden="true">‹</span></button>` : '';
+  if (mView && mView.s) { const id = idOf(mView.s, mView.a || 1); mView = {p: pageOf(id), hl: mView.a ? id : 0}; }
+  if (mView) return renderPage(mView.p, mView.hl);
+  const cont = mMark ? `<button class="mcont" data-mp="${pageOf(idOf(mMark.s, mMark.a))}" data-hl="${idOf(mMark.s, mMark.a)}"><div><small>متابعة القراءة</small><b>سورة ${Q[mMark.s-1][0]} · الآية ${ar(mMark.a)}</b></div><span aria-hidden="true">‹</span></button>`
+    : mLast ? `<button class="mcont" data-mp="${mLast}"><div><small>آخر صفحة فتحتها</small><b>الصفحة ${ar(mLast)}</b></div><span aria-hidden="true">‹</span></button>` : '';
   list.innerHTML = `<section class="mus">${cont}
-    <input class="msearch" id="msearch" type="search" placeholder="ابحث عن سورة بالاسم أو الرقم" aria-label="ابحث عن سورة" autocomplete="off">
+    <div class="seg" role="tablist"><button data-idx="surah" aria-selected="${mIdx === 'surah'}">السور</button><button data-idx="juz" aria-selected="${mIdx === 'juz'}">الأجزاء</button></div>
+    ${mIdx === 'surah' ? '<input class="msearch" id="msearch" type="search" placeholder="ابحث عن سورة بالاسم أو الرقم، أو اكتب رقم صفحة" aria-label="ابحث عن سورة" autocomplete="off">' : ''}
     <div id="slist"></div></section>`;
-  paintSurahList('');
-  $('msearch').addEventListener('input', e => paintSurahList(e.target.value));
+  if (mIdx === 'surah') { paintSurahList(''); $('msearch').addEventListener('input', e => paintSurahList(e.target.value)); }
+  else $('slist').innerHTML = JUZ.slice(0, 30).map((id, i) => { const [s, a] = saOf(id); return `<button class="srow" data-mp="${pageOf(id)}"><span class="no">${ar(i+1)}</span><div><b>الجزء ${ar(i+1)}</b><small>سورة ${Q[s-1][0]} · الآية ${ar(a)}</small></div><span class="pg">ص ${ar(pageOf(id))}</span></button>`; }).join('');
 }
 function paintSurahList(q){
   const n = strip(q.trim()), num = +q.trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-  $('slist').innerHTML = Q.map((s, i) => [s, i + 1]).filter(([s, i]) => !n || (num ? i === num : strip(s[0]).includes(n)))
-    .map(([s, i]) => `<button class="srow" data-ms="${i}"><span class="no">${ar(i)}</span><div><b>سورة ${s[0]}</b><small>${s[1] === 'م' ? 'مكية' : 'مدنية'} · ${ayat(s[2].length)}</small></div></button>`).join('')
-    || '<p class="mload">لا توجد سورة بهذا الاسم.</p>';
+  const rows = Q.map((s, i) => [s, i + 1]).filter(([s, i]) => !n || (num ? i === num : strip(s[0]).includes(n)))
+    .map(([s, i]) => `<button class="srow" data-mp="${pageOf(idOf(i, 1))}" data-hl="${PAGES.includes(idOf(i, 1)) ? 0 : idOf(i, 1)}"><span class="no">${ar(i)}</span><div><b>سورة ${s[0]}</b><small>${s[1] === 'م' ? 'مكية' : 'مدنية'} · ${ayat(s[2].length)}</small></div><span class="pg">ص ${ar(pageOf(idOf(i, 1)))}</span></button>`);
+  const pageRow = num >= 1 && num <= 604 ? `<button class="srow" data-mp="${num}"><span class="no">ص</span><div><b>الصفحة ${ar(num)}</b><small>اذهب للصفحة</small></div></button>` : '';
+  $('slist').innerHTML = rows.join('') + pageRow || '<p class="mload">لا توجد سورة بهذا الاسم.</p>';
 }
-function renderSurah(si, goTo){
-  mView = {s: si};
-  const [name, type, vs] = Q[si-1];
-  const basm = si !== 1 && si !== 9 ? '<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>' : '';
+function renderPage(p, hl){
+  p = Math.min(604, Math.max(1, p)); mView = {p, hl}; mLast = p; save('mushaf-page', p);
+  const from = PAGES[p-1], to = PAGES[p] - 1, [s0] = saOf(from);
+  let html = '', open = false;
+  for (let id = from; id <= to; id++) {
+    const [s, a] = saOf(id);
+    if (a === 1) {
+      if (open) { html += '</p>'; open = false; }
+      html += `<div class="sban"><span>سورة ${Q[s-1][0]}</span></div>`;
+      if (s !== 1 && s !== 9) html += '<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>';
+    }
+    if (!open) { html += '<p class="qtext">'; open = true; }
+    html += `<span id="v${id}" data-ay="${id}">${Q[s-1][2][a-1]} \u06dd${ar(a)}</span> `;
+  }
+  if (open) html += '</p>';
+  const nav = `<div class="pnav"><button data-mp="${p-1}" ${p === 1 ? 'disabled' : ''}>السابقة</button><button data-mback>الفهرس</button><button data-mp="${p+1}" ${p === 604 ? 'disabled' : ''}>التالية</button></div>`;
   list.innerHTML = `<section class="mus">
-    <div class="mbar"><button data-mback>الفهرس</button><span class="sp"></span>
-      <button data-ms="${si-1}" ${si === 1 ? 'disabled' : ''} aria-label="السورة السابقة">السابقة</button>
-      <button data-ms="${si+1}" ${si === 114 ? 'disabled' : ''} aria-label="السورة التالية">التالية</button></div>
-    <div class="shead"><b>سورة ${name}</b><small>${type === 'م' ? 'مكية' : 'مدنية'} · ${ayat(vs.length)}</small></div>
-    ${basm}
-    <p class="qtext">${vs.map((v, i) => `<span id="a${i+1}" data-ay="${i+1}">${v} \u06dd${ar(i+1)}</span>`).join(' ')}</p>
-    <p class="mhint">المس أي آية لحفظ موضع القراءة</p></section>`;
-  if (mMark && mMark.s === si) $('a' + mMark.a)?.classList.add('mark');
-  const target = goTo ? $('a' + goTo) : null;
-  (target || list).scrollIntoView({block: target ? 'center' : 'start'});
-  if (!target) scrollBy(0, -70);
+    <article class="page" id="mpage"><div class="frame">
+      <header class="phead"><span>سورة ${Q[s0-1][0]}</span><span>الجزء ${ar(juzOf(from))}</span></header>
+      ${html}
+      <footer class="pfoot"><span>${ar(p)}</span></footer>
+    </div></article>
+    ${nav}
+    <p class="mhint">اسحب الصفحة يمينًا ويسارًا للتقليب، والمس أي آية لحفظ موضع القراءة</p></section>`;
+  if (mMark) $('v' + idOf(mMark.s, mMark.a))?.classList.add('mark');
+  const go = () => {
+    if (!mView || mView.p !== p) return;
+    const target = hl ? $('v' + hl) : null;
+    if (target && saOf(hl)[1] === 1) { // a surah's first verse: show its title banner at the top
+      let el = target.parentElement.previousElementSibling; if (el?.classList.contains('basm')) el = el.previousElementSibling;
+      el.scrollIntoView({block: 'start'}); scrollBy(0, -80);
+    } else { (target || list).scrollIntoView({block: target ? 'center' : 'start'}); if (!target) scrollBy(0, -70); }
+  };
+  go();
+  if (hl && document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(go); // the Quran font changes line breaks once it loads
 }
+let tx = null, ty = 0;
+list.addEventListener('touchstart', e => { if (tab.k === 'mushaf' && mView && e.target.closest('#mpage')) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, {passive: true});
+list.addEventListener('touchend', e => {
+  if (tx == null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { // like a paper Mushaf: pull the page to the right for the next one
+    const np = mView.p + (dx > 0 ? 1 : -1);
+    if (np >= 1 && np <= 604) { renderPage(np, 0); $('mpage').classList.add(dx > 0 ? 'in-l' : 'in-r'); }
+  }
+}, {passive: true});
 list.addEventListener('click', e => {
   if (tab.k !== 'mushaf') return;
-  const s = e.target.closest('[data-ms]'), ay = e.target.closest('[data-ay]');
+  const mp = e.target.closest('[data-mp]'), ay = e.target.closest('[data-ay]'), ix = e.target.closest('[data-idx]');
+  if (ix) { mIdx = ix.dataset.idx; renderMushaf(); return; }
   if (e.target.closest('[data-mback]')) { mView = null; renderMushaf(); list.scrollIntoView(); scrollBy(0, -70); return; }
-  if (s && !s.disabled) { renderSurah(+s.dataset.ms, +s.dataset.ma || 0); return; }
+  if (mp && !mp.disabled) { renderPage(+mp.dataset.mp, +mp.dataset.hl || 0); return; }
   if (ay) {
     document.querySelectorAll('.qtext .mark').forEach(x => x.classList.remove('mark'));
     ay.classList.add('mark');
-    mMark = {s: mView.s, a: +ay.dataset.ay}; save('mushaf-mark', mMark);
+    const [s, a] = saOf(+ay.dataset.ay);
+    mMark = {s, a}; save('mushaf-mark', mMark);
     toast.textContent = 'حُفظ موضع القراءة'; toast.classList.add('on'); setTimeout(() => { toast.classList.remove('on'); toast.textContent = 'نُسخ النص'; }, 1400);
   }
 });
