@@ -1,7 +1,7 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v26';
+const VERSION = 'v27';
 const FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'quran.json',
+  './', 'index.html', 'manifest.webmanifest', 'quran.json', 'lines.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-32.png',
   'fonts/Amiri-Regular.woff2', 'fonts/Amiri-Bold.woff2', 'fonts/AmiriQuran-Regular.woff2',
   'fonts/IBMPlexSansArabic-Regular.woff2', 'fonts/IBMPlexSansArabic-Medium.woff2', 'fonts/IBMPlexSansArabic-SemiBold.woff2',

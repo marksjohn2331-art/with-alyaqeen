@@ -361,6 +361,23 @@ body.reading .player{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 148px)}
 .rslide output{min-width:44px;height:30px;display:grid;place-items:center;border-radius:15px;background:var(--gold);color:var(--bg);font-weight:600;font-size:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .player.idle #plStop{visibility:hidden}
+
+/* ---- printed-page layout: 15 lines, each justified edge to edge ---- */
+.pbody.lines{justify-content:space-between;overflow:visible;padding-bottom:6px}
+.pbody.lines .ln{flex:none;white-space:nowrap;text-align:justify;text-align-last:justify;line-height:1.75;margin:0}
+.pbody.lines .ln.short,.pbody.lines.opening .ln{text-align:center;text-align-last:center}
+.pbody.lines.measure .ln{text-align-last:start}
+.pbody.lines.opening{justify-content:center;gap:.35em}
+.pbody.lines .ln.basm{font-size:1em;text-align:center;text-align-last:center}
+.pbody.lines .ln.sban{margin:0;padding:0;font-size:1em;line-height:1.75;text-align:center;text-align-last:center;white-space:nowrap}
+.pbody.lines .ln.sban span{font-size:.85em;line-height:1.6}
+.page .phead{display:flex;justify-content:center;gap:12px;font:500 14px/1.6 "IBM Plex Sans Arabic";color:var(--mute);padding:2px 6px 0;margin:0 0 4px}
+.page .phead i{font-style:normal;opacity:.6}
+.pnum{position:relative;display:inline-grid;place-items:center;width:96px;height:28px}
+.pnum svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--gold);stroke-width:1.5}
+.pnum svg circle{fill:var(--gold);stroke:none}
+.pnum b{position:relative;font-size:14px;font-weight:600;color:var(--ink)}
+.page .pfoot span.pnum{border:0;outline:0;min-width:0;padding:0;height:28px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -787,8 +804,10 @@ const markOfVerse = id => marks.find(x => x.a === id);
 const pageMarked = p => marks.some(x => x.p === p);
 let mLast = load('mushaf-page', 0);    // last page opened, to resume reading
 const oldMark = load('mushaf-mark', null);
-const getQuran = () => qLoad ||= fetch('quran.json').then(r => { if (!r.ok) throw 0; return r.json(); })
-  .then(d => { Q = d; cum = [0]; d.forEach((x, i) => cum.push(cum[i] + x[2].length));
+let LINES = null; // where each of the 15 lines of every page starts, as in the printed Madinah Mushaf (1441H)
+const getJSON = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
+const getQuran = () => qLoad ||= Promise.all([getJSON('quran.json'), getJSON('lines.json').catch(() => null)])
+  .then(([d, l]) => { LINES = l; Q = d; cum = [0]; d.forEach((x, i) => cum.push(cum[i] + x[2].length));
     if (oldMark && !marks.length) { const id = idOf(oldMark.s, oldMark.a); marks = [{a: id, p: pageOf(id), t: Date.now()}]; saveMarks(); localStorage.removeItem('mushaf-mark'); }
     return d; }).catch(e => { qLoad = null; throw e; });
 const strip = t => t.replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f2\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
@@ -800,6 +819,7 @@ const pageOf = id => findIn(PAGES, id), juzOf = id => findIn(JUZ, id);
 // The surah a page is known by: the one that starts on it (if any), otherwise the one it continues.
 const surahNoOfPage = pg => { const last = saOf(PAGES[pg] - 1); return last[1] < PAGES[pg] - PAGES[pg-1] ? last[0] : saOf(PAGES[pg-1])[0]; };
 const surahOfPage = pg => Q ? Q[surahNoOfPage(pg) - 1][0] : '';
+const JUZ_NAMES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 const ribbon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
 function setReading(on){ document.body.classList.toggle('reading', on); if (!on) document.body.classList.remove('ctl'); }
 function renderMushaf(){
@@ -879,20 +899,44 @@ function renderPage(p, anim, keepCtl){
   p = Math.min(604, Math.max(1, p)); mView = {p}; mShowIndex = false; mLast = p; save('mushaf-page', p);
   setReading(true); if (!keepCtl) setCtl(false);
   const from = PAGES[p-1], to = PAGES[p] - 1, [s0] = saOf(from);
-  let html = '', open = false;
-  for (let id = from; id <= to; id++) {
-    const [s, a] = saOf(id);
-    if (a === 1) {
-      if (open) { html += '</p>'; open = false; }
-      html += `<div class="sban"><span>سورة ${Q[s-1][0]}</span></div>`;
-      if (s !== 1 && s !== 9) html += '<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>';
-    }
-    if (!open) { html += '<p class="qtext">'; open = true; }
-    const mk = !!markOfVerse(id);
+  const verseSpan = (id, words, end) => { // one verse, or the part of it on one line
+    const [s, a] = saOf(id), mk = !!markOfVerse(id);
     // a bookmarked verse ends with a round bookmark badge instead of its number; a highlighted one is tinted
-    html += `<span id="v${id}" data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${Q[s-1][2][a-1]}</em> ${mk ? `<i class="bmk" role="button" aria-label="إزالة الفاصل عن الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : `<em class="vn">\u06dd${ar(a)}</em>`}</span> `;
+    const tail = !end ? '' : mk ? ` <i class="bmk" role="button" aria-label="إزالة الفاصل عن الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : ` <em class="vn">\u06dd${ar(a)}</em>`;
+    return `<span data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${words}</em>${tail}</span>`;
+  };
+  let html = '';
+  if (LINES) {
+    // the printed page, line for line: every line starts and ends on the same word as the Madinah Mushaf
+    const L = LINES[p-1];
+    L.forEach((st, i) => {
+      if (st < 0) { html += `<div class="ln sban"><span>سورة ${Q[-st-1][0]}</span></div>`; return; }
+      if (st === 0) { html += '<div class="ln basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>'; return; }
+      const nx = L.slice(i + 1).find(x => x > 0) || (PAGES[p] * 1000 + 1);
+      let v = Math.floor(st / 1000), t = st % 1000; const ev = Math.floor(nx / 1000), et = nx % 1000;
+      const parts = [];
+      while (v < ev || (v === ev && t < et)) {
+        const [s, a] = saOf(v), toks = Q[s-1][2][a-1].split(' ');
+        const last = v === ev ? Math.min(et - 1, toks.length) : toks.length;
+        if (t <= last) parts.push(verseSpan(v, toks.slice(t - 1, last).join(' '), last === toks.length));
+        v++; t = 1;
+      }
+      html += `<div class="ln qtext">${parts.join(' ')}</div>`;
+    });
+  } else {
+    let open = false;
+    for (let id = from; id <= to; id++) {
+      const [s, a] = saOf(id);
+      if (a === 1) {
+        if (open) { html += '</p>'; open = false; }
+        html += `<div class="sban"><span>سورة ${Q[s-1][0]}</span></div>`;
+        if (s !== 1 && s !== 9) html += '<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>';
+      }
+      if (!open) { html += '<p class="qtext">'; open = true; }
+      html += verseSpan(id, Q[s-1][2][a-1], true) + ' ';
+    }
+    if (open) html += '</p>';
   }
-  if (open) html += '</p>';
   const marked = pageMarked(p);
   const gear = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
   const menu = '<svg viewBox="0 0 24 24"><path d="M4 6h11M4 12h11M4 18h11"/><circle cx="19.5" cy="6" r="1.2"/><circle cx="19.5" cy="12" r="1.2"/><circle cx="19.5" cy="18" r="1.2"/></svg>';
@@ -900,9 +944,9 @@ function renderPage(p, anim, keepCtl){
   list.innerHTML = `<section class="reader">
     <article class="page${anim ? ' ' + anim : ''}" id="mpage">
       ${marked ? `<span class="rib" aria-label="فاصل">${ribbon}</span>` : ''}
-      <header class="phead"><span>الجزء ${ar(juzOf(from))}</span><span>${surahOfPage(p)}</span></header>
-      <div class="pbody" id="pbody">${html}</div>
-      <footer class="pfoot"><span>${ar(p)}</span></footer>
+      <header class="phead">${surahOfPage(p)}<i>|</i>الجزء ${JUZ_NAMES[juzOf(from) - 1]}</header>
+      <div class="pbody${LINES ? ' lines' : ''}${p <= 2 ? ' opening' : ''}" id="pbody">${html}</div>
+      <footer class="pfoot"><span class="pnum"><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M16 3H104L116 17L104 31H16L4 17Z"/><path d="M19 7H101L110 17L101 27H19L10 17Z"/><circle cx="1.6" cy="17" r="1.6"/><circle cx="118.4" cy="17" r="1.6"/></svg><b>${ar(p)}</b></span></footer>
     </article>
     <div class="rtop rctl">
       <button class="rbtn" data-mback aria-label="الفهرس والفواصل والتمييزات">${menu}</button>
@@ -928,10 +972,22 @@ function fitPage(){
   const h = innerHeight - page.getBoundingClientRect().top - 6;
   page.style.height = Math.max(320, h) + 'px';
   body.classList.remove('scroll');
+  const lines = body.classList.contains('lines') ? [...body.querySelectorAll('.ln.qtext')] : [];
+  // with the line layout, judge height by the lines themselves: the Quran font's tall marks poke a little outside each line box
+  const kids = [...body.children], gap = body.classList.contains('opening') ? .35 : 0;
+  const fitsH = () => lines.length ? kids.reduce((h, k) => h + k.offsetHeight, 0) + gap * parseFloat(body.style.fontSize) * (kids.length - 1) <= body.clientHeight : body.scrollHeight <= body.clientHeight + 1;
+  const fits = () => fitsH() && lines.every(l => l.scrollWidth <= l.clientWidth + 1);
+  lines.forEach(l => l.classList.remove('short'));
   let lo = 10, hi = 40 * fs;
-  for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; body.style.fontSize = m + 'px'; if (body.scrollHeight <= body.clientHeight + 1) lo = m; else hi = m; }
+  for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; body.style.fontSize = m + 'px'; if (fits()) lo = m; else hi = m; }
   body.style.fontSize = lo + 'px';
-  if (body.scrollHeight > body.clientHeight + 2) body.classList.add('scroll'); // very small screens: never cut text off
+  if (lines.length && !body.classList.contains('opening')) {
+    body.classList.add('measure');
+    const w = body.clientWidth, short = lines.filter(l => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width < w * .72; });
+    body.classList.remove('measure');
+    short.forEach(l => l.classList.add('short'));
+  }
+  if (!fits()) body.classList.add('scroll'); // very small screens: never cut text off
 }
 addEventListener('resize', () => { if (document.body.classList.contains('reading')) fitPage(); });
 let tx = null, ty = 0;
@@ -979,7 +1035,7 @@ list.addEventListener('click', e => {
   if (mp && !mp.disabled) { renderPage(+mp.dataset.mp); return; }
 });
 
-function pulseVerse(id){ const v = $('v' + id); if (!v) return; v.classList.add('pulse'); setTimeout(() => v.classList.remove('pulse'), 1800); }
+function pulseVerse(id){ const vs = document.querySelectorAll(`[data-ay="${id}"]`); vs.forEach(v => v.classList.add('pulse')); setTimeout(() => vs.forEach(v => v.classList.remove('pulse')), 1800); }
 function railTo(n){ const el = $('s' + n); if (el) { scrollTo({top: el.getBoundingClientRect().top + scrollY - 12}); try { navigator.vibrate?.(5); } catch {} } }
 // Slide a finger along the number rail to jump through the surahs.
 list.addEventListener('touchmove', e => {
@@ -1064,7 +1120,7 @@ function paintPlayer(){
     $('plToggle').setAttribute('aria-label', audio.paused ? 'تشغيل' : 'إيقاف مؤقت');
   }
   document.querySelectorAll('.qtext span.play').forEach(x => x.classList.remove('play'));
-  if (player.id) $('v' + player.id)?.classList.add('play');
+  if (player.id) document.querySelectorAll(`.qtext [data-ay="${player.id}"]`).forEach(x => x.classList.add('play'));
 }
 function loadAyah(){
   audio.src = urlsFor(player.id, player.basm)[player.tries];
