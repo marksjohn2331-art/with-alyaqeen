@@ -643,6 +643,29 @@ html[data-dark] #aySheet{--wd:#7CC4FF}
 .taf-nav .btn{padding:0 10px;font-size:14px}
 .taf-nav .btn:disabled{opacity:.35}
 
+/* ---- Sayings (قبسات وأقوال) ---- */
+.qcard{margin-top:12px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));border-radius:20px;padding:4px 16px 12px;background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+.qhead{display:flex;align-items:center;gap:8px;border-bottom:1px solid color-mix(in srgb,var(--gold) 22%,transparent);margin-bottom:12px}
+.qhead b{flex:1;font-weight:600;font-size:17px}
+.qhead svg{width:22px;height:22px;fill:var(--gold)}
+.qhead button{min-height:48px;color:var(--gold);font-weight:600;font-size:14px;padding-inline-start:12px}
+.qwho{margin:0 0 4px;font-weight:600;font-size:15px}
+.qtx{margin:0;font-size:calc(18px*var(--fs));line-height:1.95}
+.qtx span{display:block;text-align:center}
+.qtx span+span:nth-child(odd){margin-top:.35em}
+.qsrc{margin:6px 0 0;color:var(--mute);font-size:13px}
+.qfoot{display:flex;align-items:center;gap:4px;margin-top:8px}
+.qfoot em{font-style:normal;font-size:13px;font-weight:600;color:var(--gold);padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.qfoot i{flex:1}
+.qfoot button{width:44px;height:44px;display:grid;place-items:center;color:var(--gold)}
+.qfoot svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.qfoot [aria-pressed=true] svg{fill:currentColor}
+.qpage{padding:14px 0 0}
+.qpage .qtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qpage h2{flex:1;font:700 28px/1.3 Amiri,serif;margin:0}
+.qpage .qtop button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--gold);font-weight:600;font-size:14px}
+.qpage .qcard{padding-top:14px;background:var(--card);border-color:var(--line)}
+
 /* ---- Share & install ---- */
 .hacts{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 16px}
 .hacts button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 0;text-align:start}
@@ -851,6 +874,7 @@ const TABS = [
   {k:'mushaf', l:'المصحف', h:'المصحف', icon:'star', end:'', sec:1},
   {k:'tasbih', l:'المسبحة', h:'المسبحة', icon:'star', end:'', sec:1},
   {k:'log', l:'سجلي', h:'سجل الأذكار', icon:'star', end:'', sec:1},
+  {k:'quotes', l:'قبسات وأقوال', h:'قبسات وأقوال', icon:'star', end:'', sec:1},
   {k:'home', l:'الرئيسية', h:'', icon:'star', end:'', sec:1},
   {k:'salah', l:'الصلاة', h:'', icon:'star', end:'', sec:1},
 ];
@@ -1040,13 +1064,14 @@ function open(k, scroll){
   document.body.dataset.view = tab.k;
   if (tab.k !== 'mushaf') { document.body.classList.remove('reading', 'ctl'); if (typeof stopPlayer === 'function') stopPlayer(); } // leaving the Mushaf takes its player and controls with it
   if (!tab.sec) lastAdhkar = tab.k;
-  const secNow = tab.sec ? tab.k : 'adhkar';
+  const secNow = tab.k === 'quotes' ? 'home' : tab.sec ? tab.k : 'adhkar';
   document.querySelectorAll('#bnav button').forEach(b => b.dataset.sec === secNow ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab.k));
   tabs.querySelector(`[data-t="${tab.k}"]`)?.scrollIntoView({inline:'nearest', block:'nearest'});
   if (tab.k === 'home') { renderHome(); scrollTo(0, 0); return; }
   if (tab.k === 'salah') { renderSalah(); scrollTo(0, 0); return; }
   if (tab.k === 'mushaf') { renderMushaf(); if (scroll) list.scrollIntoView({block:'start', behavior:'smooth'}); return; }
+  if (tab.k === 'quotes') { renderQuotes(); scrollTo(0, 0); return; }
   if (tab.k === 'log') { logV = null; renderLog(); scrollTo(0, 0); return; }
   if (tab.k === 'tasbih') { renderTasbih(); if (scroll) list.scrollIntoView({block:'start', behavior:'smooth'}); return; }
   list.innerHTML = D.map((d, i) => `
@@ -1087,6 +1112,37 @@ function tap(i){
     if (next > -1) setTimeout(() => $('c'+next).scrollIntoView({behavior:'smooth', block:'start'}), 350);
   }
 }
+// ---------- Sayings of the early Muslims and scholars ----------
+// i: id, w: who, t: topic, s: source book, x: text or v: verses of poetry. Each was checked against the text of the book named.
+const QUOTES = [{"i":"nazila","w":"الإمام الشافعي","t":"الفرج","s":"ديوان الإمام الشافعي، وتُنسب أيضًا لإبراهيم بن العباس الصولي","v":[["ولرُبَّ نازلةٍ يضيقُ لها الفتى","ذرعًا، وعندَ اللهِ منها المَخرجُ"],["ضاقتْ فلمّا استحكمتْ حلقاتُها","فُرِجتْ، وكنتُ أظنُّها لا تُفرَجُ"]]},{"i":"khayraysh","w":"عمر بن الخطاب رضي الله عنه","t":"الصبر","s":"الزهد للإمام أحمد","x":"وجدنا خيرَ عيشِنا بالصبر"},{"i":"hammdua","w":"عمر بن الخطاب رضي الله عنه","t":"الدعاء","s":"الفوائد لابن القيم","x":"إني لا أحمل همَّ الإجابة، ولكن همَّ الدعاء، فإذا أُلهمتُ الدعاء فإن الإجابة معه"},{"i":"shiath","w":"ابن القيم","t":"القلب","s":"مدارج السالكين","x":"في القلب شعثٌ لا يلمُّه إلا الإقبال على الله، وفيه وحشةٌ لا يزيلها إلا الأنس به في خلوته"},{"i":"ayyam","w":"الحسن البصري","t":"الوقت","s":"حلية الأولياء لأبي نعيم","x":"ابنَ آدم، إنما أنت أيام، كلما ذهب يومٌ ذهب بعضُك"},{"i":"dacayyam","w":"الإمام الشافعي","t":"الرضا","s":"ديوان الإمام الشافعي","v":[["دعِ الأيامَ تفعلُ ما تشاءُ","وطِبْ نفسًا إذا حكمَ القضاءُ"],["ولا تجزعْ لحادثةِ الليالي","فما لحوادثِ الدنيا بقاءُ"]]},{"i":"imama","w":"ابن تيمية","t":"اليقين","s":"مدارج السالكين لابن القيم","x":"بالصبر واليقين تُنال الإمامة في الدين"},{"i":"qayyidu","w":"عمر بن عبد العزيز","t":"الشكر","s":"الشكر لابن أبي الدنيا","x":"قيّدوا النعم بالشكر"},{"i":"waaza","w":"الإمام الشافعي","t":"الأخلاق","s":"مناقب الشافعي للبيهقي","x":"من وعظ أخاه سرًّا فقد نصحه وزانه، ومن وعظه علانيةً فقد فضحه وشانه"},{"i":"samak","w":"ابن تيمية","t":"الذكر والقرآن","s":"الوابل الصيب لابن القيم","x":"الذكر للقلب مثل الماء للسمك، فكيف يكون حال السمك إذا فارق الماء؟"},{"i":"waki","w":"الإمام الشافعي","t":"العلم","s":"ديوان الإمام الشافعي","v":[["شكوتُ إلى وكيعٍ سوءَ حفظي","فأرشدني إلى تركِ المعاصي"],["وأخبرني بأنَّ العلمَ نورٌ","ونورُ اللهِ لا يُهدى لعاصي"]]},{"i":"ras","w":"علي بن أبي طالب رضي الله عنه","t":"الصبر","s":"الصبر والثواب عليه لابن أبي الدنيا","x":"ألا إن الصبر من الإيمان بمنزلة الرأس من الجسد"},{"i":"farajan","w":"الإمام الشافعي","t":"الفرج","s":"ديوان الإمام الشافعي","v":[["صبرًا جميلًا ما أقربَ الفرَجا","من راقبَ اللهَ في الأمورِ نجا"],["من صدَقَ اللهَ لم ينلْهُ أذى","ومن رجاهُ يكونُ حيثُ رجا"]]},{"i":"qarc","w":"أبو الدرداء رضي الله عنه","t":"الدعاء","s":"شعب الإيمان للبيهقي","x":"من يُكثر قرع الباب يوشك أن يُفتح له، ومن يُكثر الدعاء يوشك أن يُستجاب له"},{"i":"tair","w":"ابن القيم","t":"القلب","s":"مدارج السالكين","x":"القلب في سيره إلى الله عز وجل بمنزلة الطائر، فالمحبة رأسه، والخوف والرجاء جناحاه"},{"i":"idaa","w":"ابن القيم","t":"الوقت","s":"الفوائد","x":"إضاعة الوقت أشدُّ من الموت؛ لأن إضاعة الوقت تقطعك عن الله والدار الآخرة، والموت يقطعك عن الدنيا وأهلها"},{"i":"ubali","w":"عمر بن الخطاب رضي الله عنه","t":"الرضا","s":"الفرج بعد الشدة لابن أبي الدنيا","x":"ما أبالي على أي حالٍ أصبحت، على ما أحب أو على ما أكره؛ وذلك لأني لا أدري الخيرَ فيما أحب أو فيما أكره"},{"i":"kullah","w":"عبد الله بن مسعود رضي الله عنه","t":"اليقين","s":"شعب الإيمان للبيهقي","x":"الصبر نصف الإيمان، واليقين الإيمان كله"},{"i":"cafawt","w":"الإمام الشافعي","t":"الأخلاق","s":"ديوان الإمام الشافعي","v":[["لمّا عفوتُ ولم أحقِدْ على أحدٍ","أرحتُ نفسي من همِّ العداواتِ"]]},{"i":"tahurat","w":"عثمان بن عفان رضي الله عنه","t":"الذكر والقرآن","s":"الزهد للإمام أحمد","x":"لو طهُرت قلوبكم ما شبعتم من كلام الله عز وجل"},{"i":"dunya","w":"الإمام الشافعي","t":"العلم","s":"مناقب الشافعي للبيهقي","x":"من أراد الدنيا فعليه بالعلم، ومن أراد الآخرة فعليه بالعلم"},{"i":"cada","w":"عمر بن عبد العزيز","t":"الصبر","s":"عدة الصابرين لابن القيم","x":"ما أنعم الله على عبدٍ نعمةً فانتزعها منه، فعاضه مكانها الصبر، إلا كان ما عوّضه خيرًا مما انتزعه"},{"i":"usr","w":"عمر بن الخطاب رضي الله عنه","t":"الفرج","s":"الفرج بعد الشدة لابن أبي الدنيا","x":"لن يغلب عُسرٌ يُسرين"},{"i":"sihaam","w":"الإمام الشافعي","t":"الدعاء","s":"ديوان الإمام الشافعي","v":[["أتهزأُ بالدعاءِ وتزدريهِ","وما تدري بما صنعَ الدعاءُ"],["سهامُ الليلِ لا تُخطي ولكنْ","لها أمدٌ وللأمدِ انقضاءُ"]]},{"i":"mawatin","w":"ابن القيم","t":"القلب","s":"الفوائد","x":"اطلب قلبك في ثلاثة مواطن: عند سماع القرآن، وفي مجالس الذكر، وفي أوقات الخلوة"},{"i":"hasibu","w":"عمر بن الخطاب رضي الله عنه","t":"الوقت","s":"الزهد للإمام أحمد","x":"حاسبوا أنفسكم قبل أن تحاسبوا، وزنوا أنفسكم قبل أن توزنوا"},{"i":"rida","w":"عمر بن الخطاب رضي الله عنه","t":"الرضا","s":"مدارج السالكين لابن القيم","x":"الخير كله في الرضا، فإن استطعت أن ترضى وإلا فاصبر"},{"i":"janna","w":"ابن تيمية","t":"اليقين","s":"مدارج السالكين لابن القيم","x":"إن في الدنيا جنةً من لم يدخلها لم يدخل جنة الآخرة"},{"i":"mazid","w":"علي بن أبي طالب رضي الله عنه","t":"الشكر","s":"شعب الإيمان للبيهقي","x":"إن النعمة موصولةٌ بالشكر، والشكر متعلقٌ بالمزيد"},{"i":"nush","w":"الإمام الشافعي","t":"الأخلاق","s":"ديوان الإمام الشافعي","v":[["تعمَّدني بنصحِكَ في انفرادي","وجنِّبني النصيحةَ في الجماعهْ"],["فإنَّ النصحَ بين الناسِ نوعٌ","من التوبيخِ لا أرضى استماعَهْ"]]},{"i":"halawa","w":"الحسن البصري","t":"الذكر والقرآن","s":"حلية الأولياء لأبي نعيم","x":"تفقّدوا الحلاوة في ثلاث: في الصلاة، وفي القرآن، وفي الذكر"},{"i":"ahwaj","w":"الإمام أحمد بن حنبل","t":"العلم","s":"مدارج السالكين لابن القيم","x":"الناس إلى العلم أحوج منهم إلى الطعام والشراب"},{"i":"sahirat","w":"الإمام الشافعي","t":"الفرج","s":"ديوان الإمام الشافعي","v":[["سهرتْ أعينٌ ونامتْ عيونُ","في أمورٍ تكونُ أو لا تكونُ"]]},{"i":"sarra","w":"أبو الدرداء رضي الله عنه","t":"الدعاء","s":"شعب الإيمان للبيهقي","x":"ادعُ الله في يوم سرّائك، لعله يستجيب لك في يوم ضرّائك"},{"i":"nur","w":"عبد الله بن عباس رضي الله عنهما","t":"القلب","s":"مدارج السالكين لابن القيم","x":"إن للحسنة نورًا في القلب، وضياءً في الوجه، وقوةً في البدن، وزيادةً في الرزق، ومحبةً في قلوب الخلق"},{"i":"nafsuk","w":"حكمة نقلها الإمام الشافعي","t":"الوقت","s":"الداء والدواء لابن القيم","x":"ونفسك إن لم تشغلها بالحق وإلا شغلتك بالباطل"},{"i":"qanaa","w":"الإمام الشافعي","t":"الرضا","s":"ديوان الإمام الشافعي","v":[["رأيتُ القناعةَ رأسَ الغنى","فصرتُ بأذيالها ممتسِكْ"]]},{"i":"zann","w":"الحسن البصري","t":"اليقين","s":"حلية الأولياء لأبي نعيم","x":"إن المؤمن أحسنَ الظن بربه فأحسنَ العمل، وإن المنافق أساء الظن فأساء العمل"},{"i":"safih","w":"الإمام الشافعي","t":"الأخلاق","s":"ديوان الإمام الشافعي","v":[["يخاطبني السفيهُ بكلِّ قبحٍ","فأكرهُ أن أكونَ له مجيبا"],["يزيدُ سفاهةً فأزيدُ حِلمًا","كعودٍ زاده الإحراقُ طيبا"]]},{"i":"qima","w":"الإمام الشافعي","t":"الذكر والقرآن","s":"مناقب الشافعي للبيهقي","x":"من تعلّم القرآن عظُمت قيمته"},{"i":"khashya","w":"عبد الله بن مسعود رضي الله عنه","t":"العلم","s":"الزهد للإمام أحمد","x":"ليس العلم بكثرة الرواية، ولكن العلم الخشية"},{"i":"dawaa","w":"ابن القيم","t":"الدعاء","s":"الداء والدواء","x":"الدعاء من أنفع الأدوية، وهو عدو البلاء، يدفعه ويعالجه، ويمنع نزوله، ويرفعه أو يخففه إذا نزل"},{"i":"sarira","w":"من وصايا السلف، رواها عون بن عبد الله","t":"القلب","s":"حلية الأولياء لأبي نعيم","x":"من أصلح سريرته أصلح الله علانيته، ومن أصلح ما بينه وبين الله أصلح الله ما بينه وبين الناس"},{"i":"safir","w":"الإمام الشافعي","t":"الأخلاق","s":"ديوان الإمام الشافعي","v":[["سافرْ تجدْ عوضًا عمَّن تفارقُهُ","وانصبْ فإنَّ لذيذَ العيشِ في النَّصَبِ"]]},{"i":"hammuh","w":"ابن القيم","t":"اليقين","s":"الفوائد","x":"إذا أصبح العبد وأمسى وليس همّه إلا الله وحده، تحمّل الله سبحانه حوائجه كلها، وحمل عنه كل ما أهمّه"},{"i":"nafila","w":"الإمام الشافعي","t":"العلم","s":"حلية الأولياء لأبي نعيم","x":"طلب العلم أفضل من صلاة النافلة"},{"i":"jannati","w":"ابن تيمية","t":"اليقين","s":"الوابل الصيب لابن القيم","x":"ما يصنع أعدائي بي؟ أنا جنتي وبستاني في صدري، إن رحت فهي معي لا تفارقني"},{"i":"masa","w":"عبد الله بن عمر رضي الله عنهما","t":"الوقت","s":"حلية الأولياء لأبي نعيم","x":"إذا أصبحت فلا تنتظر المساء، وإذا أمسيت فلا تنتظر الصباح"},{"i":"qasa","w":"الإمام الشافعي","t":"الدعاء","s":"ديوان الإمام الشافعي","v":[["ولمّا قسا قلبي وضاقتْ مذاهبي","جعلتُ الرجا مني لعفوكَ سُلَّما"],["تعاظمني ذنبي فلمّا قرنتُهُ","بعفوكَ ربي كان عفوُكَ أعظما"]]},{"i":"addaba","w":"الإمام الشافعي","t":"العلم","s":"ديوان الإمام الشافعي","v":[["كلّما أدّبني الدهرُ","أراني نقصَ عقلي"],["وإذا ما ازددتُ علمًا","زادني علمًا بجهلي"]]},{"i":"sabil","w":"الإمام الشافعي","t":"الأخلاق","s":"حلية الأولياء لأبي نعيم","x":"ليس إلى السلامة من الناس سبيل، فانظر إلى ما يصلح دينك فالزمه"},{"i":"rizq","w":"الإمام الشافعي","t":"اليقين","s":"ديوان الإمام الشافعي","v":[["توكلتُ في رزقي على اللهِ خالقي","وأيقنتُ أنَّ اللهَ لا شكَّ رازقي"]]},{"i":"kafa","w":"عبد الله بن مسعود رضي الله عنه","t":"القلب","s":"الزهد للإمام أحمد","x":"كفى بخشية الله علمًا، وكفى بالاغترار جهلًا"},{"i":"salihin","w":"الإمام الشافعي","t":"الأخلاق","s":"ديوان الإمام الشافعي","v":[["أحبُّ الصالحينَ ولستُ منهمْ","لعلّي أن أنالَ بهم شفاعهْ"]]}];
+let qFav = load('quote-fav', []), qTopic = '';
+const todayQuote = () => { const d = new Date(), n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 11, 29)) / 864e5); return QUOTES[((n % QUOTES.length) + QUOTES.length) % QUOTES.length]; };
+const quoteText = q => q.x || q.v.map(b => b.join(' … ')).join('\n');
+function quoteHtml(q, today){
+  const on = qFav.includes(q.i);
+  return `<p class="qwho">${q.w}</p><p class="qtx">${q.v ? q.v.flat().map(h => `<span>${h}</span>`).join('') : `«${q.x}»`}</p><p class="qsrc">${q.s}</p>
+    <div class="qfoot"><em>${today ? 'مقولة اليوم' : q.t}</em>${today ? `<em>${q.t}</em>` : ''}<i></i><button data-qfav="${q.i}" aria-pressed="${on}" aria-label="${on ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}"><svg viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg></button><button data-qshare="${q.i}" aria-label="مشاركة">${INST.share}</button></div>`;
+}
+function renderQuotes(){
+  const topics = [...new Set(QUOTES.map(q => q.t))], show = QUOTES.filter(q => !qTopic || (qTopic === '*' ? qFav.includes(q.i) : q.t === qTopic));
+  const chip = (k, l) => `<button data-qt="${k}" aria-pressed="${qTopic === k}">${l}</button>`;
+  list.innerHTML = `<section class="qpage"><div class="qtop"><h2>قبسات وأقوال</h2><button data-qback>الرئيسية</button></div>
+    <div class="phr" role="group" aria-label="الموضوع">${chip('', 'الكل')}${chip('*', 'المفضلة')}${topics.map(t => chip(t, t)).join('')}</div>
+    ${show.map(q => `<article class="qcard">${quoteHtml(q)}</article>`).join('') || '<div class="mempty"><b>لا توجد مفضلة بعد</b><p>اضغط النجمة تحت أي قول ليُحفظ هنا.</p></div>'}</section>`;
+}
+list.addEventListener('click', async e => {
+  const f = e.target.closest('[data-qfav]'), sh = e.target.closest('[data-qshare]'), t = e.target.closest('[data-qt]');
+  if (f) {
+    const k = f.dataset.qfav, on = !qFav.includes(k); qFav = on ? [...qFav, k] : qFav.filter(x => x !== k); save('quote-fav', qFav);
+    if (tab.k === 'quotes' && qTopic === '*') { renderQuotes(); return; }
+    f.setAttribute('aria-pressed', on); f.setAttribute('aria-label', on ? 'إزالة من المفضلة' : 'إضافة للمفضلة');
+  } else if (sh) {
+    const q = QUOTES.find(x => x.i === sh.dataset.qshare), text = `${q.x ? `«${q.x}»` : quoteText(q)}\n\n${q.w}\n(${q.s})`;
+    if (navigator.share) { try { await navigator.share({text}); } catch {} return; }
+    try { await navigator.clipboard.writeText(text); flash('نُسخ القول'); } catch { flash('تعذّر النسخ'); }
+  } else if (t) { qTopic = t.dataset.qt; const x = list.querySelector('.phr').scrollLeft; renderQuotes(); list.querySelector('.phr').scrollLeft = x; }
+  else if (e.target.closest('[data-qback]')) { open('home'); try { history.replaceState(null, '', '#home'); } catch {} }
+});
 // ---------- Share & install guide ----------
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const INST = {
@@ -1131,6 +1187,7 @@ function renderHome(){
   const quran = pg ? `الصفحة ${ar(pg)}${Q ? ' · سورة ' + surahOfPage(pg) : ''}` : 'ابدأ القراءة';
   list.innerHTML = `<section class="home">
     <button class="sug" data-go="${auto}"><div><small>الآن</small><b>${sugTitle}</b><span>${pr.done >= pr.n ? 'أتممتها اليوم، تقبّل الله ✓' : pr.done ? `${ar(pr.done)} من ${ar(pr.n)} · أكمل` : `${ar(pr.n)} ذكرًا · ابدأ الآن`}</span></div><span aria-hidden="true">‹</span></button>
+    <div class="qcard"><div class="qhead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5q.8 6.200 7 7-6.200.8-7 7-.8-6.200-7-7 6.200-.8 7-7zM18.500 2q.4 2.600 3 3-2.600.4-3 3-.4-2.600-3-3 2.600-.4 3-3zM19 16q.3 2.200 2.500 2.500-2.200.3-2.500 2.500-.3-2.200-2.500-2.500 2.200-.3 2.500-2.500z"/></svg><b>قبسات وأقوال</b><button data-go="quotes">عرض الكل ‹</button></div>${quoteHtml(todayQuote(), true)}</div>
     <div class="hgrid">
       <button class="hcard" data-go="mushaf"><i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></i><small>المصحف</small><b>${pg ? 'متابعة القراءة' : 'القرآن الكريم'}</b><span>${quran}</span></button>
       <button class="hcard" data-go="tasbih">${tasTotal ? `<i class="hcnt">${ar(tasTotal)}</i>` : ''}${`<i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 17v4.5"/></svg></i>`}<small>المسبحة</small><b>${PHRASES[tas.p]}</b><span>${tasTotal ? 'المجموع ' + ar(tasTotal) : 'ابدأ التسبيح'}</span></button>
