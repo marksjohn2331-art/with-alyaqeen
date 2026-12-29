@@ -697,7 +697,7 @@ function open(k, scroll){
   tabs.parentElement.hidden = !!tab.sec;
   $('pray').hidden = !(tab.k === 'home' || tab.k === 'salah');
   document.body.dataset.view = tab.k;
-  if (tab.k !== 'mushaf') document.body.classList.remove('reading');
+  if (tab.k !== 'mushaf') { document.body.classList.remove('reading', 'ctl'); if (typeof stopPlayer === 'function') stopPlayer(); } // leaving the Mushaf takes its player and controls with it
   if (!tab.sec) lastAdhkar = tab.k;
   const secNow = tab.sec ? tab.k : 'adhkar';
   document.querySelectorAll('#bnav button').forEach(b => b.dataset.sec === secNow ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
@@ -821,7 +821,7 @@ const surahNoOfPage = pg => { const last = saOf(PAGES[pg] - 1); return last[1] <
 const surahOfPage = pg => Q ? Q[surahNoOfPage(pg) - 1][0] : '';
 const JUZ_NAMES = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','الثلاثون'];
 const ribbon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
-function setReading(on){ document.body.classList.toggle('reading', on); if (!on) document.body.classList.remove('ctl'); }
+function setReading(on){ document.body.classList.toggle('reading', on); if (!on) { document.body.classList.remove('ctl'); if (typeof paintPlayer === 'function') paintPlayer(); } }
 function renderMushaf(){
   setReading(false);
   if (!Q) {
