@@ -432,6 +432,65 @@ html[data-style=clay] .bnav{background:color-mix(in srgb,#F1D9C8 88%,transparent
 .stprev i{display:block;border-radius:6px;flex:1}
 .stprev i:nth-child(2){flex:.7}
 .stnote{color:var(--mute);font-size:12px;margin:8px 0 0}
+
+/* ---- shared bits for the newer styles ---- */
+.hcard .hcnt~.hic{display:none}
+html[data-style=glass] .tool,html[data-style=heritage] .tool,html[data-style=mint] .tool{border-radius:14px}
+html[data-style=glass] .pray .ptop,html[data-style=heritage] .pray .ptop,html[data-style=mint] .pray .ptop{background:none;border:0;padding:8px 8px 4px}
+html[data-style=glass] .pray,html[data-style=heritage] .pray,html[data-style=mint] .pray{padding:12px 12px 14px}
+html[data-style=glass] .hcnt,html[data-style=heritage] .hcnt,html[data-style=mint] .hcnt{display:none}
+html[data-style=glass] .hcnt~.hic,html[data-style=heritage] .hcnt~.hic,html[data-style=mint] .hcnt~.hic{display:block}
+html[data-style=glass] .hcard .hic,html[data-style=heritage] .hcard .hic{width:42px;height:42px;top:50%;transform:translateY(-50%)}
+
+/* ---- Style: Gold Glass ---- */
+html[data-style=glass] body{background:radial-gradient(70% 45% at 0% 25%,#1F4A48 0%,transparent 70%),radial-gradient(60% 35% at 95% 0%,#5A4520 0%,transparent 70%),radial-gradient(60% 40% at 100% 90%,#2A2414 0%,transparent 70%),var(--bg);background-attachment:fixed}
+html[data-style=glass] nav.wrap{background:transparent}
+html[data-style=glass] h1{color:#F0CF86}
+html[data-style=glass] .pray .ptop strong{color:#F0CF86}
+html[data-style=glass] .pray,html[data-style=glass] .hcard,html[data-style=glass] .chips button,html[data-style=glass] .player,html[data-style=glass] .tool{background:linear-gradient(160deg,#ffffff14,#ffffff06);border-color:#ffffff22;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px #00000059,inset 0 1px 0 #ffffff1c}
+html[data-style=glass] .city{background:#ffffff10;border-color:#ffffff26}
+html[data-style=glass] .times div{background:#ffffff0c;border-color:#ffffff1e;box-shadow:inset 0 1px 0 #ffffff12}
+html[data-style=glass] .times .now{background:linear-gradient(170deg,#F3CF7A,#D9A23E);border:0;box-shadow:0 0 20px #E2B65A66}
+html[data-style=glass] .times .now span,html[data-style=glass] .times .now b{color:#2A1E0A}
+html[data-style=glass] .sug{background:linear-gradient(110deg,#F6D486,#E3AE45);color:#2A1E0A;box-shadow:0 0 34px #E2B65A55,inset 0 1px 0 #ffffff66}
+html[data-style=glass] .bnav{background:linear-gradient(160deg,#ffffff14,#ffffff07);border-color:#ffffff22}
+html[data-style=glass] .bnav button[aria-current=page]{background:linear-gradient(160deg,#E2B65A55,#E2B65A22);color:#F3D48C;border:1px solid #E2B65A99;box-shadow:0 0 18px #E2B65A44}
+
+/* ---- Style: Heritage ---- */
+html[data-style=heritage] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23EFE2D1' stroke-width='.8'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z' transform='rotate(45 28 28)'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0/90px,var(--bg)}
+html[data-style=heritage] nav.wrap{background:var(--bg)}
+html[data-style=heritage] .pray{background:linear-gradient(180deg,#FBEBDD,#FFF8F0);border-color:#E9C4A8}
+html[data-style=heritage] .tool,html[data-style=heritage] .city{background:#FBE9DA;border-color:#E9C4A8}
+html[data-style=heritage] .times div{position:relative;background:#FFFAF3;border:1px solid #EBCFB8}
+html[data-style=heritage] .times div::before,html[data-style=heritage] .times div::after{content:"";position:absolute;top:3px;width:12px;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath d='M1 11V1h10' fill='none' stroke='%23D9A27E' stroke-width='1.2'/%3E%3Ccircle cx='4' cy='4' r='1.2' fill='%23D9A27E'/%3E%3C/svg%3E")}
+html[data-style=heritage] .times div::before{right:3px;transform:scaleX(-1)}
+html[data-style=heritage] .times div::after{left:3px}
+html[data-style=heritage] .times .now{background:#C8643E;border-color:#E2A06E;box-shadow:0 0 0 2px #F3C79A}
+html[data-style=heritage] .times .now span,html[data-style=heritage] .times .now b{color:#FFF6EA}
+html[data-style=heritage] .sug{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1' stroke-opacity='.1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z' transform='rotate(45 28 28)'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0/70px,linear-gradient(110deg,#C25A33,#D2734A);color:#FFF6EA;border:1px solid #E2A06E}
+html[data-style=heritage] .hcard{background:#FFFAF3;border-color:#EBCFB8}
+html[data-style=heritage] .hcard .hic{width:52px;height:52px;padding:11px;top:42%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFF6EA' stroke='%23D9B99A' stroke-width='1.2'%3E%3Cpath d='M30 2l8 11 13-2-2 13 9 6-9 6 2 13-13-2-8 11-8-11-13 2 2-13-9-6 9-6-2-13 13 2z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;color:#C9962F}
+html[data-style=heritage] .hcard .hic svg{stroke-width:1.9}
+html[data-style=heritage] .bnav{background:#1E3A4A;border-color:#1E3A4A;box-shadow:0 10px 28px #1E3A4A55}
+html[data-style=heritage] .bnav button{color:#E9DCC8}
+html[data-style=heritage] .bnav button[aria-current=page]{background:#C8643E;color:#FFF6EA}
+
+/* ---- Style: Mint ---- */
+html[data-style=mint] body{background:radial-gradient(80% 40% at 100% 0%,#FFFFFF 0%,transparent 70%),var(--bg);background-attachment:fixed}
+html[data-style=mint] nav.wrap{background:var(--bg)}
+html[data-style=mint] .pray,html[data-style=mint] .hcard,html[data-style=mint] .player{background:linear-gradient(160deg,#FFFFFFee,#F6FAF7cc);border-color:#FFFFFF;box-shadow:0 8px 24px #2F5A4414}
+html[data-style=mint] .pray{background:linear-gradient(160deg,#FFFFFFee,#F6FAF7cc)}
+html[data-style=mint] .pray .ptop::before{opacity:.35;inset:-12px -12px auto auto;width:60%;height:150px;-webkit-mask:linear-gradient(225deg,#000,transparent 70%);mask:linear-gradient(225deg,#000,transparent 70%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23C9D8CF' stroke-width='1'%3E%3Cpath d='M28 6l6.4 15.6L50 28l-15.6 6.4L28 50l-6.4-15.6L6 28l15.6-6.4z'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z' transform='rotate(45 28 28)'/%3E%3Cpath d='M12.4 12.4h31.2v31.2H12.4z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px}
+html[data-style=mint] .tool,html[data-style=mint] .city{background:#E3ECE6;border-color:#D3E0D8}
+html[data-style=mint] .times div{background:#EEF4F0;border-color:#DCE7E0}
+html[data-style=mint] .times .now{background:linear-gradient(170deg,#F0C276,#DE9B45);border:0;box-shadow:0 4px 14px #DE9B4555}
+html[data-style=mint] .times .now span,html[data-style=mint] .times .now b{color:#3E2A10}
+html[data-style=mint] .sug{background:linear-gradient(110deg,#F6D9A6,#EDBE76);color:#4A3214;box-shadow:0 8px 22px #E4A9502e}
+html[data-style=mint] .hcard .hic{color:#7E9A8A}
+html[data-style=mint] .hcard span{color:#4E6A5B}
+html[data-style=mint] .bnav{background:#FFFFFFdd;border-color:#FFFFFF}
+html[data-style=mint] .bnav button[aria-current=page]{background:#D8E7DE;color:#1F3A2E;box-shadow:none}
+html[data-style=mint] .bnav button[aria-current=page] svg{stroke:#D08A2E}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -458,6 +517,9 @@ const STYLES = {
   dusk:    ['الغسق الهادئ', ['', 1, '#0F1724', '#182234', '#2B3850', '#EEE7D6', '#A8B0BE', '#D6B26A', '#9CC2A6']],
   earth:   ['الطبيعي الترابي', ['', 0, '#F6F0E7', '#FCF8F2', '#E6DACB', '#3B2A20', '#8A7565', '#B4724F', '#6F8E5E']],
   clay:    ['الترابي الدافئ', ['', 0, '#F8EEE5', '#FDF6EF', '#EBD8C8', '#3E2A20', '#8E7262', '#B8664A', '#6F8E5E']],
+  glass:   ['زجاجي ذهبي', ['', 1, '#0B1214', '#152023', '#2A3A3D', '#EEE7D6', '#A9B3B2', '#E2B65A', '#9CC2A6']],
+  heritage:['تراثي', ['', 0, '#FBF4EA', '#FFFAF3', '#EAD3BE', '#1E3A4A', '#7A6A5E', '#C8643E', '#6F8E5E']],
+  mint:    ['نعناعي', ['', 0, '#ECF2EE', '#F8FBF9', '#D6E2DA', '#1F3A2E', '#6E8077', '#B9792A', '#5E8D6E']],
 };
 window.applyTheme = k => {
   let st = 'classic'; try { st = JSON.parse(localStorage.getItem('style')) || 'classic'; } catch {}
@@ -820,7 +882,7 @@ function renderHome(){
     <button class="sug" data-go="${auto}"><div><small>الآن</small><b>${sugTitle}</b><span>${pr.done >= pr.n ? 'أتممتها اليوم، تقبّل الله ✓' : pr.done ? `${ar(pr.done)} من ${ar(pr.n)} · أكمل` : `${ar(pr.n)} ذكرًا · ابدأ الآن`}</span></div><span aria-hidden="true">‹</span></button>
     <div class="hgrid">
       <button class="hcard" data-go="mushaf"><i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></svg></i><small>المصحف</small><b>${pg ? 'متابعة القراءة' : 'القرآن الكريم'}</b><span>${quran}</span></button>
-      <button class="hcard" data-go="tasbih">${tasTotal ? `<i class="hcnt">${ar(tasTotal)}</i>` : `<i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 17v4.5"/></svg></i>`}<small>المسبحة</small><b>${PHRASES[tas.p]}</b><span>${tasTotal ? 'المجموع ' + ar(tasTotal) : 'ابدأ التسبيح'}</span></button>
+      <button class="hcard" data-go="tasbih">${tasTotal ? `<i class="hcnt">${ar(tasTotal)}</i>` : ''}${`<i class="hic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 17v4.5"/></svg></i>`}<small>المسبحة</small><b>${PHRASES[tas.p]}</b><span>${tasTotal ? 'المجموع ' + ar(tasTotal) : 'ابدأ التسبيح'}</span></button>
     </div>
     <p class="htitle">الأذكار</p>
     <div class="chips">${TABS.filter(x => !x.sec).map(x => { const q = progress(x.k); return `<button data-go="${x.k}" class="${q.n && q.done >= q.n ? 'ok' : ''}">${x.l}${q.n && q.done >= q.n ? ' ✓' : ''}</button>`; }).join('')}</div>
@@ -1304,7 +1366,7 @@ function paintThemes(){
   const group = dark => Object.entries(THEMES).filter(([, t]) => t[1] === dark).map(([k, t]) => btn(k, t[0], t[2], t[3], t[7])).join('');
   const stl = load('style', 'classic') || 'classic';
   const prev = (k, [, t]) => { const c = t || ['', 0, '#F9F6EF', '#FFFDF8', '#DDD5C9', '#1F1C1A', '', '#9A7B4F'];
-    return `<span class="stprev" style="background:${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : c[7]}"></i></span>`; };
+    return `<span class="stprev" style="background:${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : k === 'mint' ? '#fff' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : k === 'glass' ? 'linear-gradient(110deg,#F6D486,#E3AE45)' : k === 'mint' ? '#EDBE76' : k === 'heritage' ? '#1E3A4A' : c[7]}"></i></span>`; };
   const stHtml = `<h4>النمط</h4><div class="stgrid">${Object.entries(STYLES).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>
     <h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
   $('thBody').innerHTML = stHtml + `<div class="thgrid">${btn('', 'حسب الجوال', '#F9F6EF', '#2E3A36', '#CDAF73').replace('aria-pressed="false"', `aria-pressed="${!theme && (load('style', 'classic') || 'classic') === 'classic'}"`)}</div>
