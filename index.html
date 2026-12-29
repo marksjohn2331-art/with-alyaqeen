@@ -493,6 +493,14 @@ html[data-style=mint] .bnav button[aria-current=page]{background:#D8E7DE;color:#
 html[data-style=mint] .bnav button[aria-current=page] svg{stroke:#D08A2E}
 .dlghead{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-20px;z-index:2;background:var(--card);margin:-20px -20px 6px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
 .dlghead h3{margin:0}
+/* Mushaf text size */
+.rfs{top:calc(max(10px,env(safe-area-inset-top)) + 64px);inset-inline:0;width:max-content;max-width:none;gap:4px;padding:4px;border-radius:24px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px #0000001f}
+.rfs button{width:44px;height:40px;border-radius:20px;font-weight:600;font-size:16px;color:var(--gold)}
+.rfs button:disabled{opacity:.35}
+.rfs span{min-width:92px;text-align:center;font-size:13px;font-weight:600;color:var(--mute)}
+.pbody.flow{justify-content:flex-start;padding:0 6px 24px}
+.pbody.flow .qtext{text-align:justify;line-height:2}
+.pbody.flow .sban{font-size:.8em}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -1022,6 +1030,9 @@ function paintSurahList(q){
   const pageRow = num >= 1 && num <= 604 ? `<button class="scard" data-mp="${num}"><span class="no">ص</span><div><b>الصفحة ${ar(num)}</b><small>اذهب للصفحة</small></div><span class="pg"><i aria-hidden="true">‹</i></span></button>` : '';
   $('slist').innerHTML = rows.join('') + pageRow || '<p class="mload">لا توجد سورة بهذا الاسم.</p>';
 }
+// Mushaf text size: 0 = the whole page on one screen (15 lines like the print); higher = bigger text that flows and scrolls
+const MFS = [0, 24, 28, 33, 38, 44];
+let mFs = Math.min(MFS.length - 1, Math.max(0, load('mushaf-fs', 0) | 0));
 function renderPage(p, anim, keepCtl){
   p = Math.min(604, Math.max(1, p)); mView = {p}; mShowIndex = false; mLast = p; save('mushaf-page', p);
   setReading(true); if (!keepCtl) setCtl(false);
@@ -1033,7 +1044,7 @@ function renderPage(p, anim, keepCtl){
     return `<span data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${words}</em>${tail}</span>`;
   };
   let html = '';
-  if (LINES) {
+  if (LINES && !mFs) {
     // the printed page, line for line: every line starts and ends on the same word as the Madinah Mushaf
     const L = LINES[p-1];
     L.forEach((st, i) => {
@@ -1072,7 +1083,7 @@ function renderPage(p, anim, keepCtl){
     <article class="page${anim ? ' ' + anim : ''}" id="mpage">
       ${marked ? `<span class="rib" aria-label="فاصل">${ribbon}</span>` : ''}
       <header class="phead">${surahOfPage(p)}<i>|</i>الجزء ${JUZ_NAMES[juzOf(from) - 1]}</header>
-      <div class="pbody${LINES ? ' lines' : ''}${p <= 2 ? ' opening' : ''}" id="pbody">${html}</div>
+      <div class="pbody${LINES && !mFs ? ' lines' : ''}${mFs ? ' flow' : ''}${p <= 2 ? ' opening' : ''}" id="pbody">${html}</div>
       <footer class="pfoot"><span class="pnum"><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M16 3H104L116 17L104 31H16L4 17Z"/><path d="M19 7H101L110 17L101 27H19L10 17Z"/><circle cx="1.6" cy="17" r="1.6"/><circle cx="118.4" cy="17" r="1.6"/></svg><b>${ar(p)}</b></span></footer>
     </article>
     <div class="rtop rctl">
@@ -1084,6 +1095,11 @@ function renderPage(p, anim, keepCtl){
       <button class="rbtn book" data-book aria-pressed="${marked}" aria-label="${marked ? 'إزالة الفاصل' : 'ضع فاصلًا'}">${ribbon}</button>
       <label class="rslide"><span class="sr">الصفحة</span><input type="range" id="pslide" min="1" max="604" value="${p}" dir="rtl" aria-label="انتقل إلى صفحة"><output id="pslideOut">${ar(p)}</output></label>
       <button class="rbtn" data-rsearch aria-label="بحث عن سورة أو صفحة">${lens}</button>
+    </div>
+    <div class="rfs rctl" role="group" aria-label="حجم خط المصحف">
+      <button data-rfs="-1" aria-label="تصغير خط المصحف"${mFs ? '' : ' disabled'}>أ−</button>
+      <span>${mFs ? `الحجم ${ar(mFs)}` : 'الصفحة كاملة'}</span>
+      <button data-rfs="1" aria-label="تكبير خط المصحف"${mFs < MFS.length - 1 ? '' : ' disabled'}>أ+</button>
     </div></section>`;
   const sl = $('pslide');
   sl.addEventListener('input', () => { $('pslideOut').textContent = ar(+sl.value); document.querySelector('.rtitle').textContent = `الصفحة ${ar(+sl.value)} · سورة ${surahOfPage(+sl.value)}`; });
@@ -1099,6 +1115,7 @@ function fitPage(){
   const h = innerHeight - page.getBoundingClientRect().top - 6;
   page.style.height = Math.max(320, h) + 'px';
   body.classList.remove('scroll');
+  if (body.classList.contains('flow')) { body.style.fontSize = MFS[mFs] + 'px'; body.classList.add('scroll'); return; }
   const lines = body.classList.contains('lines') ? [...body.querySelectorAll('.ln.qtext')] : [];
   // with the line layout, judge height by the lines themselves: the Quran font's tall marks poke a little outside each line box
   const kids = [...body.children], gap = body.classList.contains('opening') ? .35 : 0;
@@ -1151,6 +1168,8 @@ list.addEventListener('click', e => {
   const rl = e.target.closest('[data-rail]'); if (rl) { railTo(+rl.dataset.rail); return; }
   const go = e.target.closest('.mgo'); if (go) { renderPage(+go.dataset.mp); if (go.dataset.ay) pulseVerse(+go.dataset.ay); return; }
   if (e.target.closest('[data-rset]')) { $('themeBtn').click(); return; }
+  const fb = e.target.closest('[data-rfs]');
+  if (fb) { mFs = Math.min(MFS.length - 1, Math.max(0, mFs + +fb.dataset.rfs)); save('mushaf-fs', mFs); renderPage(mView.p, null, true); return; }
   if (e.target.closest('[data-rsearch]')) { mView = null; mShowIndex = true; mTab = 'index'; mIdx = 'surah'; mFocusSearch = true; setCtl(false); renderMushaf(); scrollTo(0, 0); return; }
   if (e.target.closest('[data-mback]')) { mView = null; mShowIndex = true; setCtl(false); renderMushaf(); scrollTo(0, 0); return; }
   if (e.target.closest('[data-book]')) {
