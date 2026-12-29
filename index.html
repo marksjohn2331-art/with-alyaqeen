@@ -590,6 +590,11 @@ html:not([data-dark]) body.reading{background:#fff!important}
 .pfoot.odd .pnum b{transform:translateX(-9px)}
 body.reading .page{padding-bottom:max(2px,calc(env(safe-area-inset-bottom) - 12px))}
 
+/* the reading screen stays still: only enlarged text scrolls, inside its own box */
+html:has(body.reading){overflow:hidden;overscroll-behavior:none}
+body.reading{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none}
+body.reading .pbody.scroll{overscroll-behavior:contain}
+
 /* ---- Share & install ---- */
 .hacts{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 16px}
 .hacts button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 0;text-align:start}
@@ -1339,6 +1344,12 @@ list.addEventListener('touchend', e => {
     if (np >= 1 && np <= 604) renderPage(np, dx > 0 ? 'in-l' : 'in-r');
   }
 }, {passive: true});
+// iPhone still bounces a fixed page, so a one-finger drag on the Mushaf moves nothing (swiping between pages and pinching still work)
+document.addEventListener('touchmove', e => {
+  if (!document.body.classList.contains('reading') || e.touches.length > 1 || !e.cancelable || (window.visualViewport && visualViewport.scale > 1.01)) return;
+  if (e.target.closest('.pbody.scroll, input, select, dialog')) return;
+  e.preventDefault();
+}, {passive: false});
 function setCtl(on){ document.body.classList.toggle('ctl', on); paintPlayer(); }
 list.addEventListener('click', e => {
   if (tab.k !== 'mushaf' || !mView || !e.target.closest('#mpage')) return;
