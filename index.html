@@ -247,8 +247,13 @@ body.reading{overscroll-behavior:none}
 body.playing:not(.reading) main{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
 body.playing .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 .page .qtext span{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;border-radius:6px;transition:background .2s}
-.page .qtext span.mk{background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 16%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.page .qtext span.play{background:color-mix(in srgb,var(--done) 22%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--done) 22%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page .qtext em{font-style:normal;position:relative} /* text paints above any verse highlight, so a highlighted line never hides the line above */
+.page .qtext span.mk{background:var(--gold);color:var(--bg);border-radius:.4em;padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page .qtext span.mk .bmk{position:relative}
+.page .qtext span.mk.play{background:var(--gold);outline:2px solid color-mix(in srgb,var(--done) 60%,transparent)}
+.bmk{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;vertical-align:-.25em;margin-inline:.1em;background:var(--bg);border:.09em solid color-mix(in srgb,var(--bg) 55%,var(--gold));box-shadow:inset 0 0 0 .1em var(--gold)}
+.bmk svg{width:.7em;height:.7em;fill:var(--gold)}
+.page .qtext span.play{background:color-mix(in srgb,var(--done) 22%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .page .qtext span.hold{background:var(--goldsoft)}
 .sheet{margin:auto auto 0;width:min(520px,100vw);max-width:100vw;border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
 .sheet[open]{animation:sheetUp .22s ease-out}
@@ -737,7 +742,9 @@ function renderPage(p, anim){
       if (s !== 1 && s !== 9) html += '<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>';
     }
     if (!open) { html += '<p class="qtext">'; open = true; }
-    html += `<span id="v${id}" data-ay="${id}" class="${id === mBookAy ? 'mk' : ''}${player.id === id ? ' play' : ''}">${Q[s-1][2][a-1]} \u06dd${ar(a)}</span> `;
+    const mk = id === mBookAy;
+    // a bookmarked verse ends with a round bookmark badge instead of its number
+    html += `<span id="v${id}" data-ay="${id}" class="${mk ? 'mk' : ''}${player.id === id ? ' play' : ''}"><em>${Q[s-1][2][a-1]}</em> ${mk ? `<i class="bmk" role="img" aria-label="العلامة، الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : `<em>\u06dd${ar(a)}</em>`}</span> `;
   }
   if (open) html += '</p>';
   const marked = mBook === p;
