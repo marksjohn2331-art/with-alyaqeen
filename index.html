@@ -244,6 +244,30 @@ body.reading{overscroll-behavior:none}
 .page .pfoot{margin-top:2px}
 .page .pfoot span{height:26px;min-width:36px;font-size:13px}
 .pbody.scroll{overflow-y:auto;justify-content:flex-start}
+body.playing:not(.reading) main{padding-bottom:calc(200px + env(safe-area-inset-bottom))}
+body.playing .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
+.page .qtext span{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;border-radius:6px;transition:background .2s}
+.page .qtext span.mk{background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 16%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page .qtext span.play{background:color-mix(in srgb,var(--done) 22%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--done) 22%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.page .qtext span.hold{background:var(--goldsoft)}
+.sheet{margin:auto auto 0;width:min(520px,100vw);max-width:100vw;border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
+.sheet[open]{animation:sheetUp .22s ease-out}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}}
+.sh-title{margin:0;text-align:center;color:var(--gold);font-weight:600;font-size:15px}
+.sh-text{margin:6px 0 12px;text-align:center;font:20px/1.9 "Amiri Quran",Amiri,serif;max-height:30vh;overflow:auto}
+.sh-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;margin-top:8px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink);text-align:start}
+.sh-btn i{font-style:normal}
+.sh-btn span{width:24px;display:grid;place-items:center;color:var(--gold)}
+.sh-btn.cancel{justify-content:center;color:var(--mute);background:none}
+.player{position:fixed;z-index:8;inset-inline:calc(16px + env(safe-area-inset-left)) calc(16px + env(safe-area-inset-right));bottom:calc(max(10px,env(safe-area-inset-bottom)) + 82px);max-width:540px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:22px;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));box-shadow:0 8px 24px #0000001f}
+.player[hidden]{display:none}
+.pbtn{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--bg);font-size:16px}
+.pbtn.ghost{background:none;color:var(--mute);width:36px;height:36px}
+.pbtn svg{width:18px;height:18px;fill:currentColor}
+.pinfo{flex:1;min-width:0}
+.pinfo b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo select{border:0;background:none;color:var(--mute);font-size:12px;padding:0;max-width:100%}
+.pinfo .err{color:#b4533c}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -319,6 +343,23 @@ try { applyTheme(JSON.parse(localStorage.getItem('theme'))); } catch {}
   <button data-sec="salah"><svg viewBox="0 0 24 24"><path d="M5 21V12a7 7 0 0 1 14 0v9M3 21h18M12 3v2M9.5 21v-4a2.5 2.5 0 0 1 5 0v4"/></svg>الصلاة</button>
   <button data-sec="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><circle cx="12" cy="3" r="1.2"/><circle cx="17.2" cy="6" r="1.2"/><circle cx="17.2" cy="12" r="1.2"/><circle cx="6.8" cy="6" r="1.2"/><circle cx="6.8" cy="12" r="1.2"/><path d="M12 15v3m0 0-2 3m2-3 2 3"/></svg>المسبحة</button>
 </div></nav>
+
+<div class="player" id="player" hidden>
+  <button class="pbtn" id="plToggle" aria-label="إيقاف مؤقت"></button>
+  <div class="pinfo"><b id="plTitle"></b><select id="plReciter" aria-label="القارئ"></select></div>
+  <button class="pbtn ghost" id="plStop" aria-label="إغلاق المشغل">✕</button>
+</div>
+
+<dialog id="aySheet" class="sheet">
+  <form method="dialog">
+    <p class="sh-title" id="shTitle"></p>
+    <p class="sh-text" id="shText"></p>
+    <button type="button" class="sh-btn" data-sh="listen"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span>استماع من هذه الآية</button>
+    <button type="button" class="sh-btn" data-sh="book"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><i id="shBookLabel">وضع علامة هنا</i></button>
+    <button type="button" class="sh-btn" data-sh="copy"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>نسخ الآية</button>
+    <button class="sh-btn cancel" value="close">إلغاء</button>
+  </form>
+</dialog>
 
 <dialog id="themeDlg">
   <form method="dialog">
@@ -638,6 +679,7 @@ const JUZ = [1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,22
 let Q = null, qLoad = null, mView = null, cum = null, mIdx = 'surah', mShowIndex = false;
 // The bookmark is a page number, like a ribbon left in a paper Mushaf. (Older versions saved a verse {s, a}.)
 let mBook = load('mushaf-book', 0);
+let mBookAy = load('mushaf-book-ay', 0); // the verse the bookmark points to, if it was set from a verse
 let mLast = load('mushaf-page', 0);    // last page opened, to resume reading
 const oldMark = load('mushaf-mark', null);
 const getQuran = () => qLoad ||= fetch('quran.json').then(r => { if (!r.ok) throw 0; return r.json(); })
@@ -695,7 +737,7 @@ function renderPage(p, anim){
       if (s !== 1 && s !== 9) html += '<p class="basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>';
     }
     if (!open) { html += '<p class="qtext">'; open = true; }
-    html += `<span>${Q[s-1][2][a-1]} \u06dd${ar(a)}</span> `;
+    html += `<span id="v${id}" data-ay="${id}" class="${id === mBookAy ? 'mk' : ''}${player.id === id ? ' play' : ''}">${Q[s-1][2][a-1]} \u06dd${ar(a)}</span> `;
   }
   if (open) html += '</p>';
   const marked = mBook === p;
@@ -720,7 +762,8 @@ function renderPage(p, anim){
 function fitPage(){
   const page = $('mpage'), body = $('pbody'); if (!page || !body) return;
   const bar = document.querySelector('.rbar'), nav = document.querySelector('.bnav');
-  const h = nav.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 18; // the space between the toolbar and the floating bar
+  const pl = $('player'), bottom = pl && !pl.hidden ? pl.getBoundingClientRect().top : nav.getBoundingClientRect().top;
+  const h = bottom - bar.getBoundingClientRect().bottom - 18; // the space between the toolbar and the floating bar
   page.style.height = Math.max(320, h) + 'px';
   body.classList.remove('scroll');
   let lo = 10, hi = 40 * fs;
@@ -748,10 +791,119 @@ list.addEventListener('click', e => {
   if (e.target.closest('[data-book]')) {
     const p = mView.p;
     if (mBook === p) { mBook = 0; flash('أُزيلت العلامة'); } else { mBook = p; try { navigator.vibrate?.(20); } catch {} flash(`وُضعت العلامة على الصفحة ${ar(p)}`); }
-    save('mushaf-book', mBook); renderPage(p); return;
+    mBookAy = 0; save('mushaf-book', mBook); save('mushaf-book-ay', 0); renderPage(p); return;
   }
   if (mp && !mp.disabled) { renderPage(+mp.dataset.mp); return; }
 });
+
+// ---------- Long press on a verse: listen / bookmark / copy ----------
+let holdT = null, holdEl = null, holdXY = null, sheetAy = 0, held = false, sheetAt = 0;
+const cancelHold = () => { clearTimeout(holdT); holdT = null; holdEl?.classList.remove('hold'); holdEl = null; };
+function openSheet(id){
+  cancelHold(); sheetAy = id; sheetAt = Date.now();
+  const [s, a] = saOf(id);
+  $('shTitle').textContent = `سورة ${Q[s-1][0]} · الآية ${ar(a)}`;
+  $('shText').textContent = Q[s-1][2][a-1];
+  $('shBookLabel').textContent = mBookAy === id ? 'إزالة العلامة' : 'وضع علامة هنا';
+  try { navigator.vibrate?.(15); } catch {}
+  $('aySheet').showModal();
+}
+list.addEventListener('touchstart', e => {
+  const sp = tab.k === 'mushaf' && e.target.closest('.page .qtext span[data-ay]'); if (!sp) return;
+  holdEl = sp; holdXY = [e.touches[0].clientX, e.touches[0].clientY];
+  held = false;
+  holdT = setTimeout(() => { held = true; holdEl.classList.add('hold'); openSheet(+sp.dataset.ay); }, 480);
+}, {passive: true});
+list.addEventListener('touchmove', e => { if (holdT && Math.hypot(e.touches[0].clientX - holdXY[0], e.touches[0].clientY - holdXY[1]) > 10) cancelHold(); }, {passive: true});
+list.addEventListener('touchend', e => { if (holdT) cancelHold(); if (held) { held = false; e.preventDefault(); } }); // no click after a long press
+list.addEventListener('contextmenu', e => { // right-click on a computer, long press on some phones
+  const sp = tab.k === 'mushaf' && e.target.closest('.page .qtext span[data-ay]'); if (!sp) return;
+  e.preventDefault(); openSheet(+sp.dataset.ay);
+});
+$('aySheet').addEventListener('click', e => {
+  if (e.target === $('aySheet')) { if (Date.now() - sheetAt > 500) $('aySheet').close(); return; } // tap outside the sheet
+  const b = e.target.closest('[data-sh]'); if (!b) return;
+  const id = sheetAy, [s, a] = saOf(id); $('aySheet').close();
+  if (b.dataset.sh === 'listen') playFrom(id);
+  if (b.dataset.sh === 'book') {
+    if (mBookAy === id) { mBook = 0; mBookAy = 0; flash('أُزيلت العلامة'); }
+    else { mBookAy = id; mBook = pageOf(id); flash(`وُضعت العلامة على الآية ${ar(a)} من سورة ${Q[s-1][0]}`); }
+    save('mushaf-book', mBook); save('mushaf-book-ay', mBookAy); renderPage(mView.p);
+  }
+  if (b.dataset.sh === 'copy') navigator.clipboard?.writeText(`${Q[s-1][2][a-1]}\n[${Q[s-1][0]}: ${a}]`).then(() => flash('نُسخت الآية')).catch(() => {});
+});
+
+// ---------- Recitation player (verse by verse, continues to the next verses and pages) ----------
+// Audio is streamed from everyayah.com, with cdn.islamic.network as a fallback.
+const RECITERS = {
+  alafasy:  ['مشاري العفاسي', 'Alafasy_128kbps', 'ar.alafasy', 128],
+  husary:   ['محمود خليل الحصري', 'Husary_128kbps', 'ar.husary', 128],
+  minshawi: ['محمد صديق المنشاوي', 'Minshawy_Murattal_128kbps', 'ar.minshawi', 128],
+  basit:    ['عبد الباسط عبد الصمد', 'Abdul_Basit_Murattal_192kbps', 'ar.abdulbasitmurattal', 192],
+  sudais:   ['عبد الرحمن السديس', 'Abdurrahmaan_As-Sudais_192kbps', 'ar.abdurrahmaansudais', 192],
+  maher:    ['ماهر المعيقلي', 'MaherAlMuaiqly128kbps', 'ar.mahermuaiqly', 128],
+  shuraym:  ['سعود الشريم', 'Saood_ash-Shuraym_128kbps', 'ar.saoodshuraym', 64],
+};
+let reciter = load('reciter', 'alafasy'); if (!RECITERS[reciter]) reciter = 'alafasy';
+const audio = new Audio(); audio.preload = 'auto';
+const player = {id: 0, basm: false, tries: 0};
+const pad = n => String(n).padStart(3, '0');
+const urlsFor = (id, basm) => {
+  const [s, a] = basm ? [1, 1] : saOf(id), r = RECITERS[reciter], g = basm ? 1 : id;
+  return [`https://everyayah.com/data/${r[1]}/${pad(s)}${pad(a)}.mp3`, `https://cdn.islamic.network/quran/audio/${r[3]}/${r[2]}/${g}.mp3`, `https://cdn.islamic.network/quran/audio/64/${r[2]}/${g}.mp3`];
+};
+$('plReciter').innerHTML = Object.entries(RECITERS).map(([k, r]) => `<option value="${k}" ${k === reciter ? 'selected' : ''}>${r[0]}</option>`).join('');
+const icPlay = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', icPause = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+function paintPlayer(){
+  const el = $('player'), wasHidden = el.hidden;
+  el.hidden = !player.id;
+  document.body.classList.toggle('playing', !!player.id);
+  if (player.id) {
+    const [s, a] = saOf(player.id);
+    $('plTitle').className = ''; $('plTitle').textContent = `سورة ${Q[s-1][0]} · الآية ${ar(a)}`;
+    $('plToggle').innerHTML = audio.paused ? icPlay : icPause;
+    $('plToggle').setAttribute('aria-label', audio.paused ? 'تشغيل' : 'إيقاف مؤقت');
+  }
+  document.querySelectorAll('.qtext span.play').forEach(x => x.classList.remove('play'));
+  if (player.id) $('v' + player.id)?.classList.add('play');
+  if (wasHidden !== el.hidden && document.body.classList.contains('reading')) fitPage();
+}
+function loadAyah(){
+  audio.src = urlsFor(player.id, player.basm)[player.tries];
+  audio.play().catch(() => {});
+  if ('mediaSession' in navigator) { const [s, a] = saOf(player.id); navigator.mediaSession.metadata = new MediaMetadata({title: `سورة ${Q[s-1][0]} · الآية ${a}`, artist: RECITERS[reciter][0], album: 'مع اليقين'}); }
+  paintPlayer();
+}
+function playFrom(id){
+  const [s, a] = saOf(id);
+  player.id = id; player.tries = 0; player.basm = a === 1 && s !== 1 && s !== 9; // recite the basmala before a surah
+  loadAyah();
+}
+audio.addEventListener('ended', () => {
+  if (player.basm) { player.basm = false; player.tries = 0; return loadAyah(); }
+  if (player.id >= 6236) { stopPlayer(); return; }
+  const next = player.id + 1, np = pageOf(next);
+  // turn the page with the recitation, if the reader is looking at the page being recited
+  if (tab.k === 'mushaf' && mView && mView.p === pageOf(player.id) && np !== mView.p) { player.id = next; renderPage(np, 'in-l'); player.id = 0; }
+  playFrom(next);
+});
+audio.addEventListener('error', () => {
+  if (!player.id) return;
+  if (++player.tries < 3) return loadAyah();
+  $('plTitle').className = 'err'; $('plTitle').textContent = 'تعذّر تشغيل التلاوة. تأكد من الإنترنت.';
+  $('plToggle').innerHTML = icPlay;
+});
+audio.addEventListener('play', paintPlayer); audio.addEventListener('pause', paintPlayer);
+function stopPlayer(){ audio.pause(); audio.removeAttribute('src'); player.id = 0; paintPlayer(); }
+$('plToggle').addEventListener('click', () => { if (audio.paused) { if (player.tries >= 3) { player.tries = 0; loadAyah(); } else audio.play().catch(() => {}); } else audio.pause(); });
+$('plStop').addEventListener('click', stopPlayer);
+$('plReciter').addEventListener('change', e => { reciter = e.target.value; save('reciter', reciter); if (player.id) { player.tries = 0; loadAyah(); } });
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.setActionHandler('play', () => audio.play());
+  navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+  navigator.mediaSession.setActionHandler('nexttrack', () => player.id && player.id < 6236 && playFrom(player.id + 1));
+  navigator.mediaSession.setActionHandler('previoustrack', () => player.id > 1 && playFrom(player.id - 1));
+}
 
 // ---------- Tasbih counter ----------
 const PHRASES = ['أستغفر الله', 'سبحان الله', 'الحمد لله', 'الله أكبر', 'لا إله إلا الله', 'سبحان الله وبحمده', 'اللهم صلِّ وسلم على نبينا محمد', 'لا حول ولا قوة إلا بالله'];

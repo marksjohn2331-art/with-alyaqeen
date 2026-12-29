@@ -1,5 +1,5 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v21';
+const VERSION = 'v22';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-32.png',
@@ -15,6 +15,7 @@ self.addEventListener('activate', e => {
 // Network first for the page (so updates show), cache first for everything else.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  if (new URL(e.request.url).origin !== location.origin) return; // recitation audio and other sites: straight to the network
   const isPage = e.request.mode === 'navigate';
   e.respondWith(isPage
     ? fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
