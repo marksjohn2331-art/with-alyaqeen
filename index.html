@@ -595,6 +595,33 @@ html:has(body.reading){overflow:hidden;overscroll-behavior:none}
 body.reading{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none}
 body.reading .pbody.scroll{overscroll-behavior:contain}
 
+/* ---- Verse lesson: hear a verse or one word, with the word being recited marked ---- */
+.w{font-style:normal}
+.reader{--wd:#0B6FCB}html[data-dark] .reader{--wd:#7CC4FF}
+.page .qtext .w.on{color:var(--wd)}
+.page .qtext span.mk .w.on{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+#aySheet{--wd:#0B6FCB;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+html[data-dark] #aySheet{--wd:#7CC4FF}
+#aySheet .sh-text{font-size:26px;line-height:2;margin:10px 0 4px;padding:6px 8px;border-radius:16px;background:var(--bg);max-height:26dvh}
+#aySheet .sh-text button{font:inherit;color:inherit;padding:0 .14em;border-radius:.3em;line-height:inherit;-webkit-tap-highlight-color:transparent}
+#aySheet .sh-text button.on{color:var(--wd);background:color-mix(in srgb,var(--wd) 13%,transparent)}
+.sh-tip{margin:0 0 10px;text-align:center;font-size:13px;color:var(--mute);min-height:22px}
+.sh-tip.err{color:#b4533c}html[data-dark] .sh-tip.err{color:#f0a08c}
+.les{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+.les .btn{min-height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.les .btn[aria-pressed=true]{background:var(--goldsoft);border-color:var(--gold)}
+.les svg{width:20px;height:20px;fill:currentColor}
+#aySheet .les-r{display:flex;align-items:center;gap:12px;margin:10px 0 0}
+.les-r select{flex:1;min-height:46px}
+.les-o{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.les-o .seg{margin:0;background:var(--bg);padding:3px}
+.les-o .seg button{font-size:13px;min-height:38px;padding:0 2px}
+.les-o .seg button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+.sh-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sh-acts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:62px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600}
+.sh-acts svg{width:21px;height:21px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sh-acts i{font-style:normal}
+
 /* ---- Share & install ---- */
 .hacts{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 16px}
 .hacts button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 0;text-align:start}
@@ -732,16 +759,19 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change', themeNow)
   <button class="pbtn ghost" id="plStop" aria-label="إغلاق المشغل">✕</button>
 </div>
 
-<dialog id="aySheet" class="sheet">
-  <form method="dialog">
-    <p class="sh-title" id="shTitle"></p>
-    <p class="sh-text" id="shText"></p>
-    <button type="button" class="sh-btn" data-sh="listen"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span>استماع من هذه الآية</button>
-    <button type="button" class="sh-btn" data-sh="book"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><i id="shBookLabel">وضع فاصل</i></button>
-    <div class="sh-hl"><span>تمييز</span><button type="button" data-hlc="y" style="background:#E9C46A" aria-label="تمييز أصفر"></button><button type="button" data-hlc="g" style="background:#7FC8A0" aria-label="تمييز أخضر"></button><button type="button" data-hlc="b" style="background:#7DB8E8" aria-label="تمييز أزرق"></button><button type="button" data-hlc="r" style="background:#EE9BBE" aria-label="تمييز وردي"></button><button type="button" class="hloff" id="hlOff" data-hlc="" aria-label="إزالة التمييز">✕</button></div>
-    <button type="button" class="sh-btn" data-sh="copy"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span>نسخ الآية</button>
-    <button class="sh-btn cancel" value="close">إلغاء</button>
-  </form>
+<dialog id="aySheet" class="sheet" aria-labelledby="shTitle">
+  <div class="inhead"><h3 id="shTitle"></h3><button type="button" data-sh="close" aria-label="إغلاق">✕</button></div>
+  <div class="sh-text" id="shText"></div>
+  <p class="sh-tip" id="shTip" aria-live="polite"></p>
+  <div class="les">
+    <button type="button" class="btn main les-play" id="lesPlay"></button>
+    <button type="button" class="btn line" id="lesWords">كلمة كلمة</button>
+  </div>
+  <label class="les-r"><span>القارئ</span><select id="lesReciter"></select></label>
+  <div class="les-o"><div class="seg seg3" role="group" aria-label="السرعة"><button type="button" data-spd="1">عادي</button><button type="button" data-spd="0.8">أبطأ</button><button type="button" data-spd="0.6">بطيء</button></div>
+  <div class="seg seg3" role="group" aria-label="التكرار"><button type="button" data-rpt="1">مرة</button><button type="button" data-rpt="3">٣ مرات</button><button type="button" data-rpt="0" aria-label="تكرار مستمر">مستمر</button></div></div>
+  <div class="sh-acts"><button type="button" data-sh="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14l9-7zM18 5v14"/></svg>متابعة التلاوة</button><button type="button" data-sh="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg><i id="shBookLabel">وضع فاصل</i></button><button type="button" data-sh="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>نسخ الآية</button></div>
+  <div class="sh-hl"><span>تمييز</span><button type="button" data-hlc="y" style="background:#E9C46A" aria-label="تمييز أصفر"></button><button type="button" data-hlc="g" style="background:#7FC8A0" aria-label="تمييز أخضر"></button><button type="button" data-hlc="b" style="background:#7DB8E8" aria-label="تمييز أزرق"></button><button type="button" data-hlc="r" style="background:#EE9BBE" aria-label="تمييز وردي"></button><button type="button" class="hloff" id="hlOff" data-hlc="" aria-label="إزالة التمييز">✕</button></div>
 </dialog>
 
 <dialog id="instDlg" class="sheet" aria-labelledby="instTitle">
@@ -1223,11 +1253,11 @@ function renderPage(p, anim, keepCtl){
   p = Math.min(604, Math.max(1, p)); mView = {p}; mShowIndex = false; mLast = p; save('mushaf-page', p);
   setReading(true); if (!keepCtl) setCtl(false);
   const from = PAGES[p-1], to = PAGES[p] - 1, [s0] = saOf(from);
-  const verseSpan = (id, words, end) => { // one verse, or the part of it on one line
+  const verseSpan = (id, words, end, t0 = 1) => { // one verse, or the part of it on one line
     const [s, a] = saOf(id), mk = !!markOfVerse(id);
     // a bookmarked verse ends with a round bookmark badge instead of its number; a highlighted one is tinted
     const tail = !end ? '' : mk ? ` <i class="bmk" role="button" aria-label="إزالة الفاصل عن الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : ` <em class="vn" aria-label="الآية ${ar(a)}"><svg aria-hidden="true"><use href="#ayOrn"/></svg><b${a > 99 ? ' class="d3"' : ''}>${ar(a)}</b></em>`;
-    return `<span data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${words}</em>${tail}</span>`;
+    return `<span data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${words.split(' ').map((w, i) => `<i class="w" data-w="${t0 + i}">${w}</i>`).join(' ')}</em>${tail}</span>`;
   };
   let html = '';
   if (LINES && !mFs) {
@@ -1242,7 +1272,7 @@ function renderPage(p, anim, keepCtl){
       while (v < ev || (v === ev && t < et)) {
         const [s, a] = saOf(v), toks = Q[s-1][2][a-1].split(' ');
         const last = v === ev ? Math.min(et - 1, toks.length) : toks.length;
-        if (t <= last) parts.push(verseSpan(v, toks.slice(t - 1, last).join(' '), last === toks.length));
+        if (t <= last) parts.push(verseSpan(v, toks.slice(t - 1, last).join(' '), last === toks.length, t));
         v++; t = 1;
       }
       html += `<div class="ln qtext">${parts.join(' ')}</div>`;
@@ -1292,6 +1322,7 @@ function renderPage(p, anim, keepCtl){
   sl.addEventListener('change', () => renderPage(+sl.value, null, true));
   scrollTo(0, 0);
   fitPage();
+  if (!load('hint-hold', 0)) { save('hint-hold', 1); setTimeout(() => flash('اضغط مطوّلًا على أي آية لتسمعها بالتجويد', 4500), 900); }
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(fitPage); // the Quran font changes line breaks once it loads
 }
 // Make the whole page fit on the screen, like a printed page: the biggest text size that leaves nothing to scroll.
@@ -1362,7 +1393,7 @@ list.addEventListener('click', e => {
   }
   setCtl(!document.body.classList.contains('ctl'));
 });
-function flash(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(() => { toast.classList.remove('on'); toast.textContent = 'نُسخ النص'; }, 1600); }
+function flash(msg, ms = 1600){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(() => { toast.classList.remove('on'); toast.textContent = 'نُسخ النص'; }, ms); }
 list.addEventListener('click', e => {
   if (tab.k !== 'mushaf') return;
   const mp = e.target.closest('[data-mp]'), ix = e.target.closest('[data-idx]');
@@ -1403,7 +1434,8 @@ function openSheet(id){
   cancelHold(); sheetAy = id; sheetAt = Date.now();
   const [s, a] = saOf(id);
   $('shTitle').textContent = `سورة ${Q[s-1][0]} · الآية ${ar(a)}`;
-  $('shText').textContent = Q[s-1][2][a-1];
+  $('shText').innerHTML = Q[s-1][2][a-1].split(' ').map((w, i) => `<button type="button" data-lw="${i + 1}">${w}</button>`).join(' ');
+  $('shText').scrollTop = 0; paintLesson();
   $('shBookLabel').textContent = markOfVerse(id) ? 'إزالة الفاصل' : 'وضع فاصل';
   document.querySelectorAll('[data-hlc]').forEach(b => b.setAttribute('aria-pressed', hls[id] === b.dataset.hlc));
   $('hlOff').hidden = !hls[id];
@@ -1422,12 +1454,14 @@ list.addEventListener('contextmenu', e => { // right-click on a computer, long p
   const sp = tab.k === 'mushaf' && e.target.closest('.page .qtext span[data-ay]'); if (!sp) return;
   e.preventDefault(); openSheet(+sp.dataset.ay);
 });
+$('aySheet').addEventListener('close', () => stopLesson());
 $('aySheet').addEventListener('click', e => {
   if (e.target === $('aySheet')) { if (Date.now() - sheetAt > 500) $('aySheet').close(); return; } // tap outside the sheet
   const c = e.target.closest('[data-hlc]');
   if (c) { const id = sheetAy; if (c.dataset.hlc) hls[id] = c.dataset.hlc; else delete hls[id]; save('mushaf-hl', hls); $('aySheet').close(); flash(c.dataset.hlc ? 'مُيّزت الآية' : 'أُزيل التمييز'); renderPage(mView.p); return; }
   const b = e.target.closest('[data-sh]'); if (!b) return;
-  const id = sheetAy, [s, a] = saOf(id); $('aySheet').close();
+  const id = sheetAy, [s, a] = saOf(id); stopLesson(); $('aySheet').close();
+  if (b.dataset.sh === 'close') return;
   if (b.dataset.sh === 'listen') playFrom(id);
   if (b.dataset.sh === 'book') {
     if (markOfVerse(id)) { marks = marks.filter(x => x.a !== id); flash('أُزيل الفاصل'); }
@@ -1439,7 +1473,11 @@ $('aySheet').addEventListener('click', e => {
 
 // ---------- Recitation player (verse by verse, continues to the next verses and pages) ----------
 // Audio is streamed from everyayah.com, with cdn.islamic.network as a fallback.
-const RECITERS = {
+const RECITERS = { // name, everyayah folder, islamic.network id and bitrate (null: not there), recitation style
+  muallim:   ['الحصري · المصحف المعلّم', 'Husary_Muallim_128kbps', null, 0, 'تعليم التجويد'],
+  basitm:    ['عبد الباسط · مجوّد', 'Abdul_Basit_Mujawwad_128kbps', null, 0, 'تعليم التجويد'],
+  minshawim: ['المنشاوي · مجوّد', 'Minshawy_Mujawwad_192kbps', null, 0, 'تعليم التجويد'],
+  hudhaify:  ['علي الحذيفي', 'Hudhaify_128kbps', 'ar.hudhaify', 128],
   alafasy:  ['مشاري العفاسي', 'Alafasy_128kbps', 'ar.alafasy', 128],
   husary:   ['محمود خليل الحصري', 'Husary_128kbps', 'ar.husary', 128],
   minshawi: ['محمد صديق المنشاوي', 'Minshawy_Murattal_128kbps', 'ar.minshawi', 128],
@@ -1452,11 +1490,12 @@ let reciter = load('reciter', 'alafasy'); if (!RECITERS[reciter]) reciter = 'ala
 const audio = new Audio(); audio.preload = 'auto';
 const player = {id: 0, basm: false, tries: 0};
 const pad = n => String(n).padStart(3, '0');
-const urlsFor = (id, basm) => {
-  const [s, a] = basm ? [1, 1] : saOf(id), r = RECITERS[reciter], g = basm ? 1 : id;
-  return [`https://everyayah.com/data/${r[1]}/${pad(s)}${pad(a)}.mp3`, `https://cdn.islamic.network/quran/audio/${r[3]}/${r[2]}/${g}.mp3`, `https://cdn.islamic.network/quran/audio/64/${r[2]}/${g}.mp3`];
+const urlsFor = (id, basm, rk = reciter) => {
+  const [s, a] = basm ? [1, 1] : saOf(id), r = RECITERS[rk], g = basm ? 1 : id;
+  return [`https://everyayah.com/data/${r[1]}/${pad(s)}${pad(a)}.mp3`].concat(!r[2] ? [] : [`https://cdn.islamic.network/quran/audio/${r[3]}/${r[2]}/${g}.mp3`, `https://cdn.islamic.network/quran/audio/64/${r[2]}/${g}.mp3`]);
 };
-$('plReciter').innerHTML = Object.entries(RECITERS).map(([k, r]) => `<option value="${k}" ${k === reciter ? 'selected' : ''}>${r[0]}</option>`).join('');
+const reciterOptions = cur => ['تعليم التجويد', 'تلاوة مرتّلة'].map((g, i) => `<optgroup label="${g}">${Object.entries(RECITERS).filter(([, r]) => !r[4] === !!i).map(([k, r]) => `<option value="${k}" ${k === cur ? 'selected' : ''}>${r[0]}</option>`).join('')}</optgroup>`).join('');
+$('plReciter').innerHTML = reciterOptions(reciter);
 const icPlay = '<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>', icPause = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 function paintPlayer(){
   const el = $('player'), wasHidden = el.hidden;
@@ -1475,6 +1514,7 @@ function paintPlayer(){
   if (player.id) document.querySelectorAll(`.qtext [data-ay="${player.id}"]`).forEach(x => x.classList.add('play'));
 }
 function loadAyah(){
+  player.failed = false; getTimes(reciter);
   audio.src = urlsFor(player.id, player.basm)[player.tries];
   audio.play().catch(() => {});
   if ('mediaSession' in navigator) { const [s, a] = saOf(player.id); navigator.mediaSession.metadata = new MediaMetadata({title: `سورة ${Q[s-1][0]} · الآية ${a}`, artist: RECITERS[reciter][0], album: 'مع اليقين'}); }
@@ -1495,15 +1535,96 @@ audio.addEventListener('ended', () => {
 });
 audio.addEventListener('error', () => {
   if (!player.id) return;
-  if (++player.tries < 3) return loadAyah();
+  if (++player.tries < urlsFor(player.id, player.basm).length) return loadAyah();
+  player.failed = true;
   $('plTitle').className = 'err'; $('plTitle').textContent = 'تعذّر تشغيل التلاوة. تأكد من الإنترنت.';
   $('plToggle').innerHTML = icPlay;
 });
 audio.addEventListener('play', paintPlayer); audio.addEventListener('pause', paintPlayer);
 function stopPlayer(){ audio.pause(); audio.removeAttribute('src'); player.id = 0; paintPlayer(); }
-$('plToggle').addEventListener('click', () => { if (!player.id) { if (mView) playFrom(PAGES[mView.p-1]); return; } if (audio.paused) { if (player.tries >= 3) { player.tries = 0; loadAyah(); } else audio.play().catch(() => {}); } else audio.pause(); });
+$('plToggle').addEventListener('click', () => { if (!player.id) { if (mView) playFrom(PAGES[mView.p-1]); return; } if (audio.paused) { if (player.failed) { player.tries = 0; loadAyah(); } else audio.play().catch(() => {}); } else audio.pause(); });
 $('plStop').addEventListener('click', stopPlayer);
 $('plReciter').addEventListener('change', e => { reciter = e.target.value; save('reciter', reciter); if (player.id) { player.tries = 0; loadAyah(); } });
+// ---------- Word by word: which word is being recited ----------
+// timing/<reciter>.json: for each surah and verse, when each word starts (hundredths of a second, as differences)
+const TIMED = ['muallim', 'basitm', 'minshawim', 'alafasy', 'minshawi', 'shuraym'], TIMES = {};
+const getTimes = k => { if (TIMED.includes(k) && !TIMES[k]) { TIMES[k] = []; getJSON(`timing/${k}.json`).then(d => { TIMES[k] = d; }).catch(() => { delete TIMES[k]; }); } };
+const wordAt = (rk, id, t) => { // 1-based word number at time t (seconds), 0 if unknown
+  const [s, a] = saOf(id), d = TIMES[rk]?.[s-1]?.[a-1]; if (!d) return 0;
+  let n = 0, x = 0; for (; n < d.length; n++) { x += d[n]; if (x > t * 100 + 4) break; }
+  return n;
+};
+function markWord(id, n){
+  document.querySelectorAll('.qtext .w.on').forEach(x => x.classList.remove('on'));
+  if (n) document.querySelectorAll(`.qtext [data-ay="${id}"] .w[data-w="${n}"]`).forEach(x => x.classList.add('on'));
+}
+let lastWord = '';
+(function follow(){ // the recitation player marks its word on the page
+  if (player.id && !audio.paused && !player.basm && player.tries === 0) {
+    const n = wordAt(reciter, player.id, audio.currentTime), k = player.id + ':' + n;
+    if (k !== lastWord) { lastWord = k; markWord(player.id, n); }
+  } else if (lastWord && !player.id) { lastWord = ''; markWord(0, 0); }
+  setTimeout(follow, player.id ? 60 : 400);
+})();
+
+// ---------- Verse lesson ----------
+let les = Object.assign({r: 'muallim', spd: 1, rpt: 1}, load('lesson', {})); if (!RECITERS[les.r]) les.r = 'muallim';
+const la = new Audio(); la.preload = 'auto'; la.preservesPitch = la.webkitPreservesPitch = true;
+const L = {mode: '', w: 0, left: 0, tries: 0, t: null}; // mode: 'verse', 'word' (one tapped word), 'words' (all, one after another)
+const TIP = 'المس أي كلمة لتسمع نطقها وحدها';
+const tip = (m, err) => { $('shTip').textContent = m; $('shTip').classList.toggle('err', !!err); };
+function litWord(n){
+  $('shText').querySelectorAll('.on').forEach(x => x.classList.remove('on'));
+  const b = n && $('shText').querySelector(`[data-lw="${n}"]`); if (!b) return;
+  b.classList.add('on');
+  const box = $('shText'), r = b.getBoundingClientRect(), R = box.getBoundingClientRect();
+  if (r.top < R.top || r.bottom > R.bottom) box.scrollTop += r.top - R.top - (R.height - r.height) / 2;
+}
+function paintLesson(){
+  $('lesPlay').innerHTML = L.mode === 'verse' ? icPause + 'إيقاف' : icPlay + 'اقرأ الآية';
+  $('lesWords').textContent = L.mode === 'words' ? 'إيقاف' : 'كلمة كلمة';
+  $('lesWords').setAttribute('aria-pressed', L.mode === 'words');
+  $('lesReciter').innerHTML = reciterOptions(les.r);
+  document.querySelectorAll('[data-spd]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.spd === les.spd));
+  document.querySelectorAll('[data-rpt]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rpt === les.rpt));
+  if (!L.mode) tip(TIP);
+}
+function stopLesson(){ clearTimeout(L.t); L.mode = ''; la.pause(); litWord(0); paintLesson(); }
+const lessonUrls = () => { const [s, a] = saOf(sheetAy); return L.mode === 'verse' ? urlsFor(sheetAy, false, les.r) : [`https://audio.qurancdn.com/wbw/${pad(s)}_${pad(a)}_${pad(L.w)}.mp3`]; };
+function lessonGo(){
+  la.src = lessonUrls()[L.tries]; la.defaultPlaybackRate = la.playbackRate = les.spd;
+  if (L.mode !== 'verse') litWord(L.w);
+  la.play().catch(() => {});
+}
+function startLesson(mode, w = 1){
+  clearTimeout(L.t); if (player.id) stopPlayer();
+  Object.assign(L, {mode, w, left: les.rpt || Infinity, tries: 0}); litWord(0); getTimes(les.r);
+  paintLesson(); tip(mode === 'verse' ? RECITERS[les.r][0] : 'نطق الكلمة وحدها، مع الوقف على آخرها'); lessonGo();
+}
+la.addEventListener('ended', () => {
+  if (!L.mode) return;
+  const words = $('shText').querySelectorAll('[data-lw]').length;
+  if (L.mode === 'words' && L.w < words) { L.w++; L.t = setTimeout(lessonGo, 350); return; }
+  if (--L.left > 0) { L.w = L.mode === 'words' ? 1 : L.w; if (L.mode === 'verse') litWord(0); L.t = setTimeout(lessonGo, 800); return; }
+  stopLesson();
+});
+la.addEventListener('error', () => {
+  if (!L.mode) return;
+  if (++L.tries < lessonUrls().length) return lessonGo();
+  stopLesson(); tip('تعذّر تشغيل الصوت. تأكد من الإنترنت.', true);
+});
+let litNow = 0;
+setInterval(() => { if (L.mode !== 'verse' || la.paused || L.tries) { litNow = 0; return; } const n = wordAt(les.r, sheetAy, la.currentTime); if (n !== litNow) { litNow = n; litWord(n); } }, 50);
+$('aySheet').addEventListener('click', e => {
+  const w = e.target.closest('[data-lw]'), sp = e.target.closest('[data-spd]'), rp = e.target.closest('[data-rpt]');
+  if (w) startLesson('word', +w.dataset.lw);
+  else if (e.target.closest('#lesPlay')) L.mode === 'verse' ? stopLesson() : startLesson('verse');
+  else if (e.target.closest('#lesWords')) L.mode === 'words' ? stopLesson() : startLesson('words');
+  else if (sp) { les.spd = +sp.dataset.spd; save('lesson', les); la.defaultPlaybackRate = la.playbackRate = les.spd; paintLesson(); }
+  else if (rp) { les.rpt = +rp.dataset.rpt; save('lesson', les); L.left = les.rpt || Infinity; paintLesson(); }
+});
+$('lesReciter').addEventListener('change', e => { les.r = e.target.value; save('lesson', les); if (L.mode === 'verse') startLesson('verse'); else getTimes(les.r); });
+
 if ('mediaSession' in navigator) {
   navigator.mediaSession.setActionHandler('play', () => audio.play());
   navigator.mediaSession.setActionHandler('pause', () => audio.pause());

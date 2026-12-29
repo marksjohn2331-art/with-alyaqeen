@@ -73,3 +73,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## quran-align: توقيت الكلمات في التلاوات (مجلد timing)
+
+المصدر: https://github.com/cpfair/quran-align (بيانات نوفمبر 2016)، بترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). التغييرات: حُوّلت إلى صيغة مختصرة فيها بداية كل كلمة، وحُذف توقيت الآيات التي لا يطابق عدد كلماتها نص الموقع.
+
+## الصوتيات (تُبث من مصادرها ولا تُخزن هنا)
+
+التلاوات من everyayah.com وcdn.islamic.network، ونطق الكلمات المفردة من audio.qurancdn.com.
