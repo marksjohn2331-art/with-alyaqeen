@@ -1,5 +1,5 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v24';
+const VERSION = 'v25';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran.json',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon-32.png',

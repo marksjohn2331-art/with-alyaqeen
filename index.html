@@ -254,6 +254,8 @@ body.playing .toast{bottom:calc(170px + env(safe-area-inset-bottom))}
 @keyframes vpulse{0%,40%{background:color-mix(in srgb,var(--gold) 35%,transparent)}}
 .page .qtext span.mk{background:var(--gold);color:var(--bg);border-radius:.4em;padding:0 .15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .page .qtext span.mk .bmk{position:relative}
+.bmk{cursor:pointer}
+.bmk::after{content:'';position:absolute;inset:-12px} /* a bigger target for the finger */
 .page .qtext span.mk.play{background:var(--gold);outline:2px solid color-mix(in srgb,var(--done) 60%,transparent)}
 .bmk{display:inline-grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%;vertical-align:-.25em;margin-inline:.1em;background:var(--bg);border:.09em solid color-mix(in srgb,var(--bg) 55%,var(--gold));box-shadow:inset 0 0 0 .1em var(--gold)}
 .bmk svg{width:.7em;height:.7em;fill:var(--gold)}
@@ -885,7 +887,7 @@ function renderPage(p, anim, keepCtl){
     if (!open) { html += '<p class="qtext">'; open = true; }
     const mk = !!markOfVerse(id);
     // a bookmarked verse ends with a round bookmark badge instead of its number; a highlighted one is tinted
-    html += `<span id="v${id}" data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${Q[s-1][2][a-1]}</em> ${mk ? `<i class="bmk" role="img" aria-label="فاصل، الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : `<em>\u06dd${ar(a)}</em>`}</span> `;
+    html += `<span id="v${id}" data-ay="${id}" class="${mk ? 'mk' : ''}${hls[id] ? ' hl' : ''}${player.id === id ? ' play' : ''}"${hls[id] ? ` style="--hc:${HL[hls[id]][1]}"` : ''}><em>${Q[s-1][2][a-1]}</em> ${mk ? `<i class="bmk" role="button" aria-label="إزالة الفاصل عن الآية ${ar(a)}"><svg viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></i>` : `<em>\u06dd${ar(a)}</em>`}</span> `;
   }
   if (open) html += '</p>';
   const marked = pageMarked(p);
@@ -942,6 +944,13 @@ list.addEventListener('touchend', e => {
 function setCtl(on){ document.body.classList.toggle('ctl', on); paintPlayer(); }
 list.addEventListener('click', e => {
   if (tab.k !== 'mushaf' || !mView || !e.target.closest('#mpage')) return;
+  const bm = e.target.closest('.bmk'); // tapping a verse's bookmark badge removes that bookmark at once
+  if (bm) {
+    const id = +bm.closest('[data-ay]').dataset.ay;
+    marks = marks.filter(x => x.a !== id); saveMarks();
+    try { navigator.vibrate?.(15); } catch {}
+    flash('أُزيل الفاصل'); renderPage(mView.p, null, document.body.classList.contains('ctl')); return;
+  }
   setCtl(!document.body.classList.contains('ctl'));
 });
 function flash(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(flash.t); flash.t = setTimeout(() => { toast.classList.remove('on'); toast.textContent = 'نُسخ النص'; }, 1600); }
