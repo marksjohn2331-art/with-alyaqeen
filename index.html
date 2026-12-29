@@ -491,6 +491,8 @@ html[data-style=mint] .hcard span{color:#4E6A5B}
 html[data-style=mint] .bnav{background:#FFFFFFdd;border-color:#FFFFFF}
 html[data-style=mint] .bnav button[aria-current=page]{background:#D8E7DE;color:#1F3A2E;box-shadow:none}
 html[data-style=mint] .bnav button[aria-current=page] svg{stroke:#D08A2E}
+.dlghead{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-20px;z-index:2;background:var(--card);margin:-20px -20px 6px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
+.dlghead h3{margin:0}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -600,7 +602,7 @@ try { applyTheme(JSON.parse(localStorage.getItem('theme'))); } catch {}
 
 <dialog id="themeDlg">
   <form method="dialog">
-    <h3>المظهر</h3>
+    <div class="dlghead"><h3>المظهر</h3><button class="btn line" value="close">تم</button></div>
     <div id="thBody"></div>
     <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn line" value="close">تم</button></div>
   </form>
