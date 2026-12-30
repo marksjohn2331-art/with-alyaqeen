@@ -1,11 +1,12 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v44';
+const VERSION = 'v45';
 const KEEP = 'tafsir-1'; // tafsir surahs already opened stay readable offline, across versions
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran-hafs.json', 'lines-hafs.json', 'fonts/UthmanicHafs1Ver18.ttf',
   'fonts/Lateef-SemiBold.woff2', 'fonts/Lateef-SemiBold-latin.woff2', 'icons/star-180.png', 'icons/star-192.png', 'icons/star-512.png', 'icons/star-32.png',
   'fonts/Amiri-Regular.woff2', 'fonts/Amiri-Bold.woff2', 'fonts/AmiriQuran-Regular.woff2',
   'fonts/IBMPlexSansArabic-Regular.woff2', 'fonts/IBMPlexSansArabic-Medium.woff2', 'fonts/IBMPlexSansArabic-SemiBold.woff2',
+  'patterns/botanical-c-bl.svg', 'patterns/botanical-c-br.svg', 'patterns/botanical-c-tl.svg', 'patterns/botanical-c-tr.svg', 'patterns/botanical-h-tl.svg', 'patterns/botanical-h-tr.svg', 'patterns/botanical-s-bl.svg', 'patterns/botanical-s-br.svg', 'patterns/botanical-s-tl.svg', 'patterns/botanical-s-tr.svg', 'patterns/botanical.svg', 'patterns/fatimid-c-bl.svg', 'patterns/fatimid-c-br.svg', 'patterns/fatimid-c-tl.svg', 'patterns/fatimid-c-tr.svg', 'patterns/fatimid-h-tl.svg', 'patterns/fatimid-h-tr.svg', 'patterns/fatimid-s-bl.svg', 'patterns/fatimid-s-br.svg', 'patterns/fatimid-s-tl.svg', 'patterns/fatimid-s-tr.svg', 'patterns/fatimid-star.svg', 'patterns/fatimid.svg', 'patterns/ottoman-c-bl.svg', 'patterns/ottoman-c-br.svg', 'patterns/ottoman-c-tl.svg', 'patterns/ottoman-c-tr.svg', 'patterns/ottoman-h-tl.svg', 'patterns/ottoman-h-tr.svg', 'patterns/ottoman-s-bl.svg', 'patterns/ottoman-s-br.svg', 'patterns/ottoman-s-tl.svg', 'patterns/ottoman-s-tr.svg', 'patterns/ottoman.svg', 'patterns/zellij-c-bl.svg', 'patterns/zellij-c-br.svg', 'patterns/zellij-c-tl.svg', 'patterns/zellij-c-tr.svg', 'patterns/zellij-h-tl.svg', 'patterns/zellij-h-tr.svg', 'patterns/zellij-s-bl.svg', 'patterns/zellij-s-br.svg', 'patterns/zellij-s-tl.svg', 'patterns/zellij-s-tr.svg', 'patterns/zellij-title.svg', 'patterns/zellij.svg',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
