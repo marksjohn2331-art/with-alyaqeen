@@ -1075,6 +1075,33 @@ body[data-view=salah] #pray .pxland{bottom:-64px}
 .adprev{display:block;position:relative;height:calc(var(--as,.8)*218px);overflow:hidden;border-radius:16px;margin-bottom:4px;pointer-events:none}.adprev .ak{position:absolute;right:0;top:0;width:350px;transform-origin:100% 0;transform:scale(var(--as,.8));box-shadow:none}
 .seg.th3{grid-template-columns:repeat(4,1fr)}
 @media(max-width:374px){.akt{font-size:19px}.akq{font-size:14px}.akb{padding:4px 13px;font-size:14px}.ak{padding-inline:14px}.akl{padding-inline:4px}.ak-dawn .akart>*,.ak-glass .akart>.ob,.ak-linen .akart>*,.ak-geo .akart .knot{zoom:.8}.ak-dawn .sun{left:30px}.ak-dawn .cloud{left:18px}.ak-andalus .zl{width:106px}.ak-andalus .arch{width:96px;left:2px}.ak-andalus .lan{left:56px;width:20px;height:60px}.ak-geo .zone{width:150px}.ak-geo .chev{left:-46px}.ak-geo .knot{left:4px;margin-top:-84px}.ak-andalus .akl,.ak-geo .akl{padding-inline:9px}}
+/* ---- Daylight scenes, and the style that follows the day ---- */
+html[data-style=duha] body::after,.s-duha{--sky0:linear-gradient(#B4D8E4,#DDEBE4 52%,#FBEBCB 90%)}
+html[data-style=duha] body::after{background:url(patterns/sc-mosque-duha.svg) -14px 100%/206px auto no-repeat,url(patterns/sc-hills-duha.svg) 0 100%/100% 84px no-repeat,url(patterns/sc-sun-duha.svg) 60% calc(max(18px,env(safe-area-inset-top)) + 60px)/112px 112px no-repeat,url(patterns/sky-clouds.svg) 30px calc(max(18px,env(safe-area-inset-top)) + 22px)/360px 120px repeat-x,linear-gradient(#B4D8E4,#DDEBE4 52%,#FBEBCB 90%)}
+.s-duha{--mini:url(patterns/sc-mosque-duha.svg),url(patterns/sc-hills-duha.svg),url(patterns/sc-sun-duha.svg);background-size:62px auto,100% 24px,44px 44px,100% 100%;background-position:0 100%,0 100%,70% 40%,0 0}
+.stprev.s-duha{background-position:0 10px,0 21px,70% 0,0 0}
+html[data-style=nahar] body::after,.s-nahar{--sky0:linear-gradient(#7DBDE2,#B7DCEF 60%,#E2F1F8 95%)}
+html[data-style=nahar] body::after{background:url(patterns/sc-mosque-nahar.svg) -14px 100%/206px auto no-repeat,url(patterns/sc-hills-nahar.svg) 0 100%/100% 84px no-repeat,url(patterns/sc-sun-nahar.svg) 47% calc(max(18px,env(safe-area-inset-top)) - 34px)/112px 112px no-repeat,url(patterns/sky-clouds.svg) 30px calc(max(18px,env(safe-area-inset-top)) + 22px)/360px 120px repeat-x,linear-gradient(#7DBDE2,#B7DCEF 60%,#E2F1F8 95%)}
+.s-nahar{--mini:url(patterns/sc-mosque-nahar.svg),url(patterns/sc-hills-nahar.svg),url(patterns/sc-sun-nahar.svg);background-size:62px auto,100% 24px,44px 44px,100% 100%;background-position:0 100%,0 100%,60% -30%,0 0}
+.stprev.s-nahar{background-position:0 10px,0 21px,60% -10px,0 0}
+html[data-style=asil] body::after,.s-asil{--sky0:linear-gradient(#EDB469,#F7D190 52%,#FCE8C4 92%)}
+html[data-style=asil] body::after{background:url(patterns/sc-mosque-asil.svg) -14px 100%/206px auto no-repeat,url(patterns/sc-hills-asil.svg) 0 100%/100% 84px no-repeat,url(patterns/sc-sun-asil.svg) 62% calc(max(18px,env(safe-area-inset-top)) + 62px)/112px 112px no-repeat,url(patterns/sky-streaks.svg) 0 max(18px,env(safe-area-inset-top))/360px 120px repeat-x,linear-gradient(#EDB469,#F7D190 52%,#FCE8C4 92%)}
+.s-asil{--mini:url(patterns/sc-mosque-asil.svg),url(patterns/sc-hills-asil.svg),url(patterns/sc-sun-asil.svg);background-size:62px auto,100% 24px,44px 44px,100% 100%;background-position:0 100%,0 100%,74% 60%,0 0}
+.stprev.s-asil{background-position:0 10px,0 21px,74% 10px,0 0}
+html:is([data-style=duha],[data-style=nahar],[data-style=asil]){--pata:.12;--pat:url(patterns/ottoman.svg)}
+html:is([data-style=duha],[data-style=nahar],[data-style=asil]) h1,html:is([data-style=duha],[data-style=nahar],[data-style=asil]) .date{color:var(--ink)!important}
+html:is([data-style=duha],[data-style=nahar],[data-style=asil]) .phrase::before,html:is([data-style=duha],[data-style=nahar],[data-style=asil]) .phrase::after{background-image:url(patterns/sc-sprig-c.svg)}
+html:is([data-style=duha],[data-style=nahar],[data-style=asil]) .pray[data-p=plain] .times .now{background:var(--gold);border-color:var(--gold)}html:is([data-style=duha],[data-style=nahar],[data-style=asil]) .pray[data-p=plain] .times .now span,html:is([data-style=duha],[data-style=nahar],[data-style=asil]) .pray[data-p=plain] .times .now b{color:#fff}
+.dayst{display:block;width:100%;padding:8px 8px 10px;margin:0 0 12px;border:1px solid var(--line);border-radius:18px;text-align:center}
+.dayst[aria-pressed=true]{border:2px solid var(--gold);padding:7px 7px 9px}.dayst[aria-pressed=true] b{color:var(--gold)}
+.daysky{display:grid;grid-template-columns:repeat(6,1fr);height:92px;border-radius:12px;overflow:hidden}
+.daysky i{position:relative;background-image:var(--mini),var(--sky0);background-repeat:no-repeat}
+.daysky i.s-layl{background-size:26px,62px auto,100% 100%;background-position:60% 12px,0 100%,0 0}.daysky i.s-shafaq{background-size:62px auto,100% 24px,100% 100%;background-position:0 100%,0 100%,0 0}.daysky i.s-fajr{background-size:38px auto,46px auto,100% 40px,100% 100%;background-position:0 6px,60% 100%,0 100%,0 0}
+.daysky i.on::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 4px #0006;border-radius:3px}
+.dayst em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.7}
+.dayst b{display:block;font-size:15px;font-weight:600;margin-top:8px}
+.dayst small{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;font-size:11px;line-height:1.55;color:var(--mute);margin-top:2px;font-weight:500}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.9s}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -1097,6 +1124,7 @@ window.THEMES = {
 };
 // "styles" restyle the whole look (palette + surfaces); a style other than classic takes over the colour theme
 const STYLES = {
+  auto: ['متغيّر مع الوقت', null], // the site's look follows the day: see timeStyle
   classic: ['الكلاسيكي', null],
   fatimid:  ['الفاطمي · مشربية', ['', 1, '#0D3024', '#123A2C', '#3B6650', '#F3EDDC', '#B4C2B2', '#D9B25F', '#9CD0A6']],
   zellij:   ['الأندلسي · زليج', ['', 1, '#16304F', '#1A3557', '#46607F', '#F3EEE4', '#B6C1CF', '#E3AE78', '#9CCBB0']],
@@ -1108,6 +1136,9 @@ const STYLES = {
   shafaq:   ['الشفق', ['', 1, '#1A1526', '#282137', '#453A55', '#F6EEE6', '#BBAFC0', '#EBB15F', '#A8CBA6']],
   mihrab:   ['المحراب', ['', 1, '#0A1B35', '#102647', '#2D4468', '#F4EFE4', '#AEBBCF', '#DDB062', '#9CC2A6']],
   fajr:     ['الفجر الهادئ', ['', 1, '#2B3A55', '#354664', '#51627F', '#F5EFE6', '#C3CCDA', '#E8BE7C', '#A9D0B4']],
+  duha:     ['الضحى', ['', 0, '#F2F6F2', '#FCFDFA', '#D3E0D9', '#1D2F33', '#566A69', '#866019', '#4C7C5E']],
+  nahar:    ['الظهيرة', ['', 0, '#EAF3F9', '#FAFDFE', '#C9DCE8', '#142D3D', '#50687A', '#86601C', '#3F7D66']],
+  asil:     ['الأصيل', ['', 0, '#FBEFDC', '#FFF9EE', '#E9D2AC', '#33230F', '#75603F', '#94601A', '#5E7D4E']],
   dusk:    ['الغسق الهادئ', ['', 1, '#0F1724', '#182234', '#2B3850', '#EEE7D6', '#A8B0BE', '#D6B26A', '#9CC2A6']],
   earth:   ['الطبيعي الترابي', ['', 0, '#F6F0E7', '#FCF8F2', '#E6DACB', '#3B2A20', '#8A7565', '#B4724F', '#6F8E5E']],
   clay:    ['الترابي الدافئ', ['', 0, '#F8EEE5', '#FDF6EF', '#EBD8C8', '#3E2A20', '#8E7262', '#B8664A', '#6F8E5E']],
@@ -1116,10 +1147,19 @@ const STYLES = {
   mint:    ['نعناعي', ['', 0, '#ECF2EE', '#F8FBF9', '#D6E2DA', '#1F3A2E', '#6E8077', '#B9792A', '#5E8D6E']],
 };
 const ORNATE = ['fatimid', 'zellij', 'botanical', 'ottoman']; // styles drawn with the ornaments in patterns/
-const SCENES = ['layl', 'fanus', 'zumurrud', 'shafaq', 'mihrab', 'fajr']; // styles with a drawn scene behind the header
+const SCENES = ['layl', 'fanus', 'zumurrud', 'shafaq', 'mihrab', 'fajr', 'duha', 'nahar', 'asil']; // styles with a drawn scene behind the header
+// The day in six skies. 'day-plan' holds when each begins (written from the prayer times of the chosen city); without a city, by the clock.
+window.timeStyle = () => {
+  const D = 864e5, now = Date.now(), clock = h => new Date().setHours(h, 0, 0, 0);
+  let plan = null; try { plan = JSON.parse(localStorage.getItem('day-plan')); } catch {}
+  if (!Array.isArray(plan) || !plan.length) plan = [[clock(5), 'fajr'], [clock(7), 'duha'], [clock(11), 'nahar'], [clock(15), 'asil'], [clock(17), 'shafaq'], [clock(19), 'layl']];
+  const age = t => ((now - t) % D + D) % D;
+  return plan.reduce((a, b) => age(b[0]) < age(a[0]) ? b : a)[1];
+};
 window.applyTheme = k => {
   let st = 'classic'; try { st = JSON.parse(localStorage.getItem('style')) || 'classic'; } catch {}
   if (!STYLES[st]) st = 'classic';
+  if (st === 'auto') { st = timeStyle(); if (!STYLES[st] || !STYLES[st][1]) st = 'layl'; }
   document.documentElement.dataset.style = st;
   document.documentElement.toggleAttribute('data-orn', ORNATE.includes(st));
   document.documentElement.toggleAttribute('data-scene', SCENES.includes(st));
@@ -1688,6 +1728,19 @@ list.addEventListener('click', async e => {
 // ---------- Home & prayer sections ----------
 const progress = k => { const v = load('adhkar-' + k, null), n = (ALL[k] || []).length; const done = v && v.night === day() ? v.c.filter((c, i) => c >= ALL[k][i].n).length : 0; return {done, n}; };
 // a short phrase under the prayer card, in the scene styles only: each style opens with its own, then they take turns daily
+function dayPlan(){
+  if (!loc) { try { localStorage.removeItem('day-plan'); } catch {} return; }
+  const T = prayerTimes(new Date(), loc, METHODS[method]), M = 6e4;
+  save('day-plan', [[T.fajr - 30*M, 'fajr'], [+T.sunrise + 20*M, 'duha'], [T.dhuhr - 60*M, 'nahar'], [+T.asr, 'asil'], [T.maghrib - 30*M, 'shafaq'], [+T.isha, 'layl']]);
+}
+// never while a page of the Mushaf is open or a window is up: the look changes when the reader is done
+function tickStyle(){
+  if (load('style', 'classic') !== 'auto') return;
+  dayPlan();
+  if (timeStyle() === document.documentElement.dataset.style || document.body.classList.contains('reading') || document.querySelector('dialog[open]')) return;
+  const go = () => { applyTheme(theme); if (tab.k === 'home') renderHome(); };
+  document.startViewTransition && !matchMedia('(prefers-reduced-motion:reduce)').matches ? document.startViewTransition(go) : go();
+}
 const PHR_DAY = ['رَبِّ زِدْنِي عِلْمًا', 'اللَّهُمَّ اجْعَلْنَا مِنْ أَهْلِ الْجَنَّةِ', 'كُنْ دَائِمًا قَرِيبًا مِنَ اللَّهِ', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ', 'ارْضَ بِمَا قَسَمَ اللَّهُ لَكَ', 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', 'رَبِّ اشْرَحْ لِي صَدْرِي'];
 const phraseHtml = () => { const i = SCENES.indexOf(document.documentElement.dataset.style); if (i < 0) return '';
   const n = new Date(), day = Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(2026, 11, 31)) / 864e5), L = PHR_DAY.length;
@@ -2513,7 +2566,11 @@ function paintThemes(){
   const prev = (k, [, t]) => { const c = t || ['', 0, '#F9F6EF', '#FFFDF8', '#DDD5C9', '#1F1C1A', '', '#9A7B4F'];
     const orn = ORNATE.includes(k) ? `url(patterns/${k}-c-tl.svg) 0 0/44px no-repeat,url(patterns/${k}-c-tr.svg) 100% 0/44px no-repeat,` : '';
     const sc = SCENES.includes(k); return `<span class="stprev${orn ? ' orn' : ''}${sc ? ' scn s-' + k : ''}" style="${sc ? 'background-color' : 'background'}:${orn}${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : k === 'mint' ? '#fff' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : k === 'glass' ? 'linear-gradient(110deg,#F6D486,#E3AE45)' : k === 'mint' ? '#EDBE76' : k === 'heritage' ? '#1E3A4A' : c[7]}"></i></span>`; };
-  const stHtml = `<h4>النمط</h4><div class="stgrid">${Object.entries(STYLES).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>`;
+  const T = loc && prayerTimes(new Date(), loc, METHODS[method]), nowSt = timeStyle();
+  const hm = t => new Intl.DateTimeFormat('ar-SA-u-nu-arab', {timeZone: loc.tz, hour:'numeric', minute:'2-digit'}).format(t);
+  const DAY = [['fajr', 'الفجر', T && T.fajr - 18e5], ['duha', 'الضحى', T && +T.sunrise + 12e5], ['nahar', 'الظهيرة', T && T.dhuhr - 36e5], ['asil', 'الأصيل', T && +T.asr], ['shafaq', 'الشفق', T && T.maghrib - 18e5], ['layl', 'الليل', T && +T.isha]];
+  const autoHtml = `<button type="button" class="dayst" data-st="auto" aria-pressed="${stl === 'auto'}"><span class="daysky" aria-hidden="true">${DAY.map(([k, n]) => `<i class="scn s-${k}${nowSt === k ? ' on' : ''}"></i>`).join('')}</span><b>متغيّر مع الوقت</b><em>${T ? 'الموقع كله يتبدّل حسب مواقيت مدينتك' : ''}</em><small>${T ? DAY.map(([, n, t]) => `<span>${n}<br>${hm(t)}</span>`).join('') : 'اختر مدينتك من الرئيسية عشان يمشي على مواقيتها. الحين يمشي على الساعة.'}</small></button>`;
+  const stHtml = `<h4>النمط</h4>${autoHtml}<div class="stgrid">${Object.entries(STYLES).filter(([k]) => k !== 'auto').map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>`;
   const coHtml = `<h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
   const sample = {n:'الفجر', cd:'بعد ١ س ٤٤ د · ٥:١٤ ص', city:`<span class="city">${pin}${esc(loc?.name || 'الرياض')}</span>`, cells:[['fajr','الفجر','٥:١٤','now'],['sunrise','الشروق','٦:٣٧',''],['dhuhr','الظهر','١١:٥٦',''],['asr','العصر','٢:٥٥',''],['maghrib','المغرب','٥:١٥',''],['isha','العشاء','٦:٤٥','']]};
   const seg = `<div class="seg th3" role="tablist">${[['st','النمط'],['co','الألوان'],['pr','الصلاة'],['ad','الأذكار']].map(([k, n]) => `<button type="button" role="tab" data-tht="${k}" aria-selected="${thTab === k}">${n}</button>`).join('')}</div>`;
@@ -2538,14 +2595,14 @@ $('thBody').addEventListener('click', e => {
   const ps = e.target.closest('[data-ps]'); if (ps) { pShape = ps.dataset.ps; save('pray-shape', pShape); paintPray(); paintThemes(); return; }
   const ad = e.target.closest('[data-ad]'); if (ad) { adkStyle = ad.dataset.ad; save('adk-style', adkStyle); if (tab.k === 'home') renderHome(); paintThemes(); return; }
   const st = e.target.closest('[data-st]');
-  if (st) { save('style', st.dataset.st); applyTheme(theme); if (tab.k === 'home') renderHome(); paintThemes(); return; }
+  if (st) { save('style', st.dataset.st); if (st.dataset.st === 'auto') dayPlan(); applyTheme(theme); if (tab.k === 'home') renderHome(); paintThemes(); return; }
   const b = e.target.closest('[data-th]'); if (!b) return;
   save('style', 'classic'); theme = b.dataset.th || null; save('theme', theme); applyTheme(theme); if (tab.k === 'home') renderHome(); paintThemes();
 });
 
-paintDate(); paintPray();
-setInterval(() => { paintPray(); paintDate(); tickAdk(); if (tab.k === 'salah') renderSalah(); }, 30000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { paintPray(); paintDate(); tickAdk(); if (tab.k === 'log') renderLog(); else if (tab.k === 'tasbih') paintTasbih(); } });
+paintDate(); paintPray(); tickStyle();
+setInterval(() => { paintPray(); paintDate(); tickAdk(); tickStyle(); if (tab.k === 'salah') renderSalah(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { paintPray(); paintDate(); tickAdk(); tickStyle(); if (tab.k === 'log') renderLog(); else if (tab.k === 'tasbih') paintTasbih(); } });
 }
 </script>
 <script>
