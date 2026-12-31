@@ -817,6 +817,84 @@ html[data-style] .pray.pray.pray[data-p=crescent] .times .now{background:color-m
 .psgrid button[aria-pressed=true]{border:2px solid var(--gold);padding:5px 5px 7px;color:var(--gold)}
 .pprev{display:block;position:relative;height:calc(var(--ps,.42)*266px);margin-bottom:6px;border-radius:11px;background:var(--bg);overflow:hidden;text-align:start;pointer-events:none}
 .pprev>.pray{position:absolute;right:0;bottom:0;width:344px;margin:0!important;transform-origin:100% 100%;transform:scale(var(--ps,.42)) translate(-8px,-8px);color:var(--ink);font-weight:400}
+/* ---- Scene styles: a drawn sky behind the header, a notched plaque for the next prayer, and a phrase of the day ---- */
+html[data-scene]{--edge:color-mix(in srgb,var(--gold) 70%,var(--line));--pata:.05;--plaque:radial-gradient(circle at 0 0,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 0 0/14px 14px no-repeat,radial-gradient(circle at 100% 0,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 100% 0/14px 14px no-repeat,radial-gradient(circle at 0 100%,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 0 100%/14px 14px no-repeat,radial-gradient(circle at 100% 100%,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 100% 100%/14px 14px no-repeat,linear-gradient(var(--edge),var(--edge)) 50% 0/calc(100% - 28px) 1.2px no-repeat,linear-gradient(var(--edge),var(--edge)) 50% 100%/calc(100% - 28px) 1.2px no-repeat,linear-gradient(var(--edge),var(--edge)) 0 50%/1.2px calc(100% - 28px) no-repeat,linear-gradient(var(--edge),var(--edge)) 100% 50%/1.2px calc(100% - 28px) no-repeat,linear-gradient(var(--card),var(--card)) 50% 50%/calc(100% - 28px) 100% no-repeat,linear-gradient(var(--card),var(--card)) 50% 50%/100% calc(100% - 28px) no-repeat}
+html[data-style=layl]{--pata:0}
+html[data-style=fanus]{--pata:.13;--pat:url(patterns/ottoman.svg)}
+html[data-style=zumurrud]{--pata:.1;--pat:url(patterns/ottoman.svg)}
+html[data-style=mihrab]{--pata:.13;--pat:url(patterns/ottoman.svg)}
+html[data-scene] body::after{content:"";position:absolute;top:0;left:0;right:0;height:calc(180px + max(18px,env(safe-area-inset-top)));z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+html[data-scene] body.reading::after{display:none}
+html[data-scene] body:not([data-view=home]):not([data-view=salah])::after{-webkit-mask:linear-gradient(#000 calc(56px + max(18px,env(safe-area-inset-top))),transparent calc(112px + max(18px,env(safe-area-inset-top))));mask:linear-gradient(#000 calc(56px + max(18px,env(safe-area-inset-top))),transparent calc(112px + max(18px,env(safe-area-inset-top))))}
+html[data-style=layl] body::after,.s-layl{--sky0:linear-gradient(#050B18,#0C1830 55%,#22304C 92%,#2B3853)}
+html[data-style=layl] body::after{background:url(patterns/sc-mosque-night.svg) -14px 100%/216px auto no-repeat,url(patterns/sc-moon.svg) 46% calc(76px + max(18px,env(safe-area-inset-top)))/66px 66px no-repeat,url(patterns/sc-stars.svg) 50% 0/400px auto repeat-x,linear-gradient(#050B18,#0C1830 55%,#22304C 92%,#2B3853)}
+html[data-style=fanus] body::after,.s-fanus{--sky0:linear-gradient(#F0D9B8,#F6E9D6)}
+html[data-style=fanus] body::after{background:url(patterns/sc-lantern-c1.svg) 14px calc(max(18px,env(safe-area-inset-top)) - 22px)/60px auto no-repeat,url(patterns/sc-lantern-c2.svg) 70px calc(max(18px,env(safe-area-inset-top)) - 20px)/60px auto no-repeat,url(patterns/sc-arch-c.svg) 50% 100%/360px auto no-repeat,linear-gradient(#F0D9B8,#F6E9D6)}
+html[data-style=zumurrud] body::after,.s-zumurrud{--sky0:radial-gradient(60% 80% at 14% 75%,#3A4320,transparent),linear-gradient(#081410,#0C1A16)}
+html[data-style=zumurrud] body::after{background:url(patterns/sc-lantern-g1.svg) 14px calc(max(18px,env(safe-area-inset-top)) - 22px)/60px auto no-repeat,url(patterns/sc-lantern-g2.svg) 70px calc(max(18px,env(safe-area-inset-top)) - 20px)/60px auto no-repeat,url(patterns/sc-arch-g.svg) 50% 100%/360px auto no-repeat,radial-gradient(60% 80% at 14% 75%,#3A4320,transparent),linear-gradient(#081410,#0C1A16)}
+html[data-style=shafaq] body::after,.s-shafaq{--sky0:linear-gradient(#2B2147,#5E3A60 38%,#B75F55 68%,#EE9A55 92%)}
+html[data-style=shafaq] body::after{background:url(patterns/sc-mosque-dusk.svg) -12px 100%/212px auto no-repeat,url(patterns/sc-hills-dusk.svg) 0 100%/100% 74px no-repeat,url(patterns/sc-stars.svg) 50% 0/400px auto repeat-x,linear-gradient(#2B2147,#5E3A60 38%,#B75F55 68%,#EE9A55 92%)}
+html[data-style=mihrab] body::after,.s-mihrab{--sky0:radial-gradient(50% 70% at 12% 70%,#3A3A2C,transparent),linear-gradient(#071428,#0A1B35)}
+html[data-style=mihrab] body::after{background:url(patterns/sc-lantern-g1.svg) 16px calc(max(18px,env(safe-area-inset-top)) - 28px)/60px auto no-repeat,radial-gradient(50% 70% at 12% 70%,#3A3A2C,transparent),linear-gradient(#071428,#0A1B35)}
+html[data-style=fajr] body::after,.s-fajr{--sky0:linear-gradient(#8CA0BF,#B9C1CF 50%,#F0D3B4 88%)}
+html[data-style=fajr] body::after{background:url(patterns/sc-blossom.svg) -4px calc(44px + max(18px,env(safe-area-inset-top)))/118px auto no-repeat,url(patterns/sc-mosque-dawn.svg) 64% 100%/132px auto no-repeat,url(patterns/sc-moon.svg) 50% calc(max(18px,env(safe-area-inset-top)) - 14px)/58px 58px no-repeat,url(patterns/sc-hills-dawn.svg) 0 100%/100% 96px no-repeat,linear-gradient(#8CA0BF,#B9C1CF 50%,#F0D3B4 88%)}
+html[data-style=fajr] h1,html[data-style=fajr] .date{color:#16233B!important}
+html[data-scene] .ptop .cd{white-space:nowrap}
+html[data-style=fajr] .tool{background:#2B3A55d9;border-color:#ffffff33}
+html[data-scene] .tool{border-radius:50%;width:40px;height:40px;background:color-mix(in srgb,var(--bg) 72%,transparent);border-color:color-mix(in srgb,var(--gold) 34%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-scene] .brand{align-items:flex-start}
+html[data-scene] .brand>div{margin-inline-end:-70px}
+html[data-scene] .date{white-space:nowrap;color:color-mix(in srgb,var(--ink) 86%,transparent)}
+html[data-scene] #pray.pray.pray.pray{margin-top:92px}
+html[data-scene] .hcard,html[data-scene] .qcard,html[data-scene] .sug,html[data-scene] .card{background:var(--card);border:1px solid var(--edge);border-radius:14px;box-shadow:none}
+html[data-scene] .sug{background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 22%,var(--card)),color-mix(in srgb,var(--gold) 8%,var(--card)));color:var(--ink)}
+html[data-scene] .sug small{color:var(--gold);opacity:1}
+html[data-scene] .hcard{background:var(--plaque);border:0;border-radius:0;padding:15px 17px}
+html[data-scene] .lens::before{box-shadow:inset 0 0 0 1.3px var(--gold)}
+html[data-scene] .btn.line{background:transparent;border-color:var(--edge);color:var(--ink)}
+/* the simple prayer card in these styles */
+html[data-scene] .pray[data-p=plain]{background:none;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible}
+html[data-scene] .pray[data-p=plain]:has(.setup){background:var(--plaque);padding:20px 16px 18px}
+html[data-scene] .pray[data-p=plain] .ptop{background:var(--plaque);border:0;padding:16px 18px 14px;margin:0}
+html[data-scene] .pray[data-p=plain] .ptop::before{display:none}
+html[data-scene] .pray[data-p=plain] .ptop small{color:var(--ink);opacity:.86}
+html[data-scene] .pray[data-p=plain] .city{background:color-mix(in srgb,var(--gold) 10%,var(--card));border-color:color-mix(in srgb,var(--gold) 30%,var(--line));color:var(--ink)}
+html[data-scene] .pray[data-p=plain] .times{margin-top:12px;gap:5px}
+html[data-scene] .pray[data-p=plain] .times div{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid color-mix(in srgb,var(--gold) 26%,var(--line));border-radius:14px;padding:10px 0}
+html[data-scene] .pray[data-p=plain] .times .now{background:var(--gold);border-color:var(--gold);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 45%,transparent)}
+html[data-scene][data-dark] .pray[data-p=plain] .times .now span,html[data-scene][data-dark] .pray[data-p=plain] .times .now b{color:#1A1712}
+html[data-style=zumurrud] .pray[data-p=plain] .times .now{background:color-mix(in srgb,var(--gold) 24%,var(--card));border:1.6px solid var(--gold)}
+html[data-style=zumurrud][data-dark] .pray[data-p=plain] .times .now span,html[data-style=zumurrud][data-dark] .pray[data-p=plain] .times .now b{color:#F4DDA6}
+html[data-style=fanus] .pray[data-p=plain] .times .now{background:#E2B36A;border-color:#E2B36A}
+html[data-style=fanus] .pray[data-p=plain] .times .now span,html[data-style=fanus] .pray[data-p=plain] .times .now b{color:#2A2016}
+/* Fajr: the prayer card is a sheet of morning light */
+html[data-style=fajr] .pray{--card:#F3E8DA;--bg:#E9DAC6;--ink:#1B2740;--mute:#5C6579;--line:#D9C6AC;--gold:#96621F;--soft:#1B27400d;color:var(--ink)}
+html[data-style=fajr] .pray[data-p=plain]:not(:has(.setup)){background:linear-gradient(#C9CEDAf2,#F3E8DA 62%);border:1px solid #F6EBDC;border-radius:18px;padding:0 10px 12px}
+html[data-style=fajr] .pray[data-p=plain]:not(:has(.setup)) .ptop{background:none}
+html[data-style=fajr] .pray[data-p=plain] .city{background:#2B3A55;border-color:#2B3A55;color:#F5EFE6}
+html[data-style=fajr] .pray[data-p=plain] .city svg{fill:#E8BE7C}
+html[data-style=fajr] .pray .times .now{background:#E3B06C!important;border-color:#E3B06C!important}
+/* Mihrab: an arched frame and arched cells */
+html[data-style=mihrab] .pray[data-p=plain]:not(:has(.setup)) .ptop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:52px 30px 22px;background:url(patterns/mihrab-plaque.svg) 0 0/100% 100% no-repeat}
+html[data-style=mihrab] #pray.pray.pray.pray[data-p=plain]:not(:has(.setup)){margin-top:34px}
+html[data-style=mihrab] .pray[data-p=plain] .times div{background:url(patterns/mihrab-cell.svg) 0 0/100% 100% no-repeat;border:0;border-radius:0;padding:22px 0 10px}
+html[data-style=mihrab] .pray[data-p=plain] .times .now{background:url(patterns/mihrab-cell-on.svg) 0 0/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 0 8px #DDB06266)}
+/* phrase of the day */
+.phrase{margin:0 0 12px;min-height:70px;padding:8px 52px;display:grid;place-items:center;text-align:center;font:600 calc(27px*min(var(--fs),1.2))/1.5 Lateef,Amiri,serif;position:relative;background:var(--plaque)}
+.phrase::before,.phrase::after{content:"";position:absolute;top:50%;left:8px;width:40px;height:58px;margin-top:-29px;background:url(patterns/sc-sprig.svg) center/contain no-repeat;opacity:.85}
+.phrase::after{left:auto;right:8px;transform:scaleX(-1)}
+html[data-style=fanus] .phrase::before,html[data-style=fanus] .phrase::after{background-image:url(patterns/sc-sprig-c.svg)}
+html[data-style=shafaq] .phrase{--card:#E9CFA8;--edge:#A9814C;--plaque:radial-gradient(circle at 0 0,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 0 0/14px 14px no-repeat,radial-gradient(circle at 100% 0,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 100% 0/14px 14px no-repeat,radial-gradient(circle at 0 100%,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 0 100%/14px 14px no-repeat,radial-gradient(circle at 100% 100%,transparent 10.4px,var(--edge) 11px 12.1px,var(--card) 12.7px) 100% 100%/14px 14px no-repeat,linear-gradient(var(--edge),var(--edge)) 50% 0/calc(100% - 28px) 1.2px no-repeat,linear-gradient(var(--edge),var(--edge)) 50% 100%/calc(100% - 28px) 1.2px no-repeat,linear-gradient(var(--edge),var(--edge)) 0 50%/1.2px calc(100% - 28px) no-repeat,linear-gradient(var(--edge),var(--edge)) 100% 50%/1.2px calc(100% - 28px) no-repeat,linear-gradient(var(--card),var(--card)) 50% 50%/calc(100% - 28px) 100% no-repeat,linear-gradient(var(--card),var(--card)) 50% 50%/100% calc(100% - 28px) no-repeat;color:#2B1D12}
+html[data-style=shafaq] .phrase::before,html[data-style=shafaq] .phrase::after{filter:brightness(.72)}
+@media(max-width:374px){.phrase{padding-inline:42px;font-size:24px}.phrase::before,.phrase::after{width:32px;left:5px}.phrase::after{left:auto;right:5px}html[data-scene] .date{font-size:12.5px}}
+/* small scenes in the picker */
+.stprev.scn{padding:34px 10px 8px;position:relative;background-image:var(--mini),var(--sky0);background-repeat:no-repeat}
+.s-layl{--mini:url(patterns/sc-moon.svg),url(patterns/sc-mosque-night.svg);background-size:26px,74px auto,100% 100%;background-position:64% 2px,0 4px,0 0}
+.s-fanus{--mini:url(patterns/sc-lantern-c1.svg),url(patterns/sc-lantern-c2.svg);background-size:26px auto,26px auto,100% 100%;background-position:12px -30px,38px -32px,0 0}
+.s-zumurrud{--mini:url(patterns/sc-lantern-g1.svg),url(patterns/sc-lantern-g2.svg);background-size:26px auto,26px auto,100% 100%,100% 100%;background-position:12px -30px,38px -32px,0 0,0 0}
+.s-shafaq{--mini:url(patterns/sc-mosque-dusk.svg),url(patterns/sc-hills-dusk.svg);background-size:74px auto,100% 24px,100% 62%;background-position:0 4px,0 21px,0 0}
+.s-mihrab{--mini:url(patterns/sc-lantern-g1.svg),url(patterns/mihrab-plaque.svg);background-size:24px auto,78% 60px,100% 100%,100% 100%;background-position:4px -30px,50% 8px,0 0,0 0}
+.s-fajr{--mini:url(patterns/sc-blossom.svg),url(patterns/sc-mosque-dawn.svg),url(patterns/sc-hills-dawn.svg);background-size:42px auto,48px auto,100% 30px,100% 62%;background-position:0 0,70% 18px,0 16px,0 0}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -844,6 +922,12 @@ const STYLES = {
   zellij:   ['الأندلسي · زليج', ['', 1, '#16304F', '#1A3557', '#46607F', '#F3EEE4', '#B6C1CF', '#E3AE78', '#9CCBB0']],
   botanical:['المورّق · نباتي', ['', 0, '#F5EFE4', '#FBF7EE', '#DDD2BC', '#232B22', '#67685A', '#8F661F', '#5E7D4E']],
   ottoman:  ['العثماني · هندسي', ['', 1, '#0C1626', '#172235', '#364055', '#F2EDE2', '#ABB3C0', '#D9AE74', '#9CC2A6']],
+  layl:     ['ليلة هادئة', ['', 1, '#0A1426', '#13213B', '#2C3B57', '#F4EFE4', '#AEB8C9', '#E0B25C', '#9CC2A6']],
+  fanus:    ['الفوانيس · كريمي', ['', 0, '#F6E9D6', '#FDF6EA', '#E3CDAE', '#2A2016', '#7A6650', '#9C6B22', '#5E7D4E']],
+  zumurrud: ['الفوانيس · زمردي', ['', 1, '#0C1A16', '#13261F', '#2D443A', '#F2EDDE', '#A9B8AE', '#D8AE5A', '#9CD0A6']],
+  shafaq:   ['الشفق', ['', 1, '#1A1526', '#282137', '#453A55', '#F6EEE6', '#BBAFC0', '#EBB15F', '#A8CBA6']],
+  mihrab:   ['المحراب', ['', 1, '#0A1B35', '#102647', '#2D4468', '#F4EFE4', '#AEBBCF', '#DDB062', '#9CC2A6']],
+  fajr:     ['الفجر الهادئ', ['', 1, '#2B3A55', '#354664', '#51627F', '#F5EFE6', '#C3CCDA', '#E8BE7C', '#A9D0B4']],
   dusk:    ['الغسق الهادئ', ['', 1, '#0F1724', '#182234', '#2B3850', '#EEE7D6', '#A8B0BE', '#D6B26A', '#9CC2A6']],
   earth:   ['الطبيعي الترابي', ['', 0, '#F6F0E7', '#FCF8F2', '#E6DACB', '#3B2A20', '#8A7565', '#B4724F', '#6F8E5E']],
   clay:    ['الترابي الدافئ', ['', 0, '#F8EEE5', '#FDF6EF', '#EBD8C8', '#3E2A20', '#8E7262', '#B8664A', '#6F8E5E']],
@@ -852,11 +936,13 @@ const STYLES = {
   mint:    ['نعناعي', ['', 0, '#ECF2EE', '#F8FBF9', '#D6E2DA', '#1F3A2E', '#6E8077', '#B9792A', '#5E8D6E']],
 };
 const ORNATE = ['fatimid', 'zellij', 'botanical', 'ottoman']; // styles drawn with the ornaments in patterns/
+const SCENES = ['layl', 'fanus', 'zumurrud', 'shafaq', 'mihrab', 'fajr']; // styles with a drawn scene behind the header
 window.applyTheme = k => {
   let st = 'classic'; try { st = JSON.parse(localStorage.getItem('style')) || 'classic'; } catch {}
   if (!STYLES[st]) st = 'classic';
   document.documentElement.dataset.style = st;
   document.documentElement.toggleAttribute('data-orn', ORNATE.includes(st));
+  document.documentElement.toggleAttribute('data-scene', SCENES.includes(st));
   const pal = STYLES[st][1] || THEMES[k];
   document.documentElement.toggleAttribute('data-dark', pal ? !!pal[1] : matchMedia('(prefers-color-scheme:dark)').matches);
   const r = document.documentElement.style, t = STYLES[st][1] || THEMES[k];
@@ -1401,6 +1487,11 @@ list.addEventListener('click', async e => {
 });
 // ---------- Home & prayer sections ----------
 const progress = k => { const v = load('adhkar-' + k, null), n = (ALL[k] || []).length; const done = v && v.night === day() ? v.c.filter((c, i) => c >= ALL[k][i].n).length : 0; return {done, n}; };
+// a short phrase under the prayer card, in the scene styles only: each style opens with its own, then they take turns daily
+const PHR_DAY = ['رَبِّ زِدْنِي عِلْمًا', 'اللَّهُمَّ اجْعَلْنَا مِنْ أَهْلِ الْجَنَّةِ', 'كُنْ دَائِمًا قَرِيبًا مِنَ اللَّهِ', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ', 'ارْضَ بِمَا قَسَمَ اللَّهُ لَكَ', 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', 'رَبِّ اشْرَحْ لِي صَدْرِي'];
+const phraseHtml = () => { const i = SCENES.indexOf(document.documentElement.dataset.style); if (i < 0) return '';
+  const n = new Date(), day = Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(2026, 11, 31)) / 864e5), L = PHR_DAY.length;
+  return `<p class="phrase">${PHR_DAY[(((day + i) % L) + L) % L]}</p>`; };
 function renderHome(){
   const t = TABS.find(x => x.k === auto), pr = progress(auto);
   const sugTitle = {morning:'وقت أذكار الصباح', evening:'وقت أذكار المساء', sleep:'وقت أذكار النوم', prayer:'أذكار بعد الصلاة'}[auto];
@@ -1408,6 +1499,7 @@ function renderHome(){
   const lm = latestMark(), pg = mLast || (lm && lm.p);
   const quran = pg ? `الصفحة ${ar(pg)}${Q ? ' · سورة ' + surahOfPage(pg) : ''}` : 'ابدأ القراءة';
   list.innerHTML = `<section class="home">
+    ${phraseHtml()}
     <button class="sug" data-go="${auto}"><div><small>الآن</small><b>${sugTitle}</b><span>${pr.done >= pr.n ? 'أتممتها اليوم، تقبّل الله ✓' : pr.done ? `${ar(pr.done)} من ${ar(pr.n)} · أكمل` : `${ar(pr.n)} ذكرًا · ابدأ الآن`}</span></div><span aria-hidden="true">‹</span></button>
     <div class="qcard"><div class="qhead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5q.8 6.200 7 7-6.200.8-7 7-.8-6.200-7-7 6.200-.8 7-7zM18.500 2q.4 2.600 3 3-2.600.4-3 3-.4-2.600-3-3 2.600-.4 3-3zM19 16q.3 2.200 2.500 2.500-2.200.3-2.500 2.500-.3-2.200-2.500-2.500 2.200-.3 2.500-2.500z"/></svg><b>قبسات وأقوال</b><button data-go="quotes">عرض الكل ‹</button></div>${quoteHtml(todayQuote(), true)}</div>
     <div class="hgrid">
@@ -2152,7 +2244,7 @@ function paintThemes(){
   const stl = load('style', 'classic') || 'classic';
   const prev = (k, [, t]) => { const c = t || ['', 0, '#F9F6EF', '#FFFDF8', '#DDD5C9', '#1F1C1A', '', '#9A7B4F'];
     const orn = ORNATE.includes(k) ? `url(patterns/${k}-c-tl.svg) 0 0/44px no-repeat,url(patterns/${k}-c-tr.svg) 100% 0/44px no-repeat,` : '';
-    return `<span class="stprev${orn ? ' orn' : ''}" style="background:${orn}${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : k === 'mint' ? '#fff' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : k === 'glass' ? 'linear-gradient(110deg,#F6D486,#E3AE45)' : k === 'mint' ? '#EDBE76' : k === 'heritage' ? '#1E3A4A' : c[7]}"></i></span>`; };
+    const sc = SCENES.includes(k); return `<span class="stprev${orn ? ' orn' : ''}${sc ? ' scn s-' + k : ''}" style="${sc ? 'background-color' : 'background'}:${orn}${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : k === 'mint' ? '#fff' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : k === 'glass' ? 'linear-gradient(110deg,#F6D486,#E3AE45)' : k === 'mint' ? '#EDBE76' : k === 'heritage' ? '#1E3A4A' : c[7]}"></i></span>`; };
   const stHtml = `<h4>النمط</h4><div class="stgrid">${Object.entries(STYLES).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>`;
   const coHtml = `<h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
   const sample = {n:'الفجر', cd:'بعد ١ س ٤٤ د · ٥:١٤ ص', city:`<span class="city">${pin}${esc(loc?.name || 'الرياض')}</span>`, cells:[['fajr','الفجر','٥:١٤','now'],['sunrise','الشروق','٦:٣٧',''],['dhuhr','الظهر','١١:٥٦',''],['asr','العصر','٢:٥٥',''],['maghrib','المغرب','٥:١٥',''],['isha','العشاء','٦:٤٥','']]};
@@ -2171,9 +2263,9 @@ $('thBody').addEventListener('click', e => {
   const tb = e.target.closest('[data-tht]'); if (tb) { thTab = tb.dataset.tht; paintThemes(); return; }
   const ps = e.target.closest('[data-ps]'); if (ps) { pShape = ps.dataset.ps; save('pray-shape', pShape); paintPray(); paintThemes(); return; }
   const st = e.target.closest('[data-st]');
-  if (st) { save('style', st.dataset.st); applyTheme(theme); paintThemes(); return; }
+  if (st) { save('style', st.dataset.st); applyTheme(theme); if (tab.k === 'home') renderHome(); paintThemes(); return; }
   const b = e.target.closest('[data-th]'); if (!b) return;
-  save('style', 'classic'); theme = b.dataset.th || null; save('theme', theme); applyTheme(theme); paintThemes();
+  save('style', 'classic'); theme = b.dataset.th || null; save('theme', theme); applyTheme(theme); if (tab.k === 'home') renderHome(); paintThemes();
 });
 
 paintDate(); paintPray();
