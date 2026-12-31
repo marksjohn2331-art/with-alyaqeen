@@ -159,12 +159,9 @@ dialog .note{font-size:12px;color:var(--mute);margin:14px 0 0}
 .mhint{text-align:center;color:var(--mute);font-size:13px;margin:18px 0 0}
 .mload{text-align:center;color:var(--mute);padding:40px 0}
 .bnav{position:fixed;z-index:8;inset-inline:calc(12px + env(safe-area-inset-left)) calc(12px + env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));max-width:560px;margin:0 auto;padding:6px;border-radius:28px;border:1px solid color-mix(in srgb,var(--gold) 22%,var(--line));background:color-mix(in srgb,var(--card) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px #0000001f,0 2px 6px #00000014}
-.bnav div{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
 .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;padding:6px 2px;border-radius:22px;color:var(--mute);font-size:11px;font-weight:500;white-space:nowrap;letter-spacing:-.2px;transition:background .25s,color .25s,transform .15s;-webkit-tap-highlight-color:transparent}
 .bnav button:active{transform:scale(.94)}
 .bnav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.bnav button[aria-current=page]{background:var(--gold);color:var(--bg);font-weight:600;box-shadow:0 4px 12px color-mix(in srgb,var(--gold) 40%,transparent)}
-.bnav button[aria-current=page] svg{stroke-width:2;transform:translateY(-1px)}
 .home{padding:16px 0 0}
 .sug{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--gold);color:var(--bg);border-radius:20px;padding:16px 18px}
 .sug div{flex:1}
@@ -408,8 +405,6 @@ html[data-style=dusk] .times .now{background:linear-gradient(160deg,#D6B26A40,#D
 html[data-style=dusk] .times .now span,html[data-style=dusk] .times .now b{color:#F1D79A}
 html[data-style=dusk] .sug{background:linear-gradient(120deg,#D6B26A3d,#D6B26A14 60%,#D6B26A2a);color:var(--ink);border:1px solid #D6B26Aaa;box-shadow:0 0 26px #D6B26A30,inset 0 1px 0 #ffffff22}
 html[data-style=dusk] .sug b{color:#F3DFAE}
-html[data-style=dusk] .bnav{background:linear-gradient(160deg,#1E2A40e6,#141D2Ee6);border-color:#D6B26A40}
-html[data-style=dusk] .bnav button[aria-current=page]{background:linear-gradient(160deg,#D6B26A38,#D6B26A18);color:#F1D79A;border:1px solid #D6B26A88;box-shadow:0 0 14px #D6B26A33}
 
 /* ---- Style: Earthy (sage) & Clay ---- */
 html[data-style=earth] .pray .ptop{background:linear-gradient(135deg,#E9EBDC,#F3F1E6)}
@@ -427,7 +422,6 @@ html[data-style=clay] .pray .city svg{fill:#FFF7F0}
 html[data-style=clay] .times .now{background:#C98463;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C98463}
 html[data-style=clay] .times .now span,html[data-style=clay] .times .now b{color:#fff}
 html[data-style=clay] .sug{background:linear-gradient(120deg,#C47A5A,#D3906F);color:#FFF7F0}
-html[data-style=clay] .bnav{background:color-mix(in srgb,#F1D9C8 88%,transparent)}
 .stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stgrid button{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:600;text-align:center}
 .stgrid button[aria-pressed=true]{border:2px solid var(--gold);padding:7px;color:var(--gold)}
@@ -456,8 +450,6 @@ html[data-style=glass] .times div{background:#ffffff0c;border-color:#ffffff1e;bo
 html[data-style=glass] .times .now{background:linear-gradient(170deg,#F3CF7A,#D9A23E);border:0;box-shadow:0 0 20px #E2B65A66}
 html[data-style=glass] .times .now span,html[data-style=glass] .times .now b{color:#2A1E0A}
 html[data-style=glass] .sug{background:linear-gradient(110deg,#F6D486,#E3AE45);color:#2A1E0A;box-shadow:0 0 34px #E2B65A55,inset 0 1px 0 #ffffff66}
-html[data-style=glass] .bnav{background:linear-gradient(160deg,#ffffff14,#ffffff07);border-color:#ffffff22}
-html[data-style=glass] .bnav button[aria-current=page]{background:linear-gradient(160deg,#E2B65A55,#E2B65A22);color:#F3D48C;border:1px solid #E2B65A99;box-shadow:0 0 18px #E2B65A44}
 
 /* ---- Style: Heritage ---- */
 html[data-style=heritage] body{background:var(--bg)}
@@ -474,9 +466,6 @@ html[data-style=heritage] .sug{background:url("data:image/svg+xml,%3Csvg xmlns='
 html[data-style=heritage] .hcard{background:#FFFAF3;border-color:#EBCFB8}
 html[data-style=heritage] .hcard .hic{width:52px;height:52px;padding:11px;top:42%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='%23FFF6EA' stroke='%23D9B99A' stroke-width='1.2'%3E%3Cpath d='M30 2l8 11 13-2-2 13 9 6-9 6 2 13-13-2-8 11-8-11-13 2 2-13-9-6 9-6-2-13 13 2z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;color:#C9962F}
 html[data-style=heritage] .hcard .hic svg{stroke-width:1.9}
-html[data-style=heritage] .bnav{background:#1E3A4A;border-color:#1E3A4A;box-shadow:0 10px 28px #1E3A4A55}
-html[data-style=heritage] .bnav button{color:#E9DCC8}
-html[data-style=heritage] .bnav button[aria-current=page]{background:#C8643E;color:#FFF6EA}
 
 /* ---- Style: Mint ---- */
 html[data-style=mint] body{background:radial-gradient(80% 40% at 100% 0%,#FFFFFF 0%,transparent 70%),var(--bg);background-attachment:fixed}
@@ -491,9 +480,6 @@ html[data-style=mint] .times .now span,html[data-style=mint] .times .now b{color
 html[data-style=mint] .sug{background:linear-gradient(110deg,#F6D9A6,#EDBE76);color:#4A3214;box-shadow:0 8px 22px #E4A9502e}
 html[data-style=mint] .hcard .hic{color:#7E9A8A}
 html[data-style=mint] .hcard span{color:#4E6A5B}
-html[data-style=mint] .bnav{background:#FFFFFFdd;border-color:#FFFFFF}
-html[data-style=mint] .bnav button[aria-current=page]{background:#D8E7DE;color:#1F3A2E;box-shadow:none}
-html[data-style=mint] .bnav button[aria-current=page] svg{stroke:#D08A2E}
 .dlghead{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-20px;z-index:2;background:var(--card);margin:-20px -20px 6px;padding:16px 20px 10px;border-bottom:1px solid var(--line)}
 .dlghead h3{margin:0}
 /* Mushaf text size */
@@ -505,7 +491,6 @@ html[data-style=mint] .bnav button[aria-current=page] svg{stroke:#D08A2E}
 .pbody.flow .qtext{text-align:justify;line-height:2}
 .pbody.flow .sban{font-size:.8em}
 /* ---- Dhikr log (سجلي) ---- */
-.bnav div{grid-template-columns:1fr 1fr auto 1fr 1fr 1fr}
 .bnav button{padding-inline:1px}
 @media(max-width:400px){.bnav button{font-size:10.5px}}
 @media(max-width:340px){.bnav button{font-size:9.5px}.bnav svg{width:21px;height:21px}}
@@ -743,10 +728,6 @@ html[data-style=zellij] .qcard,html[data-style=zellij] .qpage .qcard{background:
 html[data-orn] .card{background:var(--small),var(--card)}
 html[data-orn] .card::before{display:none}
 html[data-style=botanical] .pray,html[data-style=botanical] .sug,html[data-style=botanical] .hcard,html[data-style=botanical] .qcard,html[data-style=botanical] .card{box-shadow:0 4px 14px #6B5A3414}
-html[data-orn] .bnav{inset-inline:0;bottom:0;max-width:none;border-radius:0;border:0;border-top:1px solid var(--edge);padding:4px calc(6px + env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:none}
-html[data-orn] .bnav div{max-width:560px;margin:0 auto}
-html[data-orn] .bnav button[aria-current=page]{background:none;color:var(--gold);box-shadow:none}
-html[data-orn] .bnav button[aria-current=page] svg{stroke:var(--gold)}
 .stprev.orn{padding:20px 14px 8px}
 /* title: emblem beside it (Fatimid), cartouche (Zellij), centred (the other two) */
 html[data-style=fatimid] .brand>div{padding-inline-start:58px;background:url(patterns/fatimid-star.svg) 100% 45%/48px no-repeat}
@@ -760,6 +741,27 @@ html[data-orn]:not([data-style=fatimid]) .date{width:max-content;margin-inline:-
 html[data-style=zellij] h1{width:162px;height:56px;line-height:48px;font-size:31px;padding:0;margin:-6px 0 8px;position:relative;inset-inline-start:50%;transform:translateX(50%);background:url(patterns/zellij-title.svg) center/100% 100% no-repeat}
 html[data-orn] h1{white-space:nowrap}
 @media(max-width:374px){html[data-style=fatimid] .brand>div{padding-inline-start:0;background:none}html[data-orn]:not([data-style=fatimid]) #themeBtn{margin-inline-end:0}html[data-style=zellij] h1{width:140px;height:50px;line-height:44px;font-size:26px;margin-top:-4px}}
+/* ---- Bottom bar: floating glass with a liquid lens that slides between the sections ---- */
+.bnav{--ni:color-mix(in srgb,var(--ink) 82%,var(--mute));--na:var(--gold);--np:color-mix(in srgb,var(--ink) 10%,transparent);padding:5px;border-radius:40px;border:0;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:color-mix(in srgb,var(--card) 66%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);
+  box-shadow:inset 0 0 0 .8px color-mix(in srgb,var(--ink) 14%,transparent),inset 0 1px 1px #ffffff59,0 10px 30px #00000029,0 2px 6px #00000014}
+html[data-dark] .bnav{--np:#00000061;background:color-mix(in srgb,color-mix(in srgb,var(--card) 88%,#fff) 66%,transparent);box-shadow:inset 0 0 0 .8px #ffffff24,inset 0 1px 1px #ffffff40,0 10px 30px #00000066}
+html[data-style=heritage] .bnav{--ni:#E9DCC8;--na:#F2A673;--np:#00000047;background:#1E3A4AE0;box-shadow:inset 0 1px 1px #ffffff40,0 10px 28px #1E3A4A55}
+.bnav .nrow{display:grid;grid-template-columns:1fr 1fr auto 1fr 1fr 1fr;gap:2px}
+#bnav{-webkit-mask:linear-gradient(90deg,#000 var(--h0,0px),transparent var(--h0,0px),transparent var(--h1,0px),#000 var(--h1,0px));mask:linear-gradient(90deg,#000 var(--h0,0px),transparent var(--h0,0px),transparent var(--h1,0px),#000 var(--h1,0px))}
+.bnav button,.bnav .nb{min-height:54px;color:var(--ni);transition:none}
+.bnav .nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 1px;font-size:11px;font-weight:500;white-space:nowrap;letter-spacing:-.2px}
+.bnav button:active{transform:none}
+.lens{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;will-change:transform,width,height}
+.lens::before,.lens::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.lens::before{background:var(--np);opacity:calc(1 - .72*var(--lift,0))}
+.lens::after{opacity:var(--lift,0);box-shadow:inset 0 0 0 .8px color-mix(in srgb,var(--ni) 34%,transparent),inset 0 2px 3px -1px #ffffffa6,inset 0 -2px 3px -1px #ffffff73,inset 3px 0 4px -3px #ff8a5c,inset -3px 0 4px -3px #5cc8ff}
+.lens .win{position:absolute;top:0;height:100%;overflow:hidden}
+.lens .nrow{position:absolute;left:0;top:0;transform-origin:0 0}
+.lens .nb{color:var(--na);font-weight:600}
+.lens .nb svg{fill:color-mix(in srgb,var(--na) 26%,transparent);stroke-width:1.9}
+@media(max-width:400px){.bnav .nb{font-size:10.5px}}
+@media(max-width:340px){.bnav .nb{font-size:9.5px}}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -851,7 +853,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change', themeNow)
   <main id="list"></main>
 </div>
 
-<nav class="bnav" aria-label="الأقسام"><div id="bnav">
+<nav class="bnav" aria-label="الأقسام"><div id="bnav" class="nrow">
   <button data-sec="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
   <button data-sec="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg>المصحف</button>
   <button data-sec="adhkar"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 2.6 3.4-.4.4 3.4L20.6 11 18 13.2l.4 3.4-3.4.4L12 19.6 9 17l-3.4-.4.4-3.4L3.4 11 6 8.6l-.4-3.4 3.4.4z"/><circle cx="12" cy="11.3" r="2.6"/></svg>الأذكار اليومية</button>
@@ -983,6 +985,74 @@ const PRAYERS = [['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','ال
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
+
+// ---------- Bottom bar lens: slides to the chosen section, follows the finger, and magnifies what is under it ----------
+const LENS = (() => {
+  const row = $('bnav'), nav = row.parentElement, btns = [...row.children], still = matchMedia('(prefers-reduced-motion:reduce)');
+  const lens = document.createElement('div'); lens.className = 'lens'; lens.setAttribute('aria-hidden', 'true');
+  // three windows onto a copy of the row: the middle magnifies, the two rims squeeze it the way thick glass does
+  const wins = [0, 1, 2].map(() => {
+    const w = document.createElement('div'), c = document.createElement('div'); w.className = 'win'; c.className = 'nrow';
+    c.innerHTML = btns.map(b => `<span class="nb">${b.innerHTML}</span>`).join(''); w.append(c); lens.append(w); return [w, c];
+  });
+  nav.append(lens);
+  let G = null, x = 0, v = 0, lift = 0, lv = 0, to = null, up = false, raf = 0, last = 0, drag = null, muted = 0;
+  const measure = () => {
+    if (!row.offsetWidth) return false;
+    G = {L: row.offsetLeft, T: row.offsetTop, W: row.offsetWidth, H: row.offsetHeight, N: nav.offsetWidth, NH: nav.offsetHeight,
+      c: btns.map(b => b.offsetLeft - row.offsetLeft + b.offsetWidth / 2), w: btns.map(b => b.offsetWidth)};
+    wins.forEach(([, c]) => { c.style.width = G.W + 'px'; c.style.height = G.H + 'px'; [...c.children].forEach((n, i) => n.style.width = G.w[i] + 'px'); });
+    return true;
+  };
+  const near = px => G.c.reduce((a, c, i) => Math.abs(c - px) < Math.abs(G.c[a] - px) ? i : a, 0);
+  const paint = () => {
+    const i = near(x), l = Math.max(0, Math.min(1.15, lift)), fast = Math.min(16, Math.abs(v) * .012);
+    const w = Math.max(G.w[i], 58) + 4 + 17 * l + fast * l, h = G.NH - 8 + 13 * l - fast * .35 * l, s = 1 + .15 * l, rim = 12 * Math.min(1, l);
+    const half = w / 2, cx = Math.max(half - G.L + 4 - 6 * l, Math.min(G.N - G.L - half - 4 + 6 * l, x)); // kept inside the bar
+    lens.style.width = w + 'px'; lens.style.height = h + 'px'; lens.style.borderRadius = h / 2 + 'px';
+    lens.style.transform = `translate(${G.L + cx - half}px,${(G.NH - h) / 2}px)`; lens.style.setProperty('--lift', Math.min(1, l).toFixed(3));
+    const y = k => h / 2 - G.H / 2 * k, at = (win, left, width, kx, ky, r, sx) => { // row point r lands on lens x sx
+      win[0].style.left = left + 'px'; win[0].style.width = Math.max(0, width) + 'px';
+      win[1].style.transform = `translate(${sx - left - r * kx}px,${y(ky)}px) scale(${kx},${ky})`; };
+    at(wins[0], rim, w - 2 * rim, s, s, x, half + x - cx);
+    const e0 = x + (rim - half - x + cx) / s, e1 = x + (half - rim - x + cx) / s;
+    at(wins[1], 0, rim, .42, s * 1.18, e0, rim); at(wins[2], w - rim, rim, .42, s * 1.18, e1, w - rim);
+    row.style.setProperty('--h0', cx - half + 1 + 'px'); row.style.setProperty('--h1', cx + half - 1 + 'px');
+    nav.style.scale = up || l > .02 ? (1 + .018 * l).toFixed(4) : '';
+  };
+  const step = t => {
+    raf = 0; const dt = Math.min(.032, (t - last) / 1000 || .016); last = t;
+    for (let k = 0; k < 4; k++) { const d = dt / 4;
+      v += ((to - x) * (drag ? 620 : 330) - v * (drag ? 42 : 27)) * d; x += v * d;
+      const want = up || Math.abs(to - x) > 9 ? 1 : 0; lv += ((want - lift) * 420 - lv * 30) * d; lift += lv * d; }
+    if (!up && Math.abs(to - x) < .15 && Math.abs(v) < 3 && Math.abs(lift) < .004 && Math.abs(lv) < .05) { x = to; v = lift = lv = 0; paint(); return; }
+    paint(); run();
+  };
+  const run = () => { if (!raf) raf = requestAnimationFrame(step); };
+  const go = px => { to = px; if (still.matches) { x = to; v = lift = lv = 0; up = false; paint(); return; } if (!raf) last = performance.now(); run(); };
+  const sync = jump => { // rest on the current section
+    if (drag || !measure()) return;
+    const i = btns.findIndex(b => b.hasAttribute('aria-current')); lens.hidden = i < 0; if (i < 0) return;
+    if (to === null || jump) { to = x = G.c[i]; v = lift = lv = 0; paint(); } else if (G.c[i] !== to || x !== to) go(G.c[i]); else paint();
+  };
+  const px = e => { const b = nav.getBoundingClientRect(); return Math.max(G.c[G.c.length - 1], Math.min(G.c[0], (e.clientX - b.left) * G.N / b.width - G.L)); };
+  nav.addEventListener('pointerdown', e => {
+    if (e.button || drag || !measure()) return;
+    drag = {id: e.pointerId}; up = true; try { nav.setPointerCapture(e.pointerId); } catch {} go(G.c[near(px(e))]); drag.x0 = e.clientX;
+  });
+  nav.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return;
+    if (drag.on || Math.abs(e.clientX - drag.x0) > 5) { drag.on = true; go(px(e)); } });
+  const end = ok => e => { if (!drag || e.pointerId !== drag.id) return;
+    const i = near(drag.on ? px(e) : to); drag = null; up = false;
+    if (!ok) { sync(); return; }
+    muted = performance.now(); go(G.c[i]); requestAnimationFrame(() => setTimeout(() => { LENS.pick(btns[i]); sync(); })); };
+  nav.addEventListener('pointerup', end(true)); nav.addEventListener('pointercancel', end(false));
+  nav.addEventListener('contextmenu', e => e.preventDefault());
+  // the tap was already handled on pointerup; clicks from a keyboard or screen reader still come through here
+  row.addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (b && performance.now() - muted > 600) LENS.pick(b); });
+  new ResizeObserver(() => sync(true)).observe(row); document.fonts?.ready.then(() => sync(true));
+  return {sync, pick: () => {}};
+})();
 const nf = new Intl.NumberFormat('ar-EG');
 const ar = n => nf.format(n);
 const times = n => n === 1 ? 'مرة واحدة' : n === 2 ? 'مرتان' : n <= 10 ? ar(n) + ' مرات' : ar(n) + ' مرة';
@@ -1142,7 +1212,7 @@ function open(k, scroll){
   if (tab.k !== 'mushaf') { document.body.classList.remove('reading', 'ctl'); if (typeof stopPlayer === 'function') stopPlayer(); } // leaving the Mushaf takes its player and controls with it
   if (!tab.sec) lastAdhkar = tab.k;
   const secNow = tab.k === 'quotes' ? 'home' : tab.sec ? tab.k : 'adhkar';
-  document.querySelectorAll('#bnav button').forEach(b => b.dataset.sec === secNow ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('#bnav button').forEach(b => b.dataset.sec === secNow ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); LENS.sync();
   tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === tab.k));
   tabs.querySelector(`[data-t="${tab.k}"]`)?.scrollIntoView({inline:'nearest', block:'nearest'});
   if (tab.k === 'home') { renderHome(); scrollTo(0, 0); return; }
@@ -1971,13 +2041,12 @@ const auto = hr >= 4 && hr < 12 ? 'morning' : hr >= 12 && hr < 15 ? 'prayer' : h
 const fromHash = () => TABS.some(t => t.k === location.hash.slice(1)) ? location.hash.slice(1) : null;
 let lastAdhkar = auto;
 open(fromHash() || 'home');
-$('bnav').addEventListener('click', e => {
-  const b = e.target.closest('[data-sec]'); if (!b) return;
+LENS.pick = b => {
   const k = b.dataset.sec === 'adhkar' ? lastAdhkar : b.dataset.sec;
   if (k === 'mushaf' && tab.k === 'mushaf') { mView = null; mShowIndex = true; } // tapping المصحف again goes back to the index
   open(k); scrollTo(0, 0);
   try { history.replaceState(null, '', '#' + k); } catch {}
-});
+};
 addEventListener('hashchange', () => { const k = fromHash(); if (k && k !== tab.k) open(k, true); });
 tabs.addEventListener('click', e => {
   const b = e.target.closest('[data-t]'); if (!b) return;
