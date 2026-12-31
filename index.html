@@ -2566,6 +2566,7 @@ function paintThemes(){
   const prev = (k, [, t]) => { const c = t || ['', 0, '#F9F6EF', '#FFFDF8', '#DDD5C9', '#1F1C1A', '', '#9A7B4F'];
     const orn = ORNATE.includes(k) ? `url(patterns/${k}-c-tl.svg) 0 0/44px no-repeat,url(patterns/${k}-c-tr.svg) 100% 0/44px no-repeat,` : '';
     const sc = SCENES.includes(k); return `<span class="stprev${orn ? ' orn' : ''}${sc ? ' scn s-' + k : ''}" style="${sc ? 'background-color' : 'background'}:${orn}${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : k === 'mint' ? '#fff' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : k === 'glass' ? 'linear-gradient(110deg,#F6D486,#E3AE45)' : k === 'mint' ? '#EDBE76' : k === 'heritage' ? '#1E3A4A' : c[7]}"></i></span>`; };
+  dayPlan();
   const T = loc && prayerTimes(new Date(), loc, METHODS[method]), nowSt = timeStyle();
   const hm = t => new Intl.DateTimeFormat('ar-SA-u-nu-arab', {timeZone: loc.tz, hour:'numeric', minute:'2-digit'}).format(t);
   const DAY = [['fajr', 'الفجر', T && T.fajr - 18e5], ['duha', 'الضحى', T && +T.sunrise + 12e5], ['nahar', 'الظهيرة', T && T.dhuhr - 36e5], ['asil', 'الأصيل', T && +T.asr], ['shafaq', 'الشفق', T && T.maghrib - 18e5], ['layl', 'الليل', T && +T.isha]];
