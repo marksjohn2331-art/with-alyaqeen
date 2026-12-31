@@ -1116,35 +1116,36 @@ html[data-style=nahar]{--pano:url(patterns/pano-nahar.svg);--hill:url(patterns/s
 html[data-style=asil]{--pano:url(patterns/pano-asil.svg);--hill:url(patterns/sc-hills-asil.svg);--grd:#B87A42}
 html[data-style=fanus]{--pano:url(patterns/pano-asil.svg);--hill:url(patterns/sc-hills-asil.svg);--grd:#B87A42}
 html:not([data-scene]){--pano:url(patterns/pano-duha.svg);--hill:none;--grd:var(--line)}html[data-dark]:not([data-scene]){--pano:url(patterns/pano-layl.svg);--grd:#0C1526}
-html[data-open][data-style=layl] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-moon.svg) 20% calc(max(18px,env(safe-area-inset-top)) + 96px)/84px 84px no-repeat,url(patterns/sc-stars-open.svg) 50% 0/400px auto repeat-x,linear-gradient(#050B18,#0C1830 45%,#1D2C4C 78%,#2B3D63)}
+html[data-open][data-style=layl] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-moon.svg) 18% calc(max(18px,env(safe-area-inset-top)) + 82px)/70px 70px no-repeat,url(patterns/sc-stars-open.svg) 50% 0/400px auto repeat-x,linear-gradient(#050B18,#0C1830 45%,#1D2C4C 78%,#2B3D63)}
 html[data-open][data-style=shafaq] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-stars-open.svg) 50% 0/400px auto repeat-x,radial-gradient(70% 34% at 24% 80%,#FFC36B99,transparent),linear-gradient(#2B2147,#5B3560 34%,#9C4A58 58%,#DB7F4E 76%,#F2A65C 92%)}
-html[data-open][data-style=fajr] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-blossom.svg) -4px calc(56px + max(18px,env(safe-area-inset-top)))/118px auto no-repeat,linear-gradient(#8CA0BF,#B9C1CF 45%,#F0D3B4 82%)}
-html[data-open][data-style=duha] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-duha.svg) 16% calc(max(18px,env(safe-area-inset-top)) + 96px)/124px 124px no-repeat,url(patterns/sky-clouds.svg) 60px calc(max(18px,env(safe-area-inset-top)) + 130px)/360px 120px repeat-x,linear-gradient(#B4D8E4,#DDEBE4 52%,#FBEBCB 86%)}
-html[data-open][data-style=nahar] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-nahar.svg) 16% calc(max(18px,env(safe-area-inset-top)) + 78px)/128px 128px no-repeat,url(patterns/sky-clouds.svg) 60px calc(max(18px,env(safe-area-inset-top)) + 120px)/360px 120px repeat-x,linear-gradient(#7DBDE2,#B7DCEF 55%,#E2F1F8 88%)}
-html[data-open][data-style=asil] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-asil.svg) 16% calc(max(18px,env(safe-area-inset-top)) + 146px)/132px 132px no-repeat,url(patterns/sky-streaks.svg) 0 calc(max(18px,env(safe-area-inset-top)) + 90px)/360px 120px repeat-x,linear-gradient(#EDB469,#F7D190 52%,#FCE8C4 88%)}
+html[data-open][data-style=fajr] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-blossom.svg) -4px calc(48px + max(18px,env(safe-area-inset-top)))/106px auto no-repeat,linear-gradient(#8CA0BF,#B9C1CF 45%,#F0D3B4 82%)}
+html[data-open][data-style=duha] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-duha.svg) 15% calc(max(18px,env(safe-area-inset-top)) + 66px)/108px 108px no-repeat,url(patterns/sky-clouds.svg) 60px calc(max(18px,env(safe-area-inset-top)) + 92px)/360px 120px repeat-x,linear-gradient(#B4D8E4,#DDEBE4 52%,#FBEBCB 86%)}
+html[data-open][data-style=nahar] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-nahar.svg) 15% calc(max(18px,env(safe-area-inset-top)) + 58px)/108px 108px no-repeat,url(patterns/sky-clouds.svg) 60px calc(max(18px,env(safe-area-inset-top)) + 84px)/360px 120px repeat-x,linear-gradient(#7DBDE2,#B7DCEF 55%,#E2F1F8 88%)}
+html[data-open][data-style=asil] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-asil.svg) 13% calc(max(18px,env(safe-area-inset-top)) + 96px)/108px 108px no-repeat,url(patterns/sky-streaks.svg) 0 calc(max(18px,env(safe-area-inset-top)) + 66px)/360px 120px repeat-x,linear-gradient(#EDB469,#F7D190 52%,#FCE8C4 88%)}
 html[data-open][data-style=fanus] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-lantern-c1.svg) 20px calc(max(18px,env(safe-area-inset-top)) - 8px)/60px auto no-repeat,url(patterns/sc-lantern-c2.svg) 82px calc(max(18px,env(safe-area-inset-top)) - 14px)/60px auto no-repeat,linear-gradient(#F0D3A8,#F8E6CB 88%)}
 html[data-open][data-style=zumurrud] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-lantern-g1.svg) 20px calc(max(18px,env(safe-area-inset-top)) - 8px)/60px auto no-repeat,url(patterns/sc-lantern-g2.svg) 82px calc(max(18px,env(safe-area-inset-top)) - 14px)/60px auto no-repeat,radial-gradient(60% 50% at 20% 60%,#3A4320,transparent),linear-gradient(#081410,#1A3328 88%)}
 html[data-open][data-style=mihrab] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-lantern-g1.svg) 24px calc(max(18px,env(safe-area-inset-top)) - 8px)/60px auto no-repeat,radial-gradient(50% 50% at 14% 60%,#3A3A2C,transparent),linear-gradient(#071428,#1C3560 88%)}
-html[data-open][data-scene] body:is([data-view=home],[data-view=salah])::after{height:calc(444px + max(18px,env(safe-area-inset-top)));-webkit-mask:none;mask:none}
-#pray[data-p=plain]:has(.popen),.pprev>.pray.isopen{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible!important;margin-top:16px!important}
+html[data-open][data-scene] body:is([data-view=home],[data-view=salah])::after{height:calc(358px + max(18px,env(safe-area-inset-top)));-webkit-mask:none;mask:none}
+#pray[data-p=plain]:has(.popen),.pprev>.pray.isopen{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible!important;margin-top:6px!important}
 #pray:has(.popen)::before,#pray:has(.popen)::after{display:none!important}
 .popen{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink);padding:0 2px}
 .popen small{font-size:14px;font-weight:500;line-height:1.6}
-.popen strong{font:700 32px/1.35 Amiri,serif}
-.popen .ptm{font-size:52px;font-weight:600;line-height:1.12;letter-spacing:-.5px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.popen .ptm em{font-style:normal;font-size:26px;font-weight:600;margin-inline-start:4px}
-.pln{display:flex;align-items:center;gap:8px;margin-top:8px}
+.pnm{display:flex;align-items:baseline;gap:9px}
+.popen strong{font:700 29px/1.25 Amiri,serif}
+.popen .ptm{font-size:44px;font-weight:600;line-height:1.1;letter-spacing:-.5px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.popen .ptm em{font-style:normal;font-size:22px;font-weight:600;margin-inline-start:4px}
+.pln{display:flex;align-items:center;gap:8px;margin-top:5px}
 .prem{font-size:15px;font-weight:600;white-space:nowrap}
-.pcity{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;border-radius:19px;background:color-mix(in srgb,var(--bg) 84%,transparent);color:var(--ink);font-size:14px;font-weight:600}.pcity svg{width:15px;height:15px;fill:var(--gold)}
-.pscene{position:relative;margin:-8px calc(50% - 50vw) 0;height:198px;pointer-events:none;background:linear-gradient(var(--grd),var(--grd)) 0 100%/100% 14px no-repeat,var(--pano) 50% 100%/430px auto no-repeat,var(--hill) 0 calc(100% - 8px)/100% 104px no-repeat}
-.pscene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:34px;background:linear-gradient(var(--grd),var(--bg))}
-body[data-view=salah] #pray .pscene{margin-bottom:40px}
-#pray:has(.popen) .times{position:relative;z-index:1;margin-top:14px!important}
+.pcity{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:2px 13px;border-radius:17px;position:relative;background:color-mix(in srgb,var(--bg) 84%,transparent);color:var(--ink);font-size:14px;font-weight:600}.pcity::after{content:"";position:absolute;inset:-5px 0}.pcity svg{width:15px;height:15px;fill:var(--gold)}
+.pscene{position:relative;margin:-6px calc(50% - 50vw) 0;height:163px;pointer-events:none;background:linear-gradient(var(--grd),var(--grd)) 0 100%/100% 11px no-repeat,var(--pano) 50% 100%/346px auto no-repeat,var(--hill) 0 calc(100% - 8px)/100% 88px no-repeat}
+.pscene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:26px;background:linear-gradient(var(--grd),var(--bg))}
+body[data-view=salah] #pray .pscene{margin-bottom:30px}
+#pray:has(.popen) .times{position:relative;z-index:1;margin-top:9px!important}
 html[data-style=shafaq] .popen,html[data-style=layl] .popen,html[data-style=zumurrud] .popen,html[data-style=mihrab] .popen{color:#fff;text-shadow:0 1px 8px #0005}html[data-dark] .pcity{text-shadow:none}
 html[data-style=fajr] .popen{color:#16233B}html[data-style=fajr] .pscene{--bg:#2B3A55}html[data-style=fajr] .pcity{background:#2B3A55;color:#F5EFE6}html[data-style=fajr] .pcity svg{fill:#E8BE7C}
 html[data-style=fajr] #pray:has(.popen) .times div:not(.now){background:#F3E8DA;border-color:#D9C6AC}
 html:not([data-scene]) .pscene{margin-top:-4px;background-image:linear-gradient(var(--grd),var(--grd)),var(--pano)}html:not([data-scene]) .pscene::after{height:14px}
 .pprev>.pray.isopen{margin:0!important;background:var(--sky0,var(--card))!important;border-radius:20px!important;overflow:hidden!important;padding:12px 14px 14px!important}.pprev .popen{flex-direction:row;align-items:baseline;gap:12px}.pprev .popen .pln,.pprev .popen small{display:none}.pprev .popen strong{font-size:30px}.pprev .popen .ptm{font-size:38px}.pprev .pscene{margin:0 -14px;height:112px;background-size:100% 10px,232px auto,100% 60px}.pprev .pscene::after{height:100px;background:var(--grd)}
-@media(max-width:374px){.popen .ptm{font-size:46px}.pscene{background-size:100% 14px,400px auto,100% 104px}}
+@media(max-width:374px){.popen .ptm{font-size:40px}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.9s}
 </style>
 <script>
@@ -1567,7 +1568,7 @@ const PICON = {"fajr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use hre
 const PFAR = {skyline: pUse('pMosque', 'left:39%;bottom:calc(86px - var(--gd,0px));width:146px;height:86px;color:var(--far);--lit:transparent'), lantern: pUse('pMosque', 'left:28%;bottom:calc(86px - var(--gd,0px));width:168px;height:99px;color:var(--far);--lit:transparent')};
 const skyHtml = shape => `<div class="psky" aria-hidden="true"><i class="cl"></i><i class="sh"></i><i class="orb"></i>${PFAR[shape] || ''}<i class="hz"></i></div>`;
 // open: no frame at all, the time stands on the sky over a wide mosque
-const openHtml = d => `<div class="popen"><small>الصلاة القادمة</small><strong>${d.n}</strong><b class="ptm">${d.time}</b><div class="pln"><span class="prem">${d.rem}</span>${d.city.replace('class="city"', 'class="pcity"')}</div></div>
+const openHtml = d => `<div class="popen"><div class="pnm"><strong>${d.n}</strong><small>الصلاة القادمة</small></div><b class="ptm">${d.time}</b><div class="pln"><span class="prem">${d.rem}</span>${d.city.replace('class="city"', 'class="pcity"')}</div></div>
     <div class="pscene" aria-hidden="true"></div>
     <div class="times">${d.cells.map(([, n, t, c]) => `<div class="${c}"><span>${n}</span><b>${t}</b></div>`).join('')}</div>`;
 const prayHtml = (shape, d) => shape === 'pure' ? openHtml(d) : (shape === 'plain' || shape === 'pure' ? '' : skyHtml(shape)) + PART[shape] + `<div class="ptop">${shape === 'plain' ? skyHtml(shape) : ''}<div class="nx"><small>الصلاة القادمة</small><strong>${d.n}</strong>
