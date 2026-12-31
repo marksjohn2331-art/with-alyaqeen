@@ -895,6 +895,74 @@ html[data-style=shafaq] .phrase::before,html[data-style=shafaq] .phrase::after{f
 .s-shafaq{--mini:url(patterns/sc-mosque-dusk.svg),url(patterns/sc-hills-dusk.svg);background-size:74px auto,100% 24px,100% 62%;background-position:0 4px,0 21px,0 0}
 .s-mihrab{--mini:url(patterns/sc-lantern-g1.svg),url(patterns/mihrab-plaque.svg);background-size:24px auto,78% 60px,100% 100%,100% 100%;background-position:4px -30px,50% 8px,0 0,0 0}
 .s-fajr{--mini:url(patterns/sc-blossom.svg),url(patterns/sc-mosque-dawn.svg),url(patterns/sc-hills-dawn.svg);background-size:42px auto,48px auto,100% 30px,100% 62%;background-position:0 0,70% 18px,0 16px,0 0}
+/* ---- Sky of the prayer card ---- */
+html{--goldsky:color-mix(in srgb,var(--gold) 34%,#FFDD9A)}
+.pray[data-t=fajr]{--s0:#24325E;--s1:#7A5684;--s2:#F0A077;--s3:#1E1C3A}
+.pray[data-t=dhuhr]{--s0:#1D62A3;--s1:#3C8AC8;--s2:#8CC6EA;--s3:#1C4468}
+.pray[data-t=asr]{--s0:#2E6A97;--s1:#7E9A9E;--s2:#EDB56A;--s3:#3C3A3E}
+.pray[data-t=maghrib]{--s0:#38214F;--s1:#A5415A;--s2:#F58A45;--s3:#2A1430}
+.pray[data-t=isha]{--s0:#070E22;--s1:#13254C;--s2:#2C4675;--s3:#050A18}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]),.pray.pray.pray.pray[data-t][data-p=plain] .ptop{--ink:#fff;--mute:#ffffffd9;--gold:var(--goldsky);--card:var(--s0);--pfill:var(--s0);--bg:color-mix(in srgb,#070B18 62%,var(--s0));--line:#ffffff38;--sil:var(--s3);--sky:color-mix(in srgb,#05070F 55%,var(--s0));--lit:#FFD583;color:#fff}
+.psky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(var(--s0),var(--s1) 46%,var(--s2) var(--hy,100%));--ox:30%;--oy:60%}
+.psky i{position:absolute;display:block}
+.psky .sh{inset:0;background:linear-gradient(270deg,#080C1C99,#080C1C6b 46%,#080C1C00 84%)}
+.psky .hz{left:0;right:0;bottom:var(--hb,0px);height:26px;background:var(--s3);-webkit-mask:url(patterns/sky-hills.svg) 0 0/100% 100%;mask:url(patterns/sky-hills.svg) 0 0/100% 100%;opacity:.82;box-shadow:none}
+.psky .hz::after{content:none}
+.psky .cl{left:0;right:0;top:0;height:120px;background:url(patterns/sky-clouds.svg) 0 0/360px 120px repeat-x}
+.psky .orb{left:var(--ox);top:var(--oy);width:var(--os,44px);height:var(--os,44px);margin:calc(var(--os,44px)/-2) 0 0 calc(var(--os,44px)/-2);border-radius:50%}
+[data-t=fajr] .psky .orb{--os:46px;background:radial-gradient(#FFF6DC 30%,#FFD890);box-shadow:0 0 22px 8px #FFD08Acc,0 0 80px 42px #FF9F6A80}
+[data-t=fajr] .psky .cl{background-image:url(patterns/sky-streaks.svg);opacity:.75}
+[data-t=dhuhr] .psky .orb{--os:42px;background:radial-gradient(#fff 45%,#FFF3BF);box-shadow:0 0 18px 8px #FFF6CFe6,0 0 70px 34px #FFF1B080}
+[data-t=asr] .psky .orb{--os:44px;background:radial-gradient(#FFFBE8 35%,#FFDE8E);box-shadow:0 0 20px 8px #FFE19Ad9,0 0 80px 40px #FFC46A85}
+[data-t=asr] .psky .cl{opacity:.55}
+[data-t=maghrib] .psky .orb{--os:58px;background:linear-gradient(#FFE08A,#FF8A45);box-shadow:0 0 24px 8px #FFA45Cbf,0 0 90px 46px #FF6A3A73}
+[data-t=maghrib] .psky .cl{background-image:url(patterns/sky-streaks.svg);opacity:.6}
+[data-t=isha] .psky .orb{--os:66px;border-radius:0;background:url(patterns/sc-moon.svg) center/contain no-repeat}
+[data-t=isha] .psky .cl{background:url(patterns/sc-stars.svg) -70px 0/400px auto repeat-x}
+.pray.pray.pray.pray[data-t] .ptop .nx,.pray.pray.pray.pray[data-t] .ptop .city{position:relative;z-index:1}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .ptop .city{position:absolute}
+.pray.pray.pray.pray[data-t] .ptop small,.pray.pray.pray.pray[data-t] .ptop strong{color:#fff;opacity:1;text-shadow:0 1px 6px #0006}
+.pray.pray.pray.pray[data-t] .ptop .cd{display:inline-block;white-space:nowrap;color:#FFE9BC;text-shadow:0 1px 4px #0009;line-height:1.55;padding:1px 9px;margin:3px -9px 0 0;border-radius:11px;background:#080C1C6b}
+html[data-style=mihrab] .pray.pray.pray.pray[data-t][data-p=plain] .ptop .cd{margin-right:0}
+.pray.pray.pray.pray[data-t] .ptop .city{background:#0A102659;border:1px solid #ffffff4d;color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pray.pray.pray.pray[data-t] .ptop .city svg{fill:#FFDFA0}
+/* the simple shape: the sky fills the block of the next prayer */
+.pray.pray.pray.pray[data-t][data-p=plain] .ptop{position:relative;overflow:hidden;border-radius:18px;padding:14px 16px 16px;background:none;border:0;min-height:128px}
+.pray.pray.pray.pray[data-t][data-p=plain] .ptop::before{display:none}
+[data-p=plain][data-t=fajr] .psky{--ox:33%;--oy:82%}[data-p=plain][data-t=dhuhr] .psky{--ox:42%;--oy:24%}[data-p=plain][data-t=asr] .psky{--ox:32%;--oy:58%}[data-p=plain][data-t=maghrib] .psky{--ox:33%;--oy:84%}[data-p=plain][data-t=isha] .psky{--ox:40%;--oy:34%}
+html[data-scene] .pray.pray.pray.pray[data-t][data-p=plain] .ptop{overflow:visible;border-radius:0;background:var(--plaque);padding:16px 18px 18px}
+html[data-scene] .pray.pray.pray.pray[data-t][data-p=plain] .psky{inset:1px;--n:radial-gradient(circle at var(--c),#0000 11.500px,#000 12.200px);-webkit-mask:radial-gradient(circle at 0 0,#0000 11.500px,#000 12.200px) 0 0/50.500% 50.500% no-repeat,radial-gradient(circle at 100% 0,#0000 11.500px,#000 12.200px) 100% 0/50.500% 50.500% no-repeat,radial-gradient(circle at 0 100%,#0000 11.500px,#000 12.200px) 0 100%/50.500% 50.500% no-repeat,radial-gradient(circle at 100% 100%,#0000 11.500px,#000 12.200px) 100% 100%/50.500% 50.500% no-repeat;mask:radial-gradient(circle at 0 0,#0000 11.500px,#000 12.200px) 0 0/50.500% 50.500% no-repeat,radial-gradient(circle at 100% 0,#0000 11.500px,#000 12.200px) 100% 0/50.500% 50.500% no-repeat,radial-gradient(circle at 0 100%,#0000 11.500px,#000 12.200px) 0 100%/50.500% 50.500% no-repeat,radial-gradient(circle at 100% 100%,#0000 11.500px,#000 12.200px) 100% 100%/50.500% 50.500% no-repeat}
+html[data-style=fajr] .pray.pray.pray.pray[data-t][data-p=plain] .ptop{background:none;border-radius:14px;overflow:hidden;margin:0}
+html[data-style=fajr] .pray.pray.pray.pray[data-t][data-p=plain]:not(:has(.setup)){padding:10px 10px 12px}
+html[data-style=fajr] .pray.pray.pray.pray[data-t][data-p=plain] .psky{inset:0;-webkit-mask:none;mask:none}
+html[data-style=mihrab] .pray.pray.pray.pray[data-t][data-p=plain] .ptop{padding:52px 30px 24px;background:url(patterns/mihrab-plaque.svg) 0 0/100% 100% no-repeat}
+html[data-style=mihrab] .pray.pray.pray.pray[data-t][data-p=plain] .psky{inset:0;-webkit-mask:url(patterns/mihrab-mask.svg) 0 0/100% 100% no-repeat;mask:url(patterns/mihrab-mask.svg) 0 0/100% 100% no-repeat}
+html[data-style=mihrab] .pray.pray.pray.pray[data-t][data-p=plain] .psky .sh{background:radial-gradient(60% 60% at 50% 55%,#080C1C94,#080C1C1f)}
+html[data-style=mihrab][data-style] .pray.pray.pray.pray[data-t][data-p=plain] .psky{--ox:22%}
+/* the drawn shapes: the sky fills the card, down behind the row of times */
+.pray.pray.pray.pray[data-t]:not([data-p=plain]){background:var(--s0)}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .psky{--hy:62%;--hb:84px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .psky .hz{height:24px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .psky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:85px;background:var(--s3);opacity:.82}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=crescent] .psky{--hb:108px}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=crescent] .psky::after{height:109px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-t=fajr] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-t=maghrib] .psky{--oy:calc(100% - 100px)}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-t=dhuhr] .psky{--oy:26px}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-t=asr] .psky{--oy:62px}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-t=isha] .psky{--oy:34px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=dome] .psky{--ox:48%;border-radius:0 0 16px 16px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=dome][data-t=fajr] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=dome][data-t=maghrib] .psky{--ox:47%}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]):is([data-p=window],[data-p=skyline]) .psky{--ox:9%}.pray.pray.pray.pray[data-t]:not([data-p=plain]):is([data-p=window],[data-p=skyline]):is([data-t=dhuhr],[data-t=asr],[data-t=isha]) .psky{--ox:32%;--oy:70px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]):is([data-p=window],[data-p=skyline]) .psky .orb{scale:.86}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]):is([data-p=window],[data-p=skyline]) .psky .sh{background:linear-gradient(270deg,#080C1Ca6,#080C1C94 62%,#080C1C1a)}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=skyline]{--lit:transparent}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]):is([data-p=dome],[data-p=crescent]) .psky .sh{-webkit-mask:linear-gradient(#0000 6px,#000 60px);mask:linear-gradient(#0000 6px,#000 60px)}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=medal] .psky{--ox:46%}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=lantern] .psky{--ox:21%}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=lantern][data-t=dhuhr] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=lantern][data-t=isha] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=lantern][data-t=asr] .psky{--ox:60%}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=medal][data-t=dhuhr] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=medal][data-t=isha] .psky{--ox:62%}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=crescent] .psky{--ox:26%}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=crescent][data-t=dhuhr] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=crescent][data-t=isha] .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=crescent][data-t=asr] .psky{--ox:36%;--oy:84px}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .pglow{display:none}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .times,.pray.pray.pray.pray[data-t]:not([data-p=plain]) .times div:not(.now){--line:#ffffff30}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .times .past{opacity:.78}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p] .times .now{background:var(--gold)!important;border-color:var(--gold)!important}
+.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p] .times .now span,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p] .times .now b{color:#1A1712!important}
+.pray.pray.pray.pray[data-t]:not([data-p=plain]) .times .now>svg{color:#1A1712;--lit:var(--gold)}
+@media(max-width:374px){.pray.pray.pray.pray[data-t] .psky .orb{scale:.68}.pray.pray.pray.pray[data-t][data-p=plain]:not([data-t=dhuhr],[data-t=isha]) .psky{--ox:27%}.pray.pray.pray.pray[data-t][data-p=plain]:is([data-t=dhuhr],[data-t=isha]) .psky{--ox:47%}.pray.pray.pray.pray[data-t][data-p=plain] .psky .orb{scale:.6}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=dome] .psky{--ox:45%}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=dome]:is([data-t=fajr],[data-t=maghrib]) .psky{--ox:36%}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=medal]:is([data-t=fajr],[data-t=maghrib]) .psky{--ox:30%}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=medal]:is([data-t=dhuhr],[data-t=asr],[data-t=isha]) .psky,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=lantern]:is([data-t=dhuhr],[data-t=asr],[data-t=isha]) .psky{--ox:57.500%;--oy:62px}.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=lantern] .psky .orb,.pray.pray.pray.pray[data-t]:not([data-p=plain])[data-p=medal] .psky .orb{scale:.55}.pray.pray.pray.pray[data-t]:not([data-p=plain]):is([data-p=window],[data-p=skyline]):is([data-t=dhuhr],[data-t=asr],[data-t=isha]) .psky{--ox:22%}}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -1277,22 +1345,25 @@ const pUse = (id, st) => `<svg class="pa" style="${st}" aria-hidden="true"><use 
 const PSTARS = '<svg class="pa" style="inset:0;width:100%;height:120px" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--gold)" d="M52 19Q52.5 21.6 55 22Q52.5 22.4 52 25Q51.5 22.4 49 22Q51.5 21.6 52 19zM118 8Q118.3 9.7 120 10Q118.3 10.3 118 12Q117.7 10.3 116 10Q117.7 9.7 118 8zM226 10Q226.6 13.4 230 14Q226.6 14.6 226 18Q225.4 14.6 222 14Q225.4 13.4 226 10zM226 44.2Q226.3 45.7 227.8 46Q226.3 46.3 226 47.8Q225.7 46.3 224.2 46Q225.7 45.7 226 44.2zM92 50Q92.3 51.7 94 52Q92.3 52.3 92 54Q91.7 52.3 90 52Q91.7 51.7 92 50zM190 58.2Q190.3 59.7 191.8 60Q190.3 60.3 190 61.8Q189.7 60.3 188.2 60Q189.7 59.7 190 58.2zM20 44Q20.3 45.7 22 46Q20.3 46.3 20 48Q19.7 46.3 18 46Q19.7 45.7 20 44z"/></svg>';
 const PART = {
   plain: '',
-  dome: `<svg class="pa pcap" viewBox="0 0 360 46" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--pfill)" d="M1 46V36C1 28 6 28 11 27C16 26 16 20 22 20H100C125 19 160 16 180 1C200 16 235 19 260 20H338C344 20 344 26 349 27C354 28 359 28 359 36 V46H1V34z"/><path fill="none" stroke="var(--gold)" stroke-width="1.800" vector-effect="non-scaling-stroke" d="M1 46V36C1 28 6 28 11 27C16 26 16 20 22 20H100C125 19 160 16 180 1C200 16 235 19 260 20H338C344 20 344 26 349 27C354 28 359 28 359 36"/><path fill="none" stroke="var(--gold)" stroke-width=".8" opacity=".6" vector-effect="non-scaling-stroke" d="M5 46V38C5 32 9 32 14 31C19 30 20 25 25 25H102C125 24 158 20 180 6C202 20 235 24 258 25H335C340 25 341 30 346 31C351 32 355 32 355 38V46"/></svg><div class="pbg">${PSTARS}${pUse('pMosque', 'left:6px;bottom:74px;width:150px;height:88px;color:var(--sil)')}</div>${pUse('pMoon', 'left:41%;top:2px;width:48px;height:48px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gold) 45%,transparent))')}`,
+  dome: `<svg class="pa pcap" viewBox="0 0 360 46" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--pfill)" d="M1 46V36C1 28 6 28 11 27C16 26 16 20 22 20H100C125 19 160 16 180 1C200 16 235 19 260 20H338C344 20 344 26 349 27C354 28 359 28 359 36 V46H1V34z"/><path fill="none" stroke="var(--gold)" stroke-width="1.800" vector-effect="non-scaling-stroke" d="M1 46V36C1 28 6 28 11 27C16 26 16 20 22 20H100C125 19 160 16 180 1C200 16 235 19 260 20H338C344 20 344 26 349 27C354 28 359 28 359 36"/><path fill="none" stroke="var(--gold)" stroke-width=".8" opacity=".6" vector-effect="non-scaling-stroke" d="M5 46V38C5 32 9 32 14 31C19 30 20 25 25 25H102C125 24 158 20 180 6C202 20 235 24 258 25H335C340 25 341 30 346 31C351 32 355 32 355 38V46"/></svg><div class="pbg">${pUse('pMosque', 'left:6px;bottom:74px;width:150px;height:88px;color:var(--sil)')}</div>`,
   window: `<svg class="pa pwin" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="pwF" x2="0" y2="1"><stop offset=".45" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky)" stop-opacity="0"/></linearGradient><linearGradient id="pwS" x2="0" y2="1"><stop offset=".5" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient></defs><path fill="url(#pwF)" stroke="url(#pwS)" stroke-width="2" d="M7 196V72C7 63 3 62 2 55C14 54 15 45 22 37C32 26 53 24 60 4C67 24 88 26 98 37C105 45 106 54 118 55C117 62 113 63 113 72V196"/><path fill="var(--gold)" d="M59.300 0h1.400v8h-1.400zM32 60Q32.6 63.4 36 64Q32.6 64.6 32 68Q31.4 64.6 28 64Q31.4 63.4 32 60zM92 127.5Q92.4 129.6 94.5 130Q92.4 130.4 92 132.5Q91.6 130.4 89.5 130Q91.6 129.6 92 127.5z"/><svg x="26" y="42" width="36" height="104"><use href="#pLantern"/></svg><svg x="68" y="36" width="28" height="82"><use href="#pLantern"/></svg></svg>`,
   skyline: `<div class="pbg"><i class="pglow"></i>${pUse('pMosque', 'left:14%;bottom:66px;width:190px;height:112px;color:var(--sil);opacity:.38;--lit:transparent')}${pUse('pMosque', 'right:-40px;bottom:62px;width:150px;height:89px;color:var(--sil)')}</div>`,
   medal: `<i class="prule"></i><svg class="pa pmed" viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--sky)" stroke="var(--gold)" stroke-width="1.700" d="M50 2Q54.9 10 66.5 10.1Q74.8 18.2 81.6 18.4Q81.8 25.2 89.9 33.5Q90 45.1 98 50Q90 54.9 89.9 66.5Q81.8 74.8 81.6 81.6Q74.8 81.8 66.5 89.9Q54.9 90 50 98Q45.1 90 33.5 89.9Q25.2 81.8 18.4 81.6Q18.2 74.8 10.1 66.5Q10 54.9 2 50Q10 45.1 10.1 33.5Q18.2 25.2 18.4 18.4Q25.2 18.2 33.5 10.1Q45.1 10 50 2z"/><path fill="none" stroke="var(--gold)" stroke-width=".8" d="M50 7Q54.4 14.1 64.8 14.2Q72.2 21.5 78.3 21.7Q78.5 27.8 85.8 35.2Q85.9 45.6 93 50Q85.9 54.4 85.8 64.8Q78.5 72.2 78.3 78.3Q72.2 78.5 64.8 85.8Q54.4 85.9 50 93Q45.6 85.9 35.2 85.8Q27.8 78.5 21.7 78.3Q21.5 72.2 14.2 64.8Q14.1 54.4 7 50Q14.1 45.6 14.2 35.2Q21.5 27.8 21.7 21.7Q27.8 21.5 35.2 14.2Q45.6 14.1 50 7z"/><path fill="var(--gold)" d="M33 27.4Q33.4 29.6 35.6 30Q33.4 30.4 33 32.6Q32.6 30.4 30.4 30Q32.6 29.6 33 27.4zM66 24Q66.3 25.7 68 26Q66.3 26.3 66 28Q65.7 26.3 64 26Q65.7 25.7 66 24zM50 20.4Q50.2 21.8 51.6 22Q50.2 22.2 50 23.6Q49.8 22.2 48.4 22Q49.8 21.8 50 20.4z"/><svg x="20" y="36" width="60" height="38" style="color:var(--gold);--lit:var(--sky)"><use href="#pMosque"/></svg></svg>`,
   lantern: `<div class="pbg">${pUse('pMosque', 'left:20%;bottom:70px;width:200px;height:118px;color:var(--sil);opacity:.55;--lit:transparent')}</div>${pUse('pLantern', 'left:10px;top:-14px;width:32px;height:96px')}${pUse('pLantern', 'left:42px;top:0;width:30px;height:112px')}`,
   crescent: `<div class="pbg"><i class="plat"></i></div>${['', 'scale(-1,1)', 'scale(1,-1)', 'scale(-1,-1)'].map((t, i) => pUse('pCorner', `${i % 2 ? 'right' : 'left'}:-1px;${i > 1 ? 'bottom' : 'top'}:-1px;width:34px;height:34px;transform:${t || 'none'}`)).join('')}<svg class="pa pcrest" viewBox="0 0 110 70" aria-hidden="true"><path fill="var(--pfill)" d="M4 21C22 21 22 14 34 10C44 7 51 8 55 1C59 8 66 7 76 10C88 14 88 21 106 21C92 25 94 34 88 42C80 53 62 50 55 64C48 50 30 53 22 42C16 34 18 25 4 21z"/><path fill="none" stroke="var(--gold)" stroke-width="1.600" d="M0 21H4C22 21 22 14 34 10C44 7 51 8 55 1C59 8 66 7 76 10C88 14 88 21 106 21H110"/><path fill="none" stroke="var(--gold)" stroke-width=".9" opacity=".55" d="M4 21C18 25 16 34 22 42C30 53 48 50 55 64C62 50 80 53 88 42C94 34 92 25 106 21"/><svg x="42" y="16" width="26" height="26"><use href="#pMoon"/></svg></svg>`,
 };
+const SKYS = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'], SKYN = ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
 const PICON = {"fajr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#pMosque\" y=\"3\" width=\"24\" height=\"18\"/></svg>", "sunrise": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M7.500 17a4.500 4.500 0 0 1 9 0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M3 20h18M5.0 17.0L2.4 17.0M6.3 12.9L4.2 11.4M9.8 10.3L9.0 7.9M14.2 10.3L15.0 7.9M17.7 12.9L19.8 11.4M19.0 17.0L21.6 17.0\"/></svg>", "dhuhr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.600\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2\"/></svg>", "asr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2\"/></svg>", "maghrib": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M7.500 15a4.500 4.500 0 0 1 9 0M3 15h2M19 15h2M12 6v2M5.800 8.800l1.300 1.300M18.200 8.800l-1.300 1.300M4 18.500h16M8 21.500h8\"/></svg>", "isha": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M13.500 3A9 9 0 1 0 21 14.500 7.500 7.500 0 1 1 13.500 3z\"/></svg>"};
 // d: {n: next prayer, cd: countdown line, city, cells: [[key, name, time, class]]}
-const prayHtml = (shape, d) => PART[shape] + `<div class="ptop"><div class="nx"><small>الصلاة القادمة</small><strong>${d.n}</strong>
+// the sky follows the prayer on the card: sunrise, high sun, low golden sun, sunset, night
+const skyHtml = '<div class="psky" aria-hidden="true"><i class="cl"></i><i class="sh"></i><i class="orb"></i><i class="hz"></i></div>';
+const prayHtml = (shape, d) => (shape === 'plain' ? '' : skyHtml) + PART[shape] + `<div class="ptop">${shape === 'plain' ? skyHtml : ''}<div class="nx"><small>الصلاة القادمة</small><strong>${d.n}</strong>
       <span class="cd">${d.cd}</span></div>${d.city}</div>
     <div class="times">${d.cells.map(([k, n, t, c]) => `<div class="${c}">${shape === 'crescent' ? PICON[k] : ''}<span>${n}</span><b>${t}</b></div>`).join('')}</div>`;
 function paintPray(){
   try { if (tab.k === 'salah') queueMicrotask(renderSalah); } catch {}
   const box = $('pray');
-  box.dataset.p = loc ? pShape : 'plain';
+  box.dataset.p = loc ? pShape : 'plain'; if (!loc) delete box.dataset.t;
   if (!loc) {
     box.innerHTML = `<div class="setup"><strong style="font:700 24px Amiri,serif">أوقات الصلاة</strong>
       <p>حدّد موقعك لعرض أوقات الصلاة في مدينتك.</p>
@@ -1312,6 +1383,7 @@ function paintPray(){
     const txt = short.formatToParts(t).filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
     return [k, n, txt, cls];
   });
+  box.dataset.t = np.k;
   box.innerHTML = prayHtml(pShape, {n: np.n, cd: `${cd} · ${fmt.format(np.t)}`, cells,
     city: `<button class="city" data-act="settings" aria-label="تغيير المدينة">${pin}${esc(loc.name)}</button>`});
 }
@@ -2250,7 +2322,7 @@ function paintThemes(){
   const sample = {n:'الفجر', cd:'بعد ١ س ٤٤ د · ٥:١٤ ص', city:`<span class="city">${pin}${esc(loc?.name || 'الرياض')}</span>`, cells:[['fajr','الفجر','٥:١٤','now'],['sunrise','الشروق','٦:٣٧',''],['dhuhr','الظهر','١١:٥٦',''],['asr','العصر','٢:٥٥',''],['maghrib','المغرب','٥:١٥',''],['isha','العشاء','٦:٤٥','']]};
   const seg = `<div class="seg th3" role="tablist">${[['st','النمط'],['co','الألوان'],['pr','أوقات الصلاة']].map(([k, n]) => `<button type="button" role="tab" data-tht="${k}" aria-selected="${thTab === k}">${n}</button>`).join('')}</div>`;
   if (thTab === 'pr') {
-    $('thBody').innerHTML = seg + `<h4>شكل بطاقة أوقات الصلاة</h4><p class="stnote">${loc ? 'كل شكل ياخذ ألوان النمط اللي مختاره.' : 'حدّد مدينتك من الصفحة الرئيسية عشان يطلع لك الشكل.'}</p><div class="psgrid">${Object.entries(PSHAPES).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev" aria-hidden="true"><span class="pray" data-p="${k}">${prayHtml(k, sample)}</span></span>${n}</button>`).join('')}</div>`;
+    $('thBody').innerHTML = seg + `<h4>شكل بطاقة أوقات الصلاة</h4><p class="stnote">${loc ? 'كل شكل ياخذ ألوان النمط، والسماء تتغير مع كل صلاة.' : 'حدّد مدينتك من الصفحة الرئيسية عشان يطلع لك الشكل.'}</p><div class="psgrid">${Object.entries(PSHAPES).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev" aria-hidden="true"><span class="pray" data-t="${SKYS[Object.keys(PSHAPES).indexOf(k) % 5]}" data-p="${k}">${prayHtml(k, {...sample, n: SKYN[Object.keys(PSHAPES).indexOf(k) % 5]})}</span></span>${n}</button>`).join('')}</div>`;
     const b = document.querySelector('.pprev'); if (b.offsetWidth) $('thBody').style.setProperty('--ps', (b.offsetWidth / 360).toFixed(3));
     return;
   }
