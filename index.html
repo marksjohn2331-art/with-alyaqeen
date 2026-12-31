@@ -1105,6 +1105,46 @@ html[data-style=fajr] .pray[data-p=plain]:not([data-t]) .ptop .cd{color:#74480F}
 .basebar{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
 .basebar>div{flex:1}.basebar b{display:block;font-size:15px;font-weight:600;line-height:1.6}.basebar small{display:block;font-size:12.5px;color:var(--mute);line-height:1.6}
 .basebar button{flex:none;min-height:42px;padding:0 14px;border-radius:21px;border:1px solid var(--line);color:var(--gold);font-size:14px;font-weight:600}.basebar button.on{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+/* ---- The open prayer time: on the sky itself, over a wide mosque ---- */
+html[data-style=layl]{--pano:url(patterns/pano-layl.svg);--hill:url(patterns/sc-hills-layl.svg);--grd:#0C1526}
+html[data-style=zumurrud]{--pano:url(patterns/pano-yashm.svg);--hill:url(patterns/sc-hills-yashm.svg);--grd:#0C1A16}
+html[data-style=mihrab]{--pano:url(patterns/pano-layl.svg);--hill:url(patterns/sc-hills-layl.svg);--grd:#0C1526}
+html[data-style=shafaq]{--pano:url(patterns/pano-shafaq.svg);--hill:url(patterns/sc-hills-dusk.svg);--grd:#221727}
+html[data-style=fajr]{--pano:url(patterns/pano-fajr.svg);--hill:url(patterns/sc-hills-dawn.svg);--grd:#2C3B57}
+html[data-style=duha]{--pano:url(patterns/pano-duha.svg);--hill:url(patterns/sc-hills-duha.svg);--grd:#7FAE9E}
+html[data-style=nahar]{--pano:url(patterns/pano-nahar.svg);--hill:url(patterns/sc-hills-nahar.svg);--grd:#6BA3C2}
+html[data-style=asil]{--pano:url(patterns/pano-asil.svg);--hill:url(patterns/sc-hills-asil.svg);--grd:#B87A42}
+html[data-style=fanus]{--pano:url(patterns/pano-asil.svg);--hill:url(patterns/sc-hills-asil.svg);--grd:#B87A42}
+html:not([data-scene]){--pano:url(patterns/pano-duha.svg);--hill:none;--grd:var(--line)}html[data-dark]:not([data-scene]){--pano:url(patterns/pano-layl.svg);--grd:#0C1526}
+html[data-open][data-style=layl] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-moon.svg) 20% calc(max(18px,env(safe-area-inset-top)) + 96px)/84px 84px no-repeat,url(patterns/sc-stars-open.svg) 50% 0/400px auto repeat-x,linear-gradient(#050B18,#0C1830 45%,#1D2C4C 78%,#2B3D63)}
+html[data-open][data-style=shafaq] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-stars-open.svg) 50% 0/400px auto repeat-x,radial-gradient(70% 34% at 24% 80%,#FFC36B99,transparent),linear-gradient(#2B2147,#5B3560 34%,#9C4A58 58%,#DB7F4E 76%,#F2A65C 92%)}
+html[data-open][data-style=fajr] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-blossom.svg) -4px calc(56px + max(18px,env(safe-area-inset-top)))/118px auto no-repeat,linear-gradient(#8CA0BF,#B9C1CF 45%,#F0D3B4 82%)}
+html[data-open][data-style=duha] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-duha.svg) 16% calc(max(18px,env(safe-area-inset-top)) + 96px)/124px 124px no-repeat,url(patterns/sky-clouds.svg) 60px calc(max(18px,env(safe-area-inset-top)) + 130px)/360px 120px repeat-x,linear-gradient(#B4D8E4,#DDEBE4 52%,#FBEBCB 86%)}
+html[data-open][data-style=nahar] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-nahar.svg) 16% calc(max(18px,env(safe-area-inset-top)) + 78px)/128px 128px no-repeat,url(patterns/sky-clouds.svg) 60px calc(max(18px,env(safe-area-inset-top)) + 120px)/360px 120px repeat-x,linear-gradient(#7DBDE2,#B7DCEF 55%,#E2F1F8 88%)}
+html[data-open][data-style=asil] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-sun-asil.svg) 16% calc(max(18px,env(safe-area-inset-top)) + 146px)/132px 132px no-repeat,url(patterns/sky-streaks.svg) 0 calc(max(18px,env(safe-area-inset-top)) + 90px)/360px 120px repeat-x,linear-gradient(#EDB469,#F7D190 52%,#FCE8C4 88%)}
+html[data-open][data-style=fanus] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-lantern-c1.svg) 20px calc(max(18px,env(safe-area-inset-top)) - 8px)/60px auto no-repeat,url(patterns/sc-lantern-c2.svg) 82px calc(max(18px,env(safe-area-inset-top)) - 14px)/60px auto no-repeat,linear-gradient(#F0D3A8,#F8E6CB 88%)}
+html[data-open][data-style=zumurrud] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-lantern-g1.svg) 20px calc(max(18px,env(safe-area-inset-top)) - 8px)/60px auto no-repeat,url(patterns/sc-lantern-g2.svg) 82px calc(max(18px,env(safe-area-inset-top)) - 14px)/60px auto no-repeat,radial-gradient(60% 50% at 20% 60%,#3A4320,transparent),linear-gradient(#081410,#1A3328 88%)}
+html[data-open][data-style=mihrab] body:is([data-view=home],[data-view=salah])::after{background:url(patterns/sc-lantern-g1.svg) 24px calc(max(18px,env(safe-area-inset-top)) - 8px)/60px auto no-repeat,radial-gradient(50% 50% at 14% 60%,#3A3A2C,transparent),linear-gradient(#071428,#1C3560 88%)}
+html[data-open][data-scene] body:is([data-view=home],[data-view=salah])::after{height:calc(444px + max(18px,env(safe-area-inset-top)));-webkit-mask:none;mask:none}
+#pray[data-p=plain]:has(.popen),.pprev>.pray.isopen{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;overflow:visible!important;margin-top:16px!important}
+#pray:has(.popen)::before,#pray:has(.popen)::after{display:none!important}
+.popen{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink);padding:0 2px}
+.popen small{font-size:14px;font-weight:500;line-height:1.6}
+.popen strong{font:700 32px/1.35 Amiri,serif}
+.popen .ptm{font-size:52px;font-weight:600;line-height:1.12;letter-spacing:-.5px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}.popen .ptm em{font-style:normal;font-size:26px;font-weight:600;margin-inline-start:4px}
+.pln{display:flex;align-items:center;gap:8px;margin-top:8px}
+.prem{font-size:15px;font-weight:600;white-space:nowrap}
+.pcity{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 14px;border-radius:19px;background:color-mix(in srgb,var(--bg) 84%,transparent);color:var(--ink);font-size:14px;font-weight:600}.pcity svg{width:15px;height:15px;fill:var(--gold)}
+.pscene{position:relative;margin:-8px calc(50% - 50vw) 0;height:198px;pointer-events:none;background:linear-gradient(var(--grd),var(--grd)) 0 100%/100% 14px no-repeat,var(--pano) 50% 100%/430px auto no-repeat,var(--hill) 0 calc(100% - 8px)/100% 104px no-repeat}
+.pscene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:34px;background:linear-gradient(var(--grd),var(--bg))}
+body[data-view=salah] #pray .pscene{margin-bottom:40px}
+#pray:has(.popen) .times{position:relative;z-index:1;margin-top:14px!important}
+html[data-style=shafaq] .popen,html[data-style=layl] .popen,html[data-style=zumurrud] .popen,html[data-style=mihrab] .popen{color:#fff;text-shadow:0 1px 8px #0005}html[data-dark] .pcity{text-shadow:none}
+html[data-style=fajr] .popen{color:#16233B}html[data-style=fajr] .pscene{--bg:#2B3A55}html[data-style=fajr] .pcity{background:#2B3A55;color:#F5EFE6}html[data-style=fajr] .pcity svg{fill:#E8BE7C}
+html[data-style=fajr] #pray:has(.popen) .times div:not(.now){background:#F3E8DA;border-color:#D9C6AC}
+html:not([data-scene]) .pscene{margin-top:-4px;background-image:linear-gradient(var(--grd),var(--grd)),var(--pano)}html:not([data-scene]) .pscene::after{height:14px}
+.pprev>.pray.isopen{margin:0!important;background:var(--sky0,var(--card))!important;border-radius:20px!important;overflow:hidden!important;padding:12px 14px 14px!important}.pprev .popen{flex-direction:row;align-items:baseline;gap:12px}.pprev .popen .pln,.pprev .popen small{display:none}.pprev .popen strong{font-size:30px}.pprev .popen .ptm{font-size:38px}.pprev .pscene{margin:0 -14px;height:112px;background-size:100% 10px,232px auto,100% 60px}.pprev .pscene::after{height:100px;background:var(--grd)}
+@media(max-width:374px){.popen .ptm{font-size:46px}.pscene{background-size:100% 14px,400px auto,100% 104px}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.9s}
 </style>
 <script>
@@ -1495,7 +1535,7 @@ function nextPrayer(now){
   return {k:'fajr', n:'الفجر', t:tomorrow.fajr, today, tomorrow:true};
 }
 // ---------- Shapes of the prayer card: they take their colours from the chosen style, so any shape goes with any style ----------
-const PSHAPES = {pure:'بدون نمط', plain:'البسيط · سماء', dome:'القبة', window:'النافذة', skyline:'المآذن', medal:'النجمة', lantern:'الفوانيس', crescent:'الهلال'};
+const PSHAPES = {pure:'مفتوح · بدون إطار', plain:'البسيط · سماء', dome:'القبة', window:'النافذة', skyline:'المآذن', medal:'النجمة', lantern:'الفوانيس', crescent:'الهلال'};
 // tall cards that keep their own colours whatever the style; their sky and emblem follow the prayer
 const POSTERS = {geo:'الهندسي المعاصر', desert:'الصحراوي الدافئ', dawn:'الفجر النقي', mini:'المقتضب البسيط', wood:'الخشبي · المشربية'};
 let pShape = load('pray-shape', 'plain'); if (!PSHAPES[pShape] && !POSTERS[pShape]) pShape = 'plain';
@@ -1526,7 +1566,11 @@ const PICON = {"fajr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use hre
 // a far mosque stands between the sun and the hills
 const PFAR = {skyline: pUse('pMosque', 'left:39%;bottom:calc(86px - var(--gd,0px));width:146px;height:86px;color:var(--far);--lit:transparent'), lantern: pUse('pMosque', 'left:28%;bottom:calc(86px - var(--gd,0px));width:168px;height:99px;color:var(--far);--lit:transparent')};
 const skyHtml = shape => `<div class="psky" aria-hidden="true"><i class="cl"></i><i class="sh"></i><i class="orb"></i>${PFAR[shape] || ''}<i class="hz"></i></div>`;
-const prayHtml = (shape, d) => (shape === 'plain' || shape === 'pure' ? '' : skyHtml(shape)) + PART[shape] + `<div class="ptop">${shape === 'plain' ? skyHtml(shape) : ''}<div class="nx"><small>الصلاة القادمة</small><strong>${d.n}</strong>
+// open: no frame at all, the time stands on the sky over a wide mosque
+const openHtml = d => `<div class="popen"><small>الصلاة القادمة</small><strong>${d.n}</strong><b class="ptm">${d.time}</b><div class="pln"><span class="prem">${d.rem}</span>${d.city.replace('class="city"', 'class="pcity"')}</div></div>
+    <div class="pscene" aria-hidden="true"></div>
+    <div class="times">${d.cells.map(([, n, t, c]) => `<div class="${c}"><span>${n}</span><b>${t}</b></div>`).join('')}</div>`;
+const prayHtml = (shape, d) => shape === 'pure' ? openHtml(d) : (shape === 'plain' || shape === 'pure' ? '' : skyHtml(shape)) + PART[shape] + `<div class="ptop">${shape === 'plain' ? skyHtml(shape) : ''}<div class="nx"><small>الصلاة القادمة</small><strong>${d.n}</strong>
       <span class="cd">${d.cd}</span></div>${d.city}</div>
     <div class="times">${d.cells.map(([k, n, t, c]) => `<div class="${c}">${shape === 'crescent' ? PICON[k] : ''}<span>${n}</span><b>${t}</b></div>`).join('')}</div>`;
 function paintPray(){
@@ -1535,6 +1579,7 @@ function paintPray(){
   const poster = loc && POSTERS[pShape];
   if (poster) { delete box.dataset.p; box.dataset.px = pShape; } else { delete box.dataset.px; box.dataset.p = loc && pShape !== 'pure' ? pShape : 'plain'; }
   if (!loc || poster || pShape === 'pure') delete box.dataset.t;
+  document.documentElement.toggleAttribute('data-open', !!loc && pShape === 'pure');
   if (!loc) {
     box.innerHTML = `<div class="setup"><strong style="font:700 24px Amiri,serif">أوقات الصلاة</strong>
       <p>حدّد موقعك لعرض أوقات الصلاة في مدينتك.</p>
@@ -1555,7 +1600,7 @@ function paintPray(){
     return [k, n, txt, cls];
   });
   if (!poster && pShape !== 'pure') box.dataset.t = np.k;
-  const pd = {n: np.n, cd: `${cd} · ${fmt.format(np.t)}`, cells,
+  const pd = {n: np.n, rem: cd, time: fmt.formatToParts(np.t).map(p => p.type === 'dayPeriod' ? `<em>${p.value}</em>` : p.value).join(''), cd: `${cd} · ${fmt.format(np.t)}`, cells,
     city: `<button class="city" data-act="settings" aria-label="تغيير المدينة">${pin}${esc(loc.name)}</button>`};
   box.innerHTML = poster ? posterHtml(pShape, np.k, pd) : prayHtml(pShape, pd);
 }
@@ -2573,7 +2618,7 @@ function setLook(o){
   applyTheme(theme); paintPray(); if (tab.k === 'home') renderHome(); paintThemes(); $('themeDlg').scrollTop = 0;
 }
 const baseHtml = () => { const on = isBase(), back = load('look-before', null);
-  return `<div class="basebar"><div><b>${on ? 'كل شي على أساس التطبيق ✓' : 'أساس التطبيق'}</b><small>الموقع يتبدّل مع الوقت، والصلاة والأذكار بألوانه بدون نمط.</small></div>${on ? (back ? '<button type="button" data-base="back">رجّع اختياراتي</button>' : '') : '<button type="button" class="on" data-base="set">إعادة الكل</button>'}</div>`; };
+  return `<div class="basebar"><div><b>${on ? 'كل شي على أساس التطبيق ✓' : 'أساس التطبيق'}</b><small>الموقع يتبدّل مع الوقت، ووقت الصلاة مفتوح على سمائه، والأذكار بألوانه.</small></div>${on ? (back ? '<button type="button" data-base="back">رجّع اختياراتي</button>' : '') : '<button type="button" class="on" data-base="set">إعادة الكل</button>'}</div>`; };
 function paintThemes(){
   const btn = (k, name, a, b, c) => `<button type="button" data-th="${k}" aria-pressed="${theme === k && (load('style', 'classic') || 'classic') === 'classic'}"><span class="sw" style="background:${a}"><i style="background:${b}"></i><b style="background:${c}"></b></span>${name}</button>`;
   const group = dark => Object.entries(THEMES).filter(([, t]) => t[1] === dark).map(([k, t]) => btn(k, t[0], t[2], t[3], t[7])).join('');
@@ -2588,10 +2633,10 @@ function paintThemes(){
   const autoHtml = `<button type="button" class="dayst" data-st="auto" aria-pressed="${stl === 'auto'}"><span class="daysky" aria-hidden="true">${DAY.map(([k, n]) => `<i class="scn s-${k}${nowSt === k ? ' on' : ''}"></i>`).join('')}</span><b>متغيّر مع الوقت</b><em>${T ? 'الموقع كله يتبدّل حسب مواقيت مدينتك' : ''}</em><small>${T ? DAY.map(([, n, t]) => `<span>${n}<br>${hm(t)}</span>`).join('') : 'اختر مدينتك من الرئيسية عشان يمشي على مواقيتها. الحين يمشي على الساعة.'}</small></button>`;
   const stHtml = `<h4>النمط</h4>${autoHtml}<div class="stgrid">${Object.entries(STYLES).filter(([k]) => k !== 'auto').map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>`;
   const coHtml = `<h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
-  const sample = {n:'الفجر', cd:'بعد ١ س ٤٤ د · ٥:١٤ ص', city:`<span class="city">${pin}${esc(loc?.name || 'الرياض')}</span>`, cells:[['fajr','الفجر','٥:١٤','now'],['sunrise','الشروق','٦:٣٧',''],['dhuhr','الظهر','١١:٥٦',''],['asr','العصر','٢:٥٥',''],['maghrib','المغرب','٥:١٥',''],['isha','العشاء','٦:٤٥','']]};
+  const sample = {rem:'بعد ١ س ٤٤ د', time:'٥:١٤ <em>ص</em>', n:'الفجر', cd:'بعد ١ س ٤٤ د · ٥:١٤ ص', city:`<span class="city">${pin}${esc(loc?.name || 'الرياض')}</span>`, cells:[['fajr','الفجر','٥:١٤','now'],['sunrise','الشروق','٦:٣٧',''],['dhuhr','الظهر','١١:٥٦',''],['asr','العصر','٢:٥٥',''],['maghrib','المغرب','٥:١٥',''],['isha','العشاء','٦:٤٥','']]};
   const seg = baseHtml() + `<div class="seg th3" role="tablist">${[['st','النمط'],['co','الألوان'],['pr','الصلاة'],['ad','الأذكار']].map(([k, n]) => `<button type="button" role="tab" data-tht="${k}" aria-selected="${thTab === k}">${n}</button>`).join('')}</div>`;
   if (thTab === 'pr') {
-    $('thBody').innerHTML = seg + `<h4>شكل بطاقة أوقات الصلاة</h4><p class="stnote">${loc ? '«بدون نمط» ياخذ ألوان الموقع بدون رسمة. والباقي سماؤها تتغير مع كل صلاة.' : 'حدّد مدينتك من الصفحة الرئيسية عشان يطلع لك الشكل.'}</p><div class="psgrid">${Object.entries(PSHAPES).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev" aria-hidden="true"><span class="pray"${k === 'pure' ? '' : ` data-t="${SKYS[(Object.keys(PSHAPES).indexOf(k) + 4) % 5]}"`} data-p="${k === 'pure' ? 'plain' : k}">${prayHtml(k, {...sample, n: k === 'pure' ? 'الفجر' : SKYN[(Object.keys(PSHAPES).indexOf(k) + 4) % 5]})}</span></span>${n}</button>`).join('')}</div><h4>بطاقات طويلة</h4><p class="stnote">لها ألوانها الخاصة مع أي نمط، والرمز والسماء يتغيرون مع كل صلاة.</p><div class="psgrid">${Object.entries(POSTERS).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev tall" aria-hidden="true"><span class="pray" data-px="${k}">${posterHtml(k, 'fajr', sample)}</span></span>${n}</button>`).join('')}</div>`;
+    $('thBody').innerHTML = seg + `<h4>شكل بطاقة أوقات الصلاة</h4><p class="stnote">${loc ? '«مفتوح» يطلع فيه الوقت على سماء الموقع مباشرة. والباقي سماؤها تتغير مع كل صلاة.' : 'حدّد مدينتك من الصفحة الرئيسية عشان يطلع لك الشكل.'}</p><div class="psgrid">${Object.entries(PSHAPES).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev" aria-hidden="true"><span class="pray${k === 'pure' ? ' isopen s-' + document.documentElement.dataset.style : ''}"${k === 'pure' ? '' : ` data-t="${SKYS[(Object.keys(PSHAPES).indexOf(k) + 4) % 5]}"`} data-p="${k === 'pure' ? 'plain' : k}">${prayHtml(k, {...sample, n: k === 'pure' ? 'الفجر' : SKYN[(Object.keys(PSHAPES).indexOf(k) + 4) % 5]})}</span></span>${n}</button>`).join('')}</div><h4>بطاقات طويلة</h4><p class="stnote">لها ألوانها الخاصة مع أي نمط، والرمز والسماء يتغيرون مع كل صلاة.</p><div class="psgrid">${Object.entries(POSTERS).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev tall" aria-hidden="true"><span class="pray" data-px="${k}">${posterHtml(k, 'fajr', sample)}</span></span>${n}</button>`).join('')}</div>`;
     const b = document.querySelector('.pprev'); if (b.offsetWidth) $('thBody').style.setProperty('--ps', (b.offsetWidth / 360).toFixed(3));
     return;
   }
