@@ -554,11 +554,11 @@ html[data-dark] .reader{--pg:var(--bg);--pgink:#F4F1EA;--orn:#8DBF95;--orn2:#5E8
 html:not([data-dark]) body.reading{background:#fff!important}
 .page .phead{justify-content:space-between;color:var(--pgink);font-size:15px;font-weight:400;padding:2px 4px 0}
 .page .phead i{display:none}
-.page .qtext,.page .basm{color:var(--pgink);word-spacing:-.05em}
+.page .qtext,.page .basm{color:var(--pgink);word-spacing:-.11em}
 .pbody.lines{padding-top:4px}
 .page .rib{inset-inline-start:calc(50% - 11px)}
 .pbody.lines .ln{transform-origin:right center}
-.page .qtext em.vn svg,.page .qtext em.vn b{transform:scaleX(calc(1/var(--k,1)))}
+.page .qtext em.vn svg,.page .qtext em.vn b{transform:scale(calc(var(--b,1)/var(--k,1)),var(--b,1))} /* on crowded lines the badge gets a little smaller, so it never touches the letters */
 .pbody.lines .ln{line-height:1.7}
 .page .qtext em.vn{position:relative;display:inline-grid;place-items:center;width:1.12em;height:1.42em;margin-inline:.06em;vertical-align:-.19em;line-height:1;color:var(--pgink);text-align:center;text-align-last:center}
 .page .qtext em.vn svg{position:absolute;inset:0;width:100%;height:100%}
@@ -575,6 +575,7 @@ html:not([data-dark]) body.reading{background:#fff!important}
 .pnum svg,.pnum svg circle{stroke:none;fill:none}
 .pnum b{color:var(--pgink);transform:translateX(9px)}
 .pfoot.odd .pnum b{transform:translateX(-9px)}
+body.reading .pbody.lines{margin:0 -5px}
 body.reading .page{padding-bottom:max(2px,calc(env(safe-area-inset-bottom) - 12px))}
 
 /* the reading screen stays still: only enlarged text scrolls, inside its own box */
@@ -1827,7 +1828,7 @@ function fitPage(){
     body.style.fontSize = base + 'px'; body.classList.add('measure');
     const w = lines.map(l => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width / base; });
     body.classList.remove('measure');
-    const row = opening ? Math.min(H / 9, W * .15) : H / 15, size = Math.min(W / 16.4, row / 1.72);
+    const row = opening ? Math.min(H / 9, W * .15) : H / 15, size = Math.min(W / 15.3, row / 1.72);
     body.style.fontSize = size + 'px';
     kids.forEach(k => { k.style.height = row + 'px'; if (!k.classList.contains('sban')) k.style.lineHeight = row + 'px'; });
     if (opening) return;
@@ -1835,7 +1836,7 @@ function fitPage(){
     lines.forEach((l, i) => {
       if (mid.includes(kids.indexOf(l) + 1)) { l.classList.add('short'); return; }
       const r = W / (w[i] * size + 1), k = r < 1 ? r : Math.min(1.3, r ** .8);
-      l.style.setProperty('--k', k.toFixed(4)); l.style.width = W / k + 'px'; l.style.transform = `scaleX(${k.toFixed(4)})`;
+      l.style.setProperty('--k', k.toFixed(4)); l.style.setProperty('--b', Math.min(1, k + .08).toFixed(3)); l.style.width = W / k + 'px'; l.style.transform = `scaleX(${k.toFixed(4)})`;
     });
     return;
   }
