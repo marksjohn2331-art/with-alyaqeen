@@ -762,6 +762,61 @@ html[data-style=heritage] .bnav{--ni:#E9DCC8;--na:#F2A673;--np:#00000047;backgro
 .lens .nb svg{fill:color-mix(in srgb,var(--na) 26%,transparent);stroke-width:1.9}
 @media(max-width:400px){.bnav .nb{font-size:10.5px}}
 @media(max-width:340px){.bnav .nb{font-size:9.5px}}
+/* ---- Prayer card shapes: every colour comes from the chosen style ---- */
+.pray[data-p]:not([data-p=plain]){--pfill:var(--card);--lit:#F6C667;--sky:color-mix(in srgb,var(--ink) 80%,var(--gold));--sil:color-mix(in srgb,var(--gold) 34%,var(--card));overflow:visible}
+html[data-dark] .pray[data-p]:not([data-p=plain]){--lit:#FFD583;--sky:color-mix(in srgb,#000 48%,var(--bg));--sil:color-mix(in srgb,#000 62%,var(--bg))}
+html[data-style] .pray[data-p]:not([data-p=plain]){background:var(--pfill);border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line));border-radius:20px;padding:16px 14px 14px;box-shadow:0 8px 24px #00000018}
+html[data-style] .pray[data-p]:not([data-p=plain]) .ptop{position:relative;z-index:1;display:block;min-height:112px;padding:0 4px;margin:0;background:none;border:0;box-shadow:none;overflow:visible}
+html[data-style] .pray[data-p]:not([data-p=plain]) .ptop::before,html[data-style] .pray[data-p]:not([data-p=plain]) .ptop::after{display:none}
+html[data-style] .pray[data-p]:not([data-p=plain]) .ptop small{color:var(--ink);opacity:.86;font-size:14px}
+html[data-style] .pray[data-p]:not([data-p=plain]) .ptop strong{color:var(--ink)}
+html[data-style] .pray[data-p]:not([data-p=plain]) .ptop .cd{color:var(--gold);white-space:nowrap}
+html[data-style] .pray[data-p]:not([data-p=plain]) .city{position:absolute;left:0;top:0;min-height:38px;padding:6px 12px;border:1px solid color-mix(in srgb,var(--gold) 28%,var(--line));background:color-mix(in srgb,var(--gold) 9%,var(--pfill));color:var(--ink)}
+html[data-style] .pray[data-p]:not([data-p=plain]) .city svg{fill:var(--gold)}
+.pa{position:absolute;pointer-events:none;overflow:visible;z-index:0}
+.pbg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times{position:relative;z-index:1;margin-top:8px;gap:5px}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times div{position:relative;padding:9px 0;border-radius:14px;border:1px solid color-mix(in srgb,var(--gold) 24%,var(--line));background:color-mix(in srgb,var(--bg) 62%,var(--pfill));box-shadow:none}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times div::before,html[data-style] .pray[data-p]:not([data-p=plain]) .times div::after{display:none}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times span{color:var(--ink);opacity:.85}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times b{color:var(--ink)}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times .past{opacity:.72}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times .now{background:var(--gold);border-color:var(--gold);box-shadow:0 4px 16px color-mix(in srgb,var(--gold) 38%,transparent)}
+html[data-style] .pray[data-p]:not([data-p=plain]) .times .now span,html[data-style] .pray[data-p]:not([data-p=plain]) .times .now b{color:var(--bg);opacity:1}
+html[data-dark] .pray[data-p]:not([data-p=plain]) .times .now span,html[data-dark] .pray[data-p]:not([data-p=plain]) .times .now b{color:#1A1712}
+/* one strip with thin dividers */
+html[data-style] .pray.pray.pray[data-p=window] .times,html[data-style] .pray.pray.pray[data-p=skyline] .times,html[data-style] .pray.pray.pray[data-p=medal] .times,html[data-style] .pray.pray.pray[data-p=crescent] .times{gap:0;border-radius:16px;background:color-mix(in srgb,var(--bg) 62%,var(--pfill));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 24%,var(--line))}
+html[data-style] .pray.pray.pray[data-p=window] .times div:not(.now),html[data-style] .pray.pray.pray[data-p=skyline] .times div:not(.now),html[data-style] .pray.pray.pray[data-p=medal] .times div:not(.now),html[data-style] .pray.pray.pray[data-p=crescent] .times div:not(.now){background:none;border-color:transparent}
+html[data-style] .pray.pray.pray[data-p=window] .times div:not(.now):not(:last-child)::after,html[data-style] .pray.pray.pray[data-p=skyline] .times div:not(.now):not(:last-child)::after,html[data-style] .pray.pray.pray[data-p=medal] .times div:not(.now):not(:last-child)::after,html[data-style] .pray.pray.pray[data-p=crescent] .times div:not(.now):not(:last-child)::after{display:block;content:"";position:absolute;inset:20% auto 20% -1px;width:1px;height:auto;background:color-mix(in srgb,var(--gold) 42%,transparent)}
+html[data-style] .pray.pray.pray[data-p=dome]{margin-top:42px;border:1.8px solid var(--gold);border-top:0;border-radius:0 0 18px 18px;padding-top:12px;background:linear-gradient(var(--pfill),color-mix(in srgb,var(--gold) 7%,var(--pfill)))}
+.pcap{left:-1.8px;right:-1.8px;top:-45px;width:calc(100% + 3.6px);height:46px}
+html[data-style] .pray.pray.pray[data-p=window]{margin-top:50px}
+.pwin{right:-1px;top:-38px;width:108px;height:180px}
+html[data-style] .pray.pray.pray[data-p=window] .ptop{padding-right:104px}
+html[data-style] .pray.pray.pray[data-p=skyline]{background:linear-gradient(90deg,var(--pfill),color-mix(in srgb,var(--gold) 12%,var(--pfill)))}
+.pglow{position:absolute;right:-40px;top:-30px;width:210px;height:210px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--gold) 55%,transparent),transparent 68%)}
+html[data-style] .pray.pray.pray[data-p=skyline] .ptop{padding-right:96px}
+html[data-style] .pray.pray.pray[data-p=skyline] .times{background:color-mix(in srgb,var(--pfill) 84%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-style] .pray.pray.pray[data-p=skyline] .times .now{background:color-mix(in srgb,var(--gold) 12%,var(--pfill));border:1.8px solid var(--gold);box-shadow:0 0 16px color-mix(in srgb,var(--gold) 50%,transparent)}
+html[data-style] .pray.pray.pray[data-p=skyline] .times .now span,html[data-style] .pray.pray.pray[data-p=skyline] .times .now b,html[data-style] .pray.pray.pray[data-p=crescent] .times .now span,html[data-style] .pray.pray.pray[data-p=crescent] .times .now b{color:var(--gold)}
+.pmed{left:10px;top:12px;width:104px;height:104px}
+.prule{position:absolute;left:0;right:38%;top:64px;height:1.4px;background:linear-gradient(90deg,var(--gold) 70%,transparent);opacity:.7}
+html[data-style] .pray.pray.pray[data-p=medal] .city{left:106px}
+html[data-style] .pray.pray.pray[data-p=lantern]{overflow:hidden}
+html[data-style] .pray.pray.pray[data-p=lantern] .city{left:68px}
+html[data-style] .pray.pray.pray[data-p=crescent]{margin-top:40px;border:1.6px solid var(--gold);border-radius:16px;padding-top:20px}
+.pcrest{left:50%;top:-22px;width:110px;height:70px;margin-left:-55px}
+.plat{position:absolute;inset:0;background:var(--gold);opacity:.13;-webkit-mask:var(--pat) 50% 0/64px,linear-gradient(#000,transparent 60%);-webkit-mask-composite:source-in;mask-composite:intersect}
+html[data-style] .pray.pray.pray[data-p=crescent] .times .now{background:color-mix(in srgb,var(--gold) 14%,transparent);border-color:transparent;box-shadow:none}
+.times div>svg{display:block;width:24px;height:22px;margin:0 auto 2px;color:var(--gold);--lit:var(--pfill)}
+@media(max-width:374px){.pwin{width:88px;height:147px;top:-31px}html[data-style] .pray.pray.pray[data-p=window] .ptop{padding-right:84px}.pmed{width:78px;height:78px}html[data-style] .pray.pray.pray[data-p=medal] .city{left:80px;padding:6px 9px}html[data-style] .pray.pray.pray[data-p=skyline] .ptop{padding-right:62px}html[data-style] .pray[data-p]:not([data-p=plain]) .cd{font-size:14px}}
+/* picker */
+.seg.th3{grid-template-columns:repeat(3,1fr);margin:14px 0 4px;background:var(--bg)}
+.psgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.psgrid button{padding:6px 6px 8px;border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:600;overflow:hidden}
+.psgrid button[aria-pressed=true]{border:2px solid var(--gold);padding:5px 5px 7px;color:var(--gold)}
+.pprev{display:block;position:relative;height:calc(var(--ps,.42)*266px);margin-bottom:6px;border-radius:11px;background:var(--bg);overflow:hidden;text-align:start;pointer-events:none}
+.pprev>.pray{position:absolute;right:0;bottom:0;width:344px;margin:0!important;transform-origin:100% 100%;transform:scale(var(--ps,.42)) translate(-8px,-8px);color:var(--ink);font-weight:400}
 </style>
 <script>
 // Colour themes: [name, dark?, bg, card, line, ink, mute, accent, done]
@@ -853,6 +908,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change', themeNow)
   <main id="list"></main>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pMosque" viewBox="0 0 220 130"><g fill="currentColor"><path d="M70 90C56 70 74 52 110 32C146 52 164 70 150 90z"/><path d="M109.2 33V20h1.6v13z"/><path d="M113 12a5 5 0 1 0 0 8 4 4 0 1 1 0-8z"/><path d="M60 88h100v42H60z"/><path d="M26 105C20 92 32 82 44 74C56 82 68 92 62 105zM158 105C152 92 164 82 176 74C188 82 200 92 194 105z"/><path d="M24 103h42v27H24zM154 103h42v27h-42z"/><path d="M6 50h9v80H6zM3.500 66h14v4h-14zM5 50c-2-7 2-11 5.500-16 3.500 5 7.500 9 5.500 16zM205 50h9v80h-9zM202.500 66h14v4h-14zM204 50c-2-7 2-11 5.500-16 3.500 5 7.500 9 5.500 16z"/><path d="M0 122h220v8H0z"/></g><path fill="var(--lit)" d="M74 120v-10a4 4 0 0 1 8 0v10zM90 120v-12a4 4 0 0 1 8 0v12zM105 120v-14a5 5 0 0 1 10 0v14zM122 120v-12a4 4 0 0 1 8 0v12zM138 120v-10a4 4 0 0 1 8 0v10zM40.5 122v-8a3.5 3.5 0 0 1 7.0 0v8zM172.5 122v-8a3.5 3.5 0 0 1 7.0 0v8z"/></symbol><symbol id="pLantern" viewBox="0 0 40 120"><path d="M20 0v44" stroke="var(--gold)" stroke-width="1"/><circle cx="20" cy="76" r="20" fill="var(--lit)" opacity=".16"/><g fill="var(--gold)"><circle cx="20" cy="45" r="2.600"/><path d="M11 58c1-7 6-8 9-12 3 4 8 5 9 12z"/><path d="M8.500 58h23v3.500h-23zM10 91h20v3.500H10zM13 94.500h14l-4 6h-6z"/><circle cx="20" cy="103" r="2"/></g><path d="M11 61.500h18l3 8-3 21.500H11L8 69.500z" fill="var(--lit)" stroke="var(--gold)" stroke-width="1.600"/><path d="M16.500 61.500 15 91M23.500 61.500 25 91M8 69.500h24" stroke="var(--gold)" stroke-width="1.300" fill="none"/></symbol><symbol id="pMoon" viewBox="0 0 48 48"><path fill="var(--gold)" d="M27 4A20.500 20.500 0 1 0 44 31A17 17 0 1 1 27 4z"/></symbol><symbol id="pCorner" viewBox="0 0 34 34"><g fill="none" stroke="var(--gold)" stroke-width="1.200"><path d="M3 34V14A11 11 0 0 1 14 3H34"/><path d="M7 34V24C7 20 11 20 12 16 13 12 17 13 17 9 18 7 21 7 24 7H34"/><path d="M4 22 12 14 22 4M4 14l10-10M7 24l5-8 5-7 7-2M12 16l-5-5M17 9l-6-6"/></g></symbol></svg>
 <nav class="bnav" aria-label="الأقسام"><div id="bnav" class="nrow">
   <button data-sec="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
   <button data-sec="mushaf"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14.5"/></svg>المصحف</button>
@@ -1128,9 +1184,29 @@ function nextPrayer(now){
   const tomorrow = prayerTimes(new Date(now.getTime() + 24*3600e3), loc, M);
   return {k:'fajr', n:'الفجر', t:tomorrow.fajr, today, tomorrow:true};
 }
+// ---------- Shapes of the prayer card: they take their colours from the chosen style, so any shape goes with any style ----------
+const PSHAPES = {plain:'البسيط', dome:'القبة', window:'النافذة', skyline:'المآذن', medal:'النجمة', lantern:'الفوانيس', crescent:'الهلال'};
+let pShape = load('pray-shape', 'plain'); if (!PSHAPES[pShape]) pShape = 'plain';
+const pUse = (id, st) => `<svg class="pa" style="${st}" aria-hidden="true"><use href="#${id}"/></svg>`;
+const PSTARS = '<svg class="pa" style="inset:0;width:100%;height:120px" viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="var(--gold)" d="M52 19Q52.5 21.6 55 22Q52.5 22.4 52 25Q51.5 22.4 49 22Q51.5 21.6 52 19zM118 8Q118.3 9.7 120 10Q118.3 10.3 118 12Q117.7 10.3 116 10Q117.7 9.7 118 8zM226 10Q226.6 13.4 230 14Q226.6 14.6 226 18Q225.4 14.6 222 14Q225.4 13.4 226 10zM226 44.2Q226.3 45.7 227.8 46Q226.3 46.3 226 47.8Q225.7 46.3 224.2 46Q225.7 45.7 226 44.2zM92 50Q92.3 51.7 94 52Q92.3 52.3 92 54Q91.7 52.3 90 52Q91.7 51.7 92 50zM190 58.2Q190.3 59.7 191.8 60Q190.3 60.3 190 61.8Q189.7 60.3 188.2 60Q189.7 59.7 190 58.2zM20 44Q20.3 45.7 22 46Q20.3 46.3 20 48Q19.7 46.3 18 46Q19.7 45.7 20 44z"/></svg>';
+const PART = {
+  plain: '',
+  dome: `<svg class="pa pcap" viewBox="0 0 360 46" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--pfill)" d="M1 46V36C1 28 6 28 11 27C16 26 16 20 22 20H100C125 19 160 16 180 1C200 16 235 19 260 20H338C344 20 344 26 349 27C354 28 359 28 359 36 V46H1V34z"/><path fill="none" stroke="var(--gold)" stroke-width="1.800" vector-effect="non-scaling-stroke" d="M1 46V36C1 28 6 28 11 27C16 26 16 20 22 20H100C125 19 160 16 180 1C200 16 235 19 260 20H338C344 20 344 26 349 27C354 28 359 28 359 36"/><path fill="none" stroke="var(--gold)" stroke-width=".8" opacity=".6" vector-effect="non-scaling-stroke" d="M5 46V38C5 32 9 32 14 31C19 30 20 25 25 25H102C125 24 158 20 180 6C202 20 235 24 258 25H335C340 25 341 30 346 31C351 32 355 32 355 38V46"/></svg><div class="pbg">${PSTARS}${pUse('pMosque', 'left:6px;bottom:74px;width:150px;height:88px;color:var(--sil)')}</div>${pUse('pMoon', 'left:41%;top:2px;width:48px;height:48px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--gold) 45%,transparent))')}`,
+  window: `<svg class="pa pwin" viewBox="0 0 120 200" aria-hidden="true"><defs><linearGradient id="pwF" x2="0" y2="1"><stop offset=".45" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sky)" stop-opacity="0"/></linearGradient><linearGradient id="pwS" x2="0" y2="1"><stop offset=".5" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient></defs><path fill="url(#pwF)" stroke="url(#pwS)" stroke-width="2" d="M7 196V72C7 63 3 62 2 55C14 54 15 45 22 37C32 26 53 24 60 4C67 24 88 26 98 37C105 45 106 54 118 55C117 62 113 63 113 72V196"/><path fill="var(--gold)" d="M59.300 0h1.400v8h-1.400zM32 60Q32.6 63.4 36 64Q32.6 64.6 32 68Q31.4 64.6 28 64Q31.4 63.4 32 60zM92 127.5Q92.4 129.6 94.5 130Q92.4 130.4 92 132.5Q91.6 130.4 89.5 130Q91.6 129.6 92 127.5z"/><svg x="26" y="42" width="36" height="104"><use href="#pLantern"/></svg><svg x="68" y="36" width="28" height="82"><use href="#pLantern"/></svg></svg>`,
+  skyline: `<div class="pbg"><i class="pglow"></i>${pUse('pMosque', 'left:14%;bottom:66px;width:190px;height:112px;color:var(--sil);opacity:.38;--lit:transparent')}${pUse('pMosque', 'right:-40px;bottom:62px;width:150px;height:89px;color:var(--sil)')}</div>`,
+  medal: `<i class="prule"></i><svg class="pa pmed" viewBox="0 0 100 100" aria-hidden="true"><path fill="var(--sky)" stroke="var(--gold)" stroke-width="1.700" d="M50 2Q54.9 10 66.5 10.1Q74.8 18.2 81.6 18.4Q81.8 25.2 89.9 33.5Q90 45.1 98 50Q90 54.9 89.9 66.5Q81.8 74.8 81.6 81.6Q74.8 81.8 66.5 89.9Q54.9 90 50 98Q45.1 90 33.5 89.9Q25.2 81.8 18.4 81.6Q18.2 74.8 10.1 66.5Q10 54.9 2 50Q10 45.1 10.1 33.5Q18.2 25.2 18.4 18.4Q25.2 18.2 33.5 10.1Q45.1 10 50 2z"/><path fill="none" stroke="var(--gold)" stroke-width=".8" d="M50 7Q54.4 14.1 64.8 14.2Q72.2 21.5 78.3 21.7Q78.5 27.8 85.8 35.2Q85.9 45.6 93 50Q85.9 54.4 85.8 64.8Q78.5 72.2 78.3 78.3Q72.2 78.5 64.8 85.8Q54.4 85.9 50 93Q45.6 85.9 35.2 85.8Q27.8 78.5 21.7 78.3Q21.5 72.2 14.2 64.8Q14.1 54.4 7 50Q14.1 45.6 14.2 35.2Q21.5 27.8 21.7 21.7Q27.8 21.5 35.2 14.2Q45.6 14.1 50 7z"/><path fill="var(--gold)" d="M33 27.4Q33.4 29.6 35.6 30Q33.4 30.4 33 32.6Q32.6 30.4 30.4 30Q32.6 29.6 33 27.4zM66 24Q66.3 25.7 68 26Q66.3 26.3 66 28Q65.7 26.3 64 26Q65.7 25.7 66 24zM50 20.4Q50.2 21.8 51.6 22Q50.2 22.2 50 23.6Q49.8 22.2 48.4 22Q49.8 21.8 50 20.4z"/><svg x="20" y="36" width="60" height="38" style="color:var(--gold);--lit:var(--sky)"><use href="#pMosque"/></svg></svg>`,
+  lantern: `<div class="pbg">${pUse('pMosque', 'left:20%;bottom:70px;width:200px;height:118px;color:var(--sil);opacity:.55;--lit:transparent')}</div>${pUse('pLantern', 'left:10px;top:-14px;width:32px;height:96px')}${pUse('pLantern', 'left:42px;top:0;width:30px;height:112px')}`,
+  crescent: `<div class="pbg"><i class="plat"></i></div>${['', 'scale(-1,1)', 'scale(1,-1)', 'scale(-1,-1)'].map((t, i) => pUse('pCorner', `${i % 2 ? 'right' : 'left'}:-1px;${i > 1 ? 'bottom' : 'top'}:-1px;width:34px;height:34px;transform:${t || 'none'}`)).join('')}<svg class="pa pcrest" viewBox="0 0 110 70" aria-hidden="true"><path fill="var(--pfill)" d="M4 21C22 21 22 14 34 10C44 7 51 8 55 1C59 8 66 7 76 10C88 14 88 21 106 21C92 25 94 34 88 42C80 53 62 50 55 64C48 50 30 53 22 42C16 34 18 25 4 21z"/><path fill="none" stroke="var(--gold)" stroke-width="1.600" d="M0 21H4C22 21 22 14 34 10C44 7 51 8 55 1C59 8 66 7 76 10C88 14 88 21 106 21H110"/><path fill="none" stroke="var(--gold)" stroke-width=".9" opacity=".55" d="M4 21C18 25 16 34 22 42C30 53 48 50 55 64C62 50 80 53 88 42C94 34 92 25 106 21"/><svg x="42" y="16" width="26" height="26"><use href="#pMoon"/></svg></svg>`,
+};
+const PICON = {"fajr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><use href=\"#pMosque\" y=\"3\" width=\"24\" height=\"18\"/></svg>", "sunrise": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M7.500 17a4.500 4.500 0 0 1 9 0z\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M3 20h18M5.0 17.0L2.4 17.0M6.3 12.9L4.2 11.4M9.8 10.3L9.0 7.9M14.2 10.3L15.0 7.9M17.7 12.9L19.8 11.4M19.0 17.0L21.6 17.0\"/></svg>", "dhuhr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.600\" fill=\"currentColor\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2\"/></svg>", "asr": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4.200\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\"/><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M19.0 12.0L21.6 12.0M16.9 16.9L18.8 18.8M12.0 19.0L12.0 21.6M7.1 16.9L5.2 18.8M5.0 12.0L2.4 12.0M7.1 7.1L5.2 5.2M12.0 5.0L12.0 2.4M16.9 7.1L18.8 5.2\"/></svg>", "maghrib": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.700\" stroke-linecap=\"round\" d=\"M7.500 15a4.500 4.500 0 0 1 9 0M3 15h2M19 15h2M12 6v2M5.800 8.800l1.300 1.300M18.200 8.800l-1.300 1.300M4 18.500h16M8 21.500h8\"/></svg>", "isha": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M13.500 3A9 9 0 1 0 21 14.500 7.500 7.500 0 1 1 13.500 3z\"/></svg>"};
+// d: {n: next prayer, cd: countdown line, city, cells: [[key, name, time, class]]}
+const prayHtml = (shape, d) => PART[shape] + `<div class="ptop"><div class="nx"><small>الصلاة القادمة</small><strong>${d.n}</strong>
+      <span class="cd">${d.cd}</span></div>${d.city}</div>
+    <div class="times">${d.cells.map(([k, n, t, c]) => `<div class="${c}">${shape === 'crescent' ? PICON[k] : ''}<span>${n}</span><b>${t}</b></div>`).join('')}</div>`;
 function paintPray(){
   try { if (tab.k === 'salah') queueMicrotask(renderSalah); } catch {}
   const box = $('pray');
+  box.dataset.p = loc ? pShape : 'plain';
   if (!loc) {
     box.innerHTML = `<div class="setup"><strong style="font:700 24px Amiri,serif">أوقات الصلاة</strong>
       <p>حدّد موقعك لعرض أوقات الصلاة في مدينتك.</p>
@@ -1148,12 +1224,10 @@ function paintPray(){
     const t = np.today[k];
     const cls = !np.tomorrow && np.k === k ? 'now' : t < now ? 'past' : '';
     const txt = short.formatToParts(t).filter(p => p.type !== 'dayPeriod').map(p => p.value).join('').trim();
-    return `<div class="${cls}"><span>${n}</span><b>${txt}</b></div>`;
-  }).join('');
-  box.innerHTML = `<div class="ptop"><div class="nx"><small>الصلاة القادمة</small><strong>${np.n}</strong>
-      <span class="cd">${cd} · ${fmt.format(np.t)}</span></div>
-      <button class="city" data-act="settings" aria-label="تغيير المدينة">${pin}${esc(loc.name)}</button></div>
-    <div class="times">${cells}</div>`;
+    return [k, n, txt, cls];
+  });
+  box.innerHTML = prayHtml(pShape, {n: np.n, cd: `${cd} · ${fmt.format(np.t)}`, cells,
+    city: `<button class="city" data-act="settings" aria-label="تغيير المدينة">${pin}${esc(loc.name)}</button>`});
 }
 function nearestCity(lat, lng){
   let best = null, bestD = 1e9;
@@ -2071,6 +2145,7 @@ $('smaller').onclick = () => setFs(fs - .1);
 
 // ---------- Theme picker ----------
 let theme = load('theme', null);
+let thTab = 'st';
 function paintThemes(){
   const btn = (k, name, a, b, c) => `<button type="button" data-th="${k}" aria-pressed="${theme === k && (load('style', 'classic') || 'classic') === 'classic'}"><span class="sw" style="background:${a}"><i style="background:${b}"></i><b style="background:${c}"></b></span>${name}</button>`;
   const group = dark => Object.entries(THEMES).filter(([, t]) => t[1] === dark).map(([k, t]) => btn(k, t[0], t[2], t[3], t[7])).join('');
@@ -2078,13 +2153,23 @@ function paintThemes(){
   const prev = (k, [, t]) => { const c = t || ['', 0, '#F9F6EF', '#FFFDF8', '#DDD5C9', '#1F1C1A', '', '#9A7B4F'];
     const orn = ORNATE.includes(k) ? `url(patterns/${k}-c-tl.svg) 0 0/44px no-repeat,url(patterns/${k}-c-tr.svg) 100% 0/44px no-repeat,` : '';
     return `<span class="stprev${orn ? ' orn' : ''}" style="background:${orn}${c[2]};border:1px solid ${c[4]}"><i style="background:${k === 'clay' ? '#C98463' : k === 'earth' ? '#E9EBDC' : k === 'mint' ? '#fff' : c[3]};border:1px solid ${c[4]}"></i><i style="background:${k === 'earth' ? '#E3AC92' : k === 'dusk' ? '#D6B26A55' : k === 'glass' ? 'linear-gradient(110deg,#F6D486,#E3AE45)' : k === 'mint' ? '#EDBE76' : k === 'heritage' ? '#1E3A4A' : c[7]}"></i></span>`; };
-  const stHtml = `<h4>النمط</h4><div class="stgrid">${Object.entries(STYLES).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>
-    <h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
-  $('thBody').innerHTML = stHtml + `<div class="thgrid">${btn('', 'حسب الجوال', '#F9F6EF', '#2E3A36', '#CDAF73').replace('aria-pressed="false"', `aria-pressed="${!theme && (load('style', 'classic') || 'classic') === 'classic'}"`)}</div>
+  const stHtml = `<h4>النمط</h4><div class="stgrid">${Object.entries(STYLES).map(([k, v]) => `<button type="button" data-st="${k}" aria-pressed="${stl === k}">${prev(k, v)}${v[0]}</button>`).join('')}</div>`;
+  const coHtml = `<h4>الألوان</h4>${stl !== 'classic' ? '<p class="stnote">اختيار لون يرجّعك للنمط الكلاسيكي.</p>' : ''}`;
+  const sample = {n:'الفجر', cd:'بعد ١ س ٤٤ د · ٥:١٤ ص', city:`<span class="city">${pin}${esc(loc?.name || 'الرياض')}</span>`, cells:[['fajr','الفجر','٥:١٤','now'],['sunrise','الشروق','٦:٣٧',''],['dhuhr','الظهر','١١:٥٦',''],['asr','العصر','٢:٥٥',''],['maghrib','المغرب','٥:١٥',''],['isha','العشاء','٦:٤٥','']]};
+  const seg = `<div class="seg th3" role="tablist">${[['st','النمط'],['co','الألوان'],['pr','أوقات الصلاة']].map(([k, n]) => `<button type="button" role="tab" data-tht="${k}" aria-selected="${thTab === k}">${n}</button>`).join('')}</div>`;
+  if (thTab === 'pr') {
+    $('thBody').innerHTML = seg + `<h4>شكل بطاقة أوقات الصلاة</h4><p class="stnote">${loc ? 'كل شكل ياخذ ألوان النمط اللي مختاره.' : 'حدّد مدينتك من الصفحة الرئيسية عشان يطلع لك الشكل.'}</p><div class="psgrid">${Object.entries(PSHAPES).map(([k, n]) => `<button type="button" data-ps="${k}" aria-pressed="${pShape === k}"><span class="pprev" aria-hidden="true"><span class="pray" data-p="${k}">${prayHtml(k, sample)}</span></span>${n}</button>`).join('')}</div>`;
+    const b = document.querySelector('.pprev'); if (b.offsetWidth) $('thBody').style.setProperty('--ps', (b.offsetWidth / 360).toFixed(3));
+    return;
+  }
+  if (thTab === 'st') { $('thBody').innerHTML = seg + stHtml; return; }
+  $('thBody').innerHTML = seg + coHtml + `<div class="thgrid">${btn('', 'حسب الجوال', '#F9F6EF', '#2E3A36', '#CDAF73').replace('aria-pressed="false"', `aria-pressed="${!theme && (load('style', 'classic') || 'classic') === 'classic'}"`)}</div>
     <h4>فاتح</h4><div class="thgrid">${group(0)}</div><h4>داكن</h4><div class="thgrid">${group(1)}</div>`;
 }
-$('themeBtn').addEventListener('click', () => { paintThemes(); $('themeDlg').showModal(); });
+$('themeBtn').addEventListener('click', () => { $('themeDlg').showModal(); paintThemes(); });
 $('thBody').addEventListener('click', e => {
+  const tb = e.target.closest('[data-tht]'); if (tb) { thTab = tb.dataset.tht; paintThemes(); return; }
+  const ps = e.target.closest('[data-ps]'); if (ps) { pShape = ps.dataset.ps; save('pray-shape', pShape); paintPray(); paintThemes(); return; }
   const st = e.target.closest('[data-st]');
   if (st) { save('style', st.dataset.st); applyTheme(theme); paintThemes(); return; }
   const b = e.target.closest('[data-th]'); if (!b) return;
