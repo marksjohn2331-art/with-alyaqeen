@@ -369,7 +369,7 @@ body.reading .player{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 148px)}
 .pbody.lines.measure .ln{text-align-last:start}
 .pbody.lines.opening{justify-content:center;gap:.35em}
 .pbody.lines .ln.basm{font-size:1em;text-align:center;text-align-last:center}
-.pbody.lines .ln.sban{margin:0;padding:0;font-size:1em;line-height:1.75;text-align:center;text-align-last:center;white-space:nowrap}
+.pbody.lines .ln.sban{display:flex;align-items:center;justify-content:center;margin:0;padding:0;font-size:1em;line-height:1.75;text-align:center;text-align-last:center;white-space:nowrap}
 .pbody.lines .ln.sban span{font-size:.85em;line-height:1.6}
 .page .phead{display:flex;justify-content:center;gap:12px;font:500 14px/1.6 "IBM Plex Sans Arabic";color:var(--mute);padding:2px 6px 0;margin:0 0 4px}
 .page .phead i{font-style:normal;opacity:.6}
@@ -1392,7 +1392,7 @@ const oldMark = load('mushaf-mark', null);
 let LINES = null; // where each of the 15 lines of every page starts, as in the printed Madinah Mushaf (1441H)
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 const getQuran = () => qLoad ||= Promise.all([getJSON('quran-hafs.json'), getJSON('lines-hafs.json').catch(() => null)])
-  .then(([d, l]) => { LINES = l; Q = d; cum = [0]; d.forEach((x, i) => cum.push(cum[i] + x[2].length));
+  .then(([d, l]) => { LINES = l; Q = d; Object.entries({14:'إبراهيم', 34:'سبأ', 76:'الإنسان', 78:'النبأ', 82:'الانفطار', 84:'الانشقاق'}).forEach(([n, t]) => Q[n-1][0] = t); /* usual spelling of six surah names; the verses are untouched */ cum = [0]; d.forEach((x, i) => cum.push(cum[i] + x[2].length));
     if (oldMark && !marks.length) { const id = idOf(oldMark.s, oldMark.a); marks = [{a: id, p: pageOf(id), t: Date.now()}]; saveMarks(); localStorage.removeItem('mushaf-mark'); }
     return d; }).catch(e => { qLoad = null; throw e; });
 const strip = t => t.replace(/[\u064b-\u065f\u0670\u06d6-\u06ed\u08f0-\u08f2\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
@@ -1560,6 +1560,8 @@ function renderPage(p, anim, keepCtl){
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(fitPage); // the Quran font changes line breaks once it loads
 }
 // Make the whole page fit on the screen, like a printed page: the biggest text size that leaves nothing to scroll.
+// the few verse lines that the Madinah print centres instead of stretching: page -> line numbers
+const CENTRED = {255:[2], 528:[9], 534:[6], 545:[6], 586:[1], 593:[2], 594:[5], 600:[10], 602:[5,15], 603:[10,15], 604:[4,9,14,15]};
 function fitPage(){
   const page = $('mpage'), body = $('pbody'); if (!page || !body) return;
   // the page takes the whole screen; the controls float over it only when the page is tapped
@@ -1573,24 +1575,23 @@ function fitPage(){
   const fitsH = () => lines.length ? kids.reduce((h, k) => h + k.offsetHeight, 0) + gap * parseFloat(body.style.fontSize) * (kids.length - 1) <= body.clientHeight : body.scrollHeight <= body.clientHeight + 1;
   const fits = () => fitsH() && lines.every(l => l.scrollWidth <= l.clientWidth + 1);
   lines.forEach(l => { l.classList.remove('short'); l.style.cssText = ''; });
-  if (lines.length && !body.classList.contains('opening')) {
-    // like the print: a text size that suits most lines, then each line is widened or narrowed a little to end at the margin
-    const W = body.clientWidth, base = 20;
+  if (lines.length) {
+    // one text size and one line grid for every page, like the print; each line then ends at the margin by narrowing or
+    // widening its letters slightly and letting the word gaps take the rest
+    const opening = body.classList.contains('opening'), W = body.clientWidth, H = body.clientHeight - 10, base = 20;
     body.style.fontSize = base + 'px'; body.classList.add('measure');
     const w = lines.map(l => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width / base; });
     body.classList.remove('measure');
-    const full = w.filter(x => x > Math.max(...w) * .72).sort((x, y) => x - y);
-    let lo = 8, hi = Math.min(W / (full[full.length - 1] * .86), W / full[full.length >> 1]) * fs;
-    body.style.fontSize = hi + 'px';
-    if (!fitsH()) { for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; body.style.fontSize = m + 'px'; if (fitsH()) lo = m; else hi = m; } hi = lo; }
-    hi = Math.min(hi, W / (full[full.length - 1] * .86)); body.style.fontSize = hi + 'px';
+    const row = opening ? Math.min(H / 9, W * .15) : H / 15, size = Math.min(W / 16.4, row / 1.72);
+    body.style.fontSize = size + 'px';
+    kids.forEach(k => { k.style.height = row + 'px'; if (!k.classList.contains('sban')) k.style.lineHeight = row + 'px'; });
+    if (opening) return;
+    const mid = CENTRED[$('pslide').value] || [];
     lines.forEach((l, i) => {
-      const n = w[i] * hi;
-      if (n < W * .72) { l.classList.add('short'); return; }
-      const k = Math.min(1.12, Math.max(.8, W / (n + 1)));
+      if (mid.includes(kids.indexOf(l) + 1)) { l.classList.add('short'); return; }
+      const r = W / (w[i] * size + 1), k = r < 1 ? r : Math.min(1.3, r ** .8);
       l.style.setProperty('--k', k.toFixed(4)); l.style.width = W / k + 'px'; l.style.transform = `scaleX(${k.toFixed(4)})`;
     });
-    if (!fitsH()) body.classList.add('scroll');
     return;
   }
   let lo = 10, hi = 40 * fs;
