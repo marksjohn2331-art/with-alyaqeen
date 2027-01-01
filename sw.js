@@ -1,5 +1,5 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v72';
+const VERSION = 'v73';
 const KEEP = 'tafsir-1'; // tafsir surahs already opened stay readable offline, across versions
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran-hafs.json', 'lines-hafs.json', 'fonts/UthmanicHafs1Ver18.ttf',
@@ -14,6 +14,19 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// The page: a good answer replaces the kept copy; an error page never does. On a weak connection the kept copy opens after 4 seconds.
+function page(e){
+  const kept = () => caches.match('index.html');
+  let stored;
+  const net = fetch(e.request).then(r => {
+    if (!r.ok) return kept().then(k => k || r);
+    if (!r.redirected && (r.headers.get('content-type') || '').includes('text/html')) { const copy = r.clone(); stored = caches.open(VERSION).then(c => c.put('index.html', copy)); }
+    return r;
+  });
+  e.waitUntil(net.then(() => stored).catch(() => {}));
+  const slow = new Promise(ok => setTimeout(() => kept().then(k => k && ok(k)), 4000));
+  return Promise.race([net.catch(() => kept()), slow]).then(r => r || Response.error());
+}
 // Network first for the page (so updates show), cache first for everything else.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
@@ -24,7 +37,6 @@ self.addEventListener('fetch', e => {
   }
   const isPage = e.request.mode === 'navigate';
   e.respondWith(isPage
-    ? fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return r; })
-        .catch(() => caches.match('index.html'))
+    ? page(e)
     : caches.match(e.request, {ignoreSearch: true}).then(hit => hit || fetch(e.request)));
 });
