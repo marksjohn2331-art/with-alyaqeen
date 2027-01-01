@@ -1,12 +1,12 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v71';
+const VERSION = 'v72';
 const KEEP = 'tafsir-1'; // tafsir surahs already opened stay readable offline, across versions
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran-hafs.json', 'lines-hafs.json', 'fonts/UthmanicHafs1Ver18.ttf',
   'fonts/Lateef-SemiBold.woff2', 'fonts/Lateef-SemiBold-latin.woff2', 'icons/star-180.png', 'icons/star-192.png', 'icons/star-512.png', 'icons/star-32.png',
   'fonts/Amiri-Regular.woff2', 'fonts/Amiri-Bold.woff2', 'fonts/AmiriQuran-Regular.woff2',
   'fonts/IBMPlexSansArabic-Regular.woff2', 'fonts/IBMPlexSansArabic-Medium.woff2', 'fonts/IBMPlexSansArabic-SemiBold.woff2',
-  'patterns/royal-mosque.svg', 'patterns/royal-star.svg', 'patterns/royal-night.svg', 'patterns/glass-mosque.svg', 'patterns/arch-girih.svg', 'patterns/arch-rose.svg', 'patterns/sky-cloud.svg', 'patterns/noir-mosque.svg', 'patterns/noir-corner.svg', 'patterns/noir-lantern.svg', 'fonts/ElMessiri-SemiBold.woff2', 'fonts/Tajawal-Medium.woff2', 'fonts/ReemKufi-SemiBold.woff2', 'fonts/Alexandria-SemiBold.woff2',
+  'patterns/royal-mosque.svg', 'patterns/royal-star.svg', 'patterns/royal-night.svg', 'patterns/glass-mosque.svg', 'patterns/arch-girih.svg', 'patterns/arch-rose.svg', 'patterns/sky-cloud.svg', 'patterns/noir-mosque.svg', 'patterns/olive-night.svg', 'patterns/olive-day.svg', 'patterns/olive-card-night.svg', 'patterns/olive-card-day.svg', 'patterns/olive-leaf.svg', 'patterns/olive-quran.svg', 'patterns/olive-medal.svg', 'patterns/olive-corner.svg', 'patterns/noir-corner.svg', 'patterns/noir-lantern.svg', 'fonts/ElMessiri-SemiBold.woff2', 'fonts/Tajawal-Medium.woff2', 'fonts/ReemKufi-SemiBold.woff2', 'fonts/Alexandria-SemiBold.woff2',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
