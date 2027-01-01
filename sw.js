@@ -1,5 +1,5 @@
 // Keeps the page working offline. Bump VERSION whenever a file changes.
-const VERSION = 'v74';
+const VERSION = 'v75';
 const KEEP = 'tafsir-1'; // tafsir surahs already opened stay readable offline, across versions
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'quran-hafs.json', 'lines-hafs.json', 'fonts/UthmanicHafs1Ver18.ttf',
